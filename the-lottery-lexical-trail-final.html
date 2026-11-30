@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lottery · Lexical Trail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   LEXICAL TRAIL  ·  skin: JUNE 1948 NEW ENGLAND LITERARY
+   (warm archival cream paper, meadow sage, muted buttercup
+   ochre, weathered terracotta, and coal-black ink outlines)
+   ========================================================= */
+:root{
+  --bg:#F7F2E7; --bg2:#EFE6D4; --card:#FFFDFA; --ink:#22201E; --mute:#635B50; --line:#22201E;
+  --soft:#F3ECE0; --accent:#4E6E46; --rust:#B84A39; --sage:#A9C49A; --sage-d:#4E6E46;
+  --slate:#3B596A; --slate-soft:#DCE7ED; --paper-note:#F1E9D8;
+  --ok:#3A6B35; --ok-soft:#E3EFE0; --bad:#A83B2B; --bad-soft:#F9E2DC;
+  --hl:#E8C97A; --ochre-soft:#F4E4B4;
+  --display:'IM Fell English',Georgia,'Times New Roman',serif;
+  --body:'Nunito Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --hand:'Patrick Hand','Comic Sans MS','Segoe Print',cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:hidden}
+button{font-family:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:10px 14px 60px;position:relative;z-index:1}
+
+/* floating decorative folded paper slips */
+.drift{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.drift span{position:absolute;width:44px;height:52px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#FFFDFA 0%,#EFE4CE 100%);color:var(--rust);
+  border:2px solid var(--line);font:20px/1 var(--hand);border-radius:4px 12px 4px 4px;
+  box-shadow:3px 3px 0 rgba(34,32,30,.12);opacity:.22;animation:float 15s ease-in-out infinite alternate}
+.drift span::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;
+  background:var(--hl);border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);border-radius:0 10px 0 3px}
+@keyframes float{to{transform:translate(16px,-24px) rotate(11deg)}}
+
+/* header */
+.hero{position:relative;text-align:left;padding:24px 4px 10px}
+.hero h1{font:400 clamp(38px,8.8vw,62px)/.96 var(--display);margin:0;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){padding-left:.55em}
+.hero h1 span:nth-child(3){padding-left:1.1em}
+.hero .sub{display:inline-block;margin:14px 0 0;background:var(--sage);border:1.5px solid var(--line);border-radius:999px;padding:7px 18px;font:400 18px/1.2 var(--display)}
+.hero .by{margin:10px 0 0;color:var(--mute);font-size:14.5px;max-width:60ch}
+.total{position:absolute;right:6px;top:20px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.total .tb{width:74px;height:74px;font-size:32px}
+.total small{font:15px var(--hand);color:var(--accent);text-align:center;max-width:110px;line-height:1.1}
+.badge{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:#FFFDFA;border:2.5px solid var(--line);
+  font-family:var(--hand);border-radius:10px 18px 10px 10px;flex:none;box-shadow:2px 2px 0 rgba(34,32,30,.14)}
+.badge.zero{background:var(--sage);color:var(--ink)}
+.badge.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.3) rotate(-6deg)}}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;background:rgba(247,242,231,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin:0 -14px 14px;padding:8px 14px;border-bottom:1.5px solid var(--line);display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;padding:12px 12px 4px 2px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;position:relative;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px 8px 12px;border-radius:999px;font-size:14.5px;font-weight:700;cursor:pointer;min-height:40px;transition:transform .15s,background .2s}
+nav button:hover{transform:translateY(-2px)}
+nav button.on{background:var(--sage)}
+nav button .badge{position:absolute;top:-8px;right:-8px;width:24px;height:24px;font-size:13.5px;border-width:2px;box-shadow:none}
+nav button .badge.zero{display:none}
+nav button.clear::after{content:"\2713";margin-left:6px;color:var(--sage-d)}
+.mutebtn{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.mutebtn[aria-pressed="true"]{opacity:.55}
+
+/* stage */
+.stage{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.shead{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}
+.shead .badge{width:46px;height:46px;font-size:24px;margin-top:2px}
+.shead h2{font:400 clamp(26px,5.5vw,34px)/1.05 var(--display);margin:0}
+.shead p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px;position:relative;box-shadow:3px 3px 0 rgba(34,32,30,.07);animation:rise .4s both}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.btn{border:1.5px solid var(--line);background:var(--ink);color:#FFFDFA;padding:9px 16px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;min-height:42px;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.sage{background:var(--sage);color:var(--ink)}
+.btn.sm{padding:6px 13px;font-size:14px;min-height:40px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute)} .small{font-size:14.5px}
+.okc{color:var(--ok);font-weight:800} .badc{color:var(--bad);font-weight:800}
+.chunk{font:400 21px/1.15 var(--display)}
+.ru{font-size:14px;font-style:italic;color:var(--mute)}
+.hand{font-family:var(--hand);color:var(--accent);font-size:17.5px}
+.prog{height:10px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden;margin:0 0 14px}
+.prog i{display:block;height:100%;width:0;background:var(--sage);transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+
+/* 1 sort */
+.lv{display:flex;gap:4px;margin-top:10px}
+.lv button{flex:1;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:7px 2px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+.lv button.on{background:var(--sage)}
+.lv button.on[data-k="2"]{background:var(--rust);color:#FFFDFA}
+.lv button.on[data-k="1"]{background:var(--hl);color:var(--ink)}
+
+/* 2 notice */
+.text p{font:19px/1.85 var(--display);margin:0 0 14px}
+.text p:last-child{margin-bottom:0}
+.text span.t{cursor:pointer;border-radius:4px;transition:background .3s}
+.text span.t.f{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 90%,transparent 90%);background-size:100% 100%;animation:swipe .5s ease}
+@keyframes swipe{from{background-size:0 100%}}
+.text p.miss{animation:miss .35s}
+@keyframes miss{50%{background:var(--bad-soft)}}
+.detail{border:1.5px solid var(--line);border-radius:18px;background:var(--soft);padding:12px 14px;min-height:84px;position:sticky;bottom:10px;box-shadow:0 4px 14px rgba(34,32,30,.12)}
+.detail .pilltag{display:inline-block;background:var(--sage);border:1.5px solid var(--line);border-radius:999px;padding:3px 14px;font:400 19px var(--display);margin-bottom:6px}
+
+/* 3 ccq */
+.q{font:400 22px/1.3 var(--display);margin:0 0 12px}
+.opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;text-align:left;font-size:16px;cursor:pointer;min-height:48px;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt.r{background:var(--ok-soft);border-color:var(--ok);animation:pop .4s}
+.opt.w{background:var(--bad-soft);border-color:var(--bad);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{margin-top:10px;font-size:15.5px}
+.fb.show{animation:rise .3s both}
+
+/* 4 forks + frames */
+.fork .stem{font:400 21px var(--display);margin-bottom:10px}
+.pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer;min-height:40px;transition:transform .12s,background .2s}
+.pill.sel{background:var(--slate-soft);border-color:var(--slate);transform:translateY(-2px)}
+.pill.r{background:var(--ok-soft);border-color:var(--ok)}
+.pill.w{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through}
+.pill.m{border-style:dashed;border-color:var(--ok)}
+.frame .s{font:400 20px/1.5 var(--display);margin-bottom:10px}
+.slotline{min-height:50px;border:1.5px dashed var(--line);border-radius:16px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--soft);margin-bottom:10px}
+.slotline:empty::before{content:"tap the words in order";font:16px var(--hand);color:var(--mute);padding:4px 8px}
+.tile{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 12px;font-size:16px;font-weight:700;cursor:pointer;min-height:40px}
+.tile.used{visibility:hidden}
+.slotline .tile{background:var(--ochre-soft);animation:land .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{transform:scale(.6)}60%{transform:scale(1.12,.9)}}
+.slotline.r{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.slotline.w{animation:shake .4s;border-color:var(--bad)}
+
+/* 5 upgrade */
+.adv .s{font:400 20px/1.55 var(--display);margin-bottom:10px}
+.adv .s b{font-weight:400;background:var(--hl);padding:1px 5px;border-radius:5px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:16px var(--body);min-height:44px}
+input[type=text]{flex:1;min-width:170px;width:auto}
+input.r{background:var(--ok-soft);border-color:var(--ok)} input.w{background:var(--bad-soft);border-color:var(--bad);animation:shake .4s}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+
+/* 6 translate */
+.rus{font:400 21px/1.4 var(--display)}
+.reveal{margin-top:10px;border-left:4px solid var(--sage-d);padding:4px 0 4px 12px}
+
+/* 7 town hall notes: bulletin board */
+.board{max-width:560px;margin:0 auto 14px;border:2.5px solid var(--line);border-radius:24px;background:var(--card);padding:16px 14px 14px;box-shadow:7px 7px 0 rgba(34,32,30,.12)}
+.board .top{text-align:center;border-bottom:1.5px dashed #CBBFA8;padding-bottom:10px;margin-bottom:12px}
+.board .top strong{display:block;font:400 22px/1.1 var(--display);letter-spacing:.01em}
+.board .top small{display:block;font-weight:600;color:var(--mute);font-size:13.5px;margin-top:3px}
+.notes{display:flex;flex-direction:column;gap:8px;min-height:120px}
+.slip{max-width:86%;padding:9px 14px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;line-height:1.4;animation:slipin .35s cubic-bezier(.3,1.4,.5,1) both}
+.slip.them{align-self:flex-start;background:var(--paper-note);border-bottom-left-radius:4px}
+.slip.them::before{content:"Clara";display:block;font:13px var(--hand);color:var(--rust);margin-bottom:2px}
+.slip.me{align-self:flex-end;background:var(--sage);color:var(--ink);border-bottom-right-radius:4px}
+.slip.me::before{content:"You";display:block;font:13px var(--hand);color:var(--sage-d);margin-bottom:2px;text-align:right}
+.slip.meta{align-self:center;background:transparent;border:none;color:var(--mute);font-size:13.5px;padding:2px 6px;text-align:center;max-width:96%}
+@keyframes slipin{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.typing{align-self:flex-start;background:var(--paper-note);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.45}}
+.compose{display:flex;gap:6px;margin-top:12px}
+.compose input{border-radius:999px}
+.send{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--rust);color:#FFFDFA;font-size:20px;font-weight:800;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.need{display:inline-block;background:var(--hl);border:1.5px solid var(--line);border-radius:999px;padding:2px 11px;font:400 16px var(--display)}
+
+/* 8 use it */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid #C9BEA8;border-radius:999px;padding:3px 10px;font-size:13.5px;color:var(--mute);background:var(--card);transition:all .25s}
+.chip.needc{border-color:var(--line);color:var(--ink);font-weight:600}
+.chip.pri{border-style:dashed}
+.chip.hit{background:var(--sage);border-color:var(--line);color:var(--ink);font-weight:800;animation:pop .4s}
+.timer{font:400 28px var(--hand);color:var(--accent);min-width:70px}
+.model p{font:400 18px/1.75 var(--display);margin:10px 0 0}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:4px}
+
+/* 9 recall */
+.rc{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px dashed #D3C8B4}
+.rc:last-child{border-bottom:none}
+.rc .num{width:30px;height:30px;font-size:16px;box-shadow:none}
+.rc .mean{font-size:15.5px}
+.rc input{grid-column:2}
+.rc .ans{grid-column:2;font-size:14.5px}
+
+.navfoot{display:flex;justify-content:space-between;margin-top:18px;gap:8px}
+.foot{text-align:center;margin-top:30px;color:var(--mute);font-size:13.5px}
+.foot button{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:6px;min-height:40px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;background:var(--ink);color:#FFFDFA;border-radius:999px;padding:10px 16px;font-size:14.5px;box-shadow:0 8px 20px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;max-width:94vw;animation:rise .35s both}
+.toast button{background:var(--sage);color:var(--ink);border:none;border-radius:999px;padding:5px 11px;font-weight:800;cursor:pointer;min-height:36px}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.rain span{position:absolute;top:-50px;width:30px;height:36px;display:flex;align-items:center;justify-content:center;background:#FFFDFA;color:var(--rust);border:2px solid var(--line);border-radius:4px 10px 4px 4px;font:16px var(--hand);animation:fall linear forwards}
+.rain span.g{background:var(--sage);color:var(--ink)}
+.rain span.o{background:var(--hl);color:var(--ink)}
+@keyframes fall{to{transform:translateY(calc(100vh + 80px)) rotate(var(--r,360deg))}}
+@media (max-width:560px){.total{top:14px}.total .tb{width:58px;height:58px;font-size:25px}.total small{display:none}.hero h1{padding-right:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="drift" aria-hidden="true">
+  <span style="left:4%;top:11%">06</span><span style="left:87%;top:8%;animation-delay:-4s">26</span>
+  <span style="left:91%;top:46%;animation-delay:-7s">14</span><span style="left:2%;top:57%;animation-delay:-2s">48</span>
+  <span style="left:82%;top:83%;animation-delay:-9s">19</span><span style="left:13%;top:89%;animation-delay:-5s">03</span>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <h1><span>The Lottery</span><span>Lexical</span><span>Trail</span></h1>
+    <div class="sub">20 words · 9 stages</div>
+    <p class="by">Vocabulary from Shirley Jackson's "The Lottery" (The New Yorker, June 26, 1948). Clear every slip to finish.</p>
+    <div class="total"><span class="badge tb" id="total">0</span><small>slips left</small></div>
+  </header>
+  <div class="bar"><nav id="nav" aria-label="Stages"></nav><button class="mutebtn" id="mute" type="button" aria-pressed="false" aria-label="Sound on. Tap to mute.">🔊</button></div>
+  <main id="main"></main>
+  <div class="navfoot"><button class="btn ghost" id="prev" type="button">← Back</button><button class="btn" id="next" type="button">Next stage →</button></div>
+  <div class="foot">Your progress saves on this device. <button type="button" id="wipe">Start over</button></div>
+</div>
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<script>
+/* =========================================================
+   DATA
+   I: the 20 active items, in reference-list order.
+     c  item or frame · ru Russian gloss · m meaning · n usage note
+     re detection pattern (on normalized text)
+     no optional exclusion pattern (blocks common learner traps)
+     q  either/or concept check [question, option A, option B, index of right]
+     a  upgrade [sentence with the plain paraphrase in brackets]
+   ========================================================= */
+const I = [
+ {c:`profusely`, ru:`обильно, в изобилии; горячо (извиняться, благодарить)`,
+  m:`in a very large amount, or with great warmth and intensity`,
+  n:`Strongly pairs with apologize, thank, sweat, bleed, and bloom (apologize profusely, sweat profusely). Avoid using it with plain verbs like "eat" or "walk".`,
+  re:/\bprofusely\b/,
+  q:[`After spilling coffee on my coat, the waiter apologized profusely. How did he apologize?`,`Warmly and repeatedly, with real feeling`,`With one stiff word and no eye contact`,0],
+  a:`The host thanked everyone [warmly and repeatedly] for helping set up the folding tables.`},
+
+ {c:`boisterous`, ru:`шумный, буйный, неугомонный`,
+  m:`noisy, full of energy, and slightly rowdy in a lively way`,
+  n:`Used for crowds, children, laughter, parties, or rough wind (a boisterous crowd, boisterous kids). Suggests high spirits rather than anger.`,
+  re:/\bboisterous(ly)?\b/,
+  q:[`A boisterous group of kids ran down the library steps. What were they like?`,`Quiet, shy, and barely whispering`,`Loud, energetic, and full of high spirits`,1],
+  a:`On the last day of June, a [loud, energetic, and rowdy] crowd spilled out onto the lawn.`},
+
+ {c:`reprimand`, ru:`выговор, строгое замечание`,
+  m:`an official or stern expression of disapproval for doing something wrong`,
+  n:`Countable noun (plural: reprimands) and also a verb (reprimand sb for sth). Common: receive a formal reprimand, a sharp reprimand.`,
+  re:/\breprimand(s|ed|ing)?\b/,
+  q:[`He received a formal reprimand from his manager. What did he get?`,`An official scolding for breaking a rule`,`A casual thank-you note after a shift`,0],
+  a:`For skipping two safety checks in a row, the clerk received a formal [official scolding].`},
+
+ {c:`sit uneasily on / with sb`, ru:`вызывать неловкость, не давать покоя, плохо уживаться с`,
+  m:`to make someone feel uncomfortable, awkward, or worried, especially a new role, freedom, or decision`,
+  n:`sit uneasily on sb (a role, title, or freedom) · sit uneasily with sb (a decision or idea you dislike) · sit uneasily alongside sth (clashing facts). Related to not sit well with sb.`,
+  re:/\b(sit|sits|sat|sitting)\s+((very|still|rather|quite|somewhat|pretty|always|often|already|a\s+bit)\s+)?uneasily\s+(on|with|alongside)\b/,
+  q:[`The sudden promotion sat uneasily on him. How did he feel about it?`,`Completely relaxed and proud from day one`,`Awkward and slightly uncomfortable in the new role`,1],
+  a:`The committee's sudden rule change [did not feel right to] several longtime members.`},
+
+ {c:`a hush falls on / over sth`, ru:`воцаряется тишина (над чем-то / в зале, толпе)`,
+  m:`a sudden, expectant stillness settles over a crowd, room, or place`,
+  n:`Always takes the verb fall (most often past: a sudden hush fell over the room / on the crowd). Common modifiers: a sudden hush, a complete hush, an expectant hush. Keep the article "a", and do not replace fall with "drop" or "come".`,
+  re:/\ban?\s+([a-z'-]+\s+){0,2}hush\s+((has|had|will|would|can|could|may|might|suddenly|immediately|slowly)\s+)?(fall|falls|fell|fallen|falling)\s+(on|over)\b/,
+  q:[`A sudden hush fell over the theater as the curtain rose. What happened?`,`The crowd went completely still and quiet with anticipation`,`Everyone started applauding and chatting loudly`,0],
+  a:`Just before the host opened the envelope with the winner's name, [a sudden stillness settled over] the auditorium.`},
+
+ {c:`jovial`, ru:`весёлый, жизнерадостный, добродушный`,
+  m:`cheerful, friendly, and full of good-natured warmth`,
+  n:`Describes a person, mood, manner, or greeting (a jovial host, in a jovial mood). Warmer and heartier than plain "happy".`,
+  re:/\bjovial(ly)?\b/,
+  q:[`Our neighbor arrived in a jovial mood. How was he acting?`,`Distant, gloomy, and reluctant to speak`,`Hearty, cheerful, and warm`,1],
+  a:`The town baker was a [hearty, cheerful, and good-natured] man who knew every customer by name.`},
+
+ {c:`scold (n.)`, ru:`ворчунья, сварливый человек (устар. и обычно о женщине; сегодня чаще как глагол "отчитывать")`,
+  m:`a person who constantly nags or criticizes angrily (dated as a noun; today usually a verb)`,
+  n:`As a noun (a scold), it is dated and historically aimed at women. In modern US English, scold is far more common as a verb: scold a child for tracking mud inside.`,
+  re:/\bscold(s|ed|ing)?\b/,
+  q:[`In a 1948 story, calling someone "a scold" means calling them…`,`a constant nag who criticizes everyone`,`a shy neighbor who avoids conflict`,0],
+  a:`Nobody wanted to come across as a [constant nag who criticizes everyone] at the town meeting.`},
+
+ {c:`paraphernalia`, ru:`принадлежности, атрибуты, всякая утварь`,
+  m:`all the assorted equipment, supplies, or objects needed for a particular activity`,
+  n:`Uncountable noun: never "a paraphernalia" or "paraphernalias". Usually takes a singular verb in US English (all the camping paraphernalia was packed), though plural verbs also occur.`,
+  re:/\bparaphernalia\b/,
+  no:/\b(a|an|one|many|several|few|two|three)\s+paraphernalia\b|\bparaphernalias\b/,
+  q:[`They unpacked all their picnic paraphernalia from the trunk. What did they take out?`,`Only one signed entry ticket`,`All the assorted gear, baskets, and supplies`,1],
+  a:`The hallway closet is overflowing with camping [assorted equipment and supplies].`},
+
+ {c:`perfunctory`, ru:`формальный, машинальный, сделанный для галочки`,
+  m:`done quickly and without real interest or care, just to get it over with`,
+  n:`Common with nod, smile, glance, apology, knock, or inspection (a perfunctory nod). Adverb: perfunctorily.`,
+  re:/\bperfunctor(y|ily)\b/,
+  q:[`He gave the draft only a perfunctory glance. Did he read it carefully?`,`No, he barely looked at it, just to check a box`,`Yes, he studied every line with care`,0],
+  a:`She gave a [quick, half-hearted, going-through-the-motions] apology and turned back to her screen.`},
+
+ {c:`rattle sth off`, ru:`оттараторить, выпалить без запинки`,
+  m:`to say or recite a list of facts, names, or reasons quickly and easily, often from memory`,
+  n:`Separable phrasal verb: rattle off a list or rattle a list off. Pronouns must go in the middle: rattled them off (never rattled off them). Do not confuse with rattle on (talk aimlessly at length).`,
+  re:/\brattl(e|es|ed|ing)\s+(([\w']+\s+){0,4})off\b/,
+  no:/\brattl(e|es|ed|ing)\s+off\s+((it|them|him)\b|(me|her|us|you)(\s+(to|for|in|at|from|with|quickly|easily|right|again|and|but|so)\b|$))|\brattl(e|es|ed|ing)\s+on\b/,
+  q:[`She rattled off six backup dates without checking her calendar. How did she say them?`,`Slowly, pausing to think between each one`,`Quickly and effortlessly from memory`,1],
+  a:`Without glancing at a single note, the clerk [recited quickly from memory] every vendor's permit number.`},
+
+ {c:`lapse (v.)`, ru:`прийти в упадок, сойти на нет; истечь (о сроке)`,
+  m:`to gradually stop being used or active, or to expire because it was not renewed`,
+  n:`Used for memberships, habits, rules, traditions, or attention (allow a custom to lapse, let a membership lapse, lapse into silence). For neutral passing of time, use elapse, not lapse.`,
+  re:/\blaps(e|es|ed|ing)\b/,
+  no:/\b(seconds?|minutes?|hours?|days?|weeks?|months?|years?|decades?|time)\s+(had\s+|have\s+|has\s+|will\s+)?laps(e|es|ed|ing)\b/,
+  q:[`The old neighborhood tradition was allowed to lapse. What happened to it?`,`People gradually stopped keeping it up`,`It was turned into a strict new law`,0],
+  a:`I forgot to renew online, so my library membership [expired from not being renewed].`},
+
+ {c:`interminably`, ru:`бесконечно, нескончаемо, утомительно долго`,
+  m:`for so long that it feels endless and exhausting`,
+  n:`Always carries tedium or impatience (drag on interminably, wait interminably). Adjective: interminable. Do not use it for pleasant moments you want to last.`,
+  re:/\binterminably\b/,
+  q:[`The announcements dragged on interminably. How did the listeners feel?`,`Delighted and hoping for an encore`,`Restless and worn out because it felt endless`,1],
+  a:`With forty names still left on the roll, the speeches seemed to drag on [endlessly and tediously].`},
+
+ {c:`underfoot`, ru:`под ногами; мешаясь под ногами`,
+  m:`directly beneath your feet (especially ground conditions), or in the way where people are walking or working`,
+  n:`Always one word and always singular foot (never underfeet). Common in American speech for being in the way: always getting underfoot, keep the dog from getting underfoot, as well as ground conditions: wet / slippery underfoot.`,
+  re:/\bunderfoot\b/,
+  no:/\bunder\s+f(oo|ee)t\b|\bunderfeet\b/,
+  q:[`"Please keep the puppy from getting underfoot in the kitchen." What is the puppy doing?`,`Getting in the way where people are walking and working`,`Sleeping quietly in the next room`,0],
+  a:`After an hour of morning rain, the meadow path was muddy and slippery [beneath our feet].`},
+
+ {c:`disengage oneself from sth`, ru:`отделиться, высвободиться; отстраниться`,
+  m:`to separate or free yourself from a group, grasp, or conversation, or to withdraw emotionally`,
+  n:`Formal. Works reflexively (disengage oneself from the crowd) or intransitively (disengage from a debate). Takes from, never of.`,
+  re:/\bdisengag(e|es|ed|ing)\s+((myself|yourself|himself|herself|itself|ourselves|yourselves|themselves|oneself|one's\s+self|sb|someone)\s+)?from\b|\bdisengag(e|es|ed|ing)\s+(myself|yourself|himself|herself|itself|ourselves|yourselves|themselves|oneself)\b/,
+  q:[`She quietly disengaged herself from the group. What did she do?`,`Took charge of leading the conversation`,`Stepped away and separated herself from them`,1],
+  a:`After ten minutes of small talk, Martin politely [separated himself from] the cluster by the door.`},
+
+ {c:`get through with sth`, ru:`покончить с чем-то, закончить (дело)`,
+  m:`to finish a task, chore, or unpleasant stretch of work`,
+  n:`Common in American English: get through with + noun or -ing (get through with the paperwork, get through with packing). With is sometimes dropped (get through the emails). Do not confuse with get through to sb (reach by phone or make someone understand).`,
+  re:/\b(get|gets|got|gotten|getting)\s+through\s+with\b/,
+  no:/\b(get|gets|got|gotten|getting)\s+through\s+to\b/,
+  q:[`"Call me once you get through with the inventory." When should they call?`,`After they have finished the inventory`,`Before they manage to reach the supplier by phone`,0],
+  a:`As soon as I [finish] the quarterly paperwork, I'm shutting my laptop for the weekend.`},
+
+ {c:`petulantly`, ru:`капризно, обиженно, раздражённо (по-детски)`,
+  m:`in a childishly impatient, sulky, or easily annoyed way`,
+  n:`Used with speech or small gestures (mutter petulantly, shrug petulantly, complain petulantly). Adjective: petulant.`,
+  re:/\bpetulantly\b/,
+  q:[`He pushed his chair back petulantly. What was his manner like?`,`Calm and deeply patient`,`Sulky and childishly annoyed`,1],
+  a:`"Nobody ever listens to me," he muttered [in a sulky, childishly irritated way].`},
+
+ {c:`stoutly`, ru:`твёрдо, решительно, упорно`,
+  m:`firmly, bravely, and with steady determination`,
+  n:`Pairs with defend, deny, maintain, insist, or refuse (stoutly defend, stoutly deny). Trap: as an adverb it means firmly, NOT "heavily" or "plumply".`,
+  re:/\bstoutly\b/,
+  q:[`She stoutly defended the old library hours. How did she defend them?`,`Firmly and without backing down`,`Hesitantly, as if unsure of her facts`,0],
+  a:`Even when half the room disagreed, the treasurer [firmly and resolutely] defended the plan.`},
+
+ {c:`shabby`, ru:`потрёпанный, обшарпанный; непорядочный, некрасивый (о поступке)`,
+  m:`worn out, faded, and in poor condition; or unfair and mean in how someone is treated`,
+  n:`Forms: shabbier, shabbiest. Works for both worn objects (a shabby coat, a shabby apartment) and unfair behavior (shabby treatment, a shabby excuse). Informal bonus: not too shabby = surprisingly good.`,
+  re:/\bshabb(y|ier|iest|ily)\b/,
+  q:[`After ten years of loyal work, dismissing him by email felt like shabby treatment. What does shabby mean here?`,`Generous and unusually thoughtful`,`Mean, unfair, and beneath decent standards`,1],
+  a:`Despite its [worn-out and faded] wooden shutters, the old corner bookstore stayed busy all summer.`},
+
+ {c:`daintily`, ru:`изящно, аккуратно, деликатно`,
+  m:`with small, neat, careful, and delicate movements`,
+  n:`Common with step, lift, hold, sip, or fold (step daintily around a puddle, sip tea daintily). Can sound slightly fussy or self-conscious.`,
+  re:/\bdaintily\b/,
+  q:[`She stepped daintily around the puddle. How did she move?`,`With small, careful, delicate steps`,`Stomping straight through without looking`,0],
+  a:`Wearing brand-new linen shoes, Claire stepped [neatly and delicately] across the damp grass.`},
+
+ {c:`defiantly`, ru:`вызывающе, с вызовом, непокорно`,
+  m:`in a bold way that openly refuses to obey, agree, or back down`,
+  n:`Pairs with speak, stare, raise one's chin, or refuse (answer defiantly). Spelling trap: defiantly (from defy), NOT definitely.`,
+  re:/\bdefiantly\b/,
+  q:[`He folded his arms and stared defiantly at the board. What was he showing?`,`Quiet agreement with every rule`,`Open refusal to back down or obey`,1],
+  a:`Instead of sitting down when told, the teenager lifted her chin and answered [boldly and with open resistance].`}
+];
+
+/* Stage 2: a fresh small-town June morning narrative (no spoilers). [[i|phrase]] marks item i. */
+const TEXT = [
+`By nine o'clock on the third Saturday of June, wildflowers had bloomed [[0|profusely]] along the split-rail fence behind the town hall. Near the bandstand, a [[1|boisterous]] pack of schoolboys chased a stray kite, earning a few sharp [[2|reprimands]] from their mothers whenever they bumped a folding chair. From the shade of the maples, the first-time organizer felt the sudden authority [[3|sit uneasily on]] his shoulders. When he stepped up to the podium and tapped the brass bell, [[4|a sudden hush fell over]] the sunlit green.`,
+`At the welcome table, [[5|jovial]] Mr. Hollis greeted every family by name, though even he spoke softly around Mrs. Albright, since nobody wanted to earn a reputation as a neighborhood [[6|scold]] before noon. Volunteers unloaded the brass bell, the sign-in ledger, the bunting, and the rest of the picnic [[7|paraphernalia]] from the back of a station wagon. Several teenagers gave the schedule board only a [[8|perfunctory]] glance before drifting toward the cider stand, while the town clerk [[9|rattled off]] the entire roster of booth assignments from memory.`,
+`Over the decades, the brass-band parade had been allowed to [[10|lapse]], yet the opening announcements still seemed to drag on [[11|interminably]] under the warming sun. Along the outer edge of the lawn, the clover was still damp [[12|underfoot]], and two stray spaniels kept darting between the benches. Near the lemonade table, Ruth tried politely to [[13|disengage herself from]] a rambling debate about gravel roads. At the registration desk, the volunteers checked their watches, eager to [[14|get through with]] the morning sign-in before the heat climbed.`,
+`"We always stand here for half an hour before anything starts," a boy muttered [[15|petulantly]], kicking at a loose pebble. Beside him, an older neighbor [[16|stoutly]] maintained that the order of events had worked well enough for forty summers. Beside the podium, the paint on the town's folding banner looked a little [[17|shabby]], though nobody had the heart to suggest replacing it. Just then, Aunt Evelyn [[18|daintily]] lifted the hem of her skirt to cross a patch of damp clover, walked straight to the front row, and [[19|defiantly]] claimed the last empty chair in the shade.`
+];
+
+/* Stage 4a: collocation forks. Three of four fit. [stem, [[label, fits(1/0), why]], itemIndex] */
+const FORKS = [
+ [`… profusely`,[[`apologize`,1],[`sweat`,1],[`whisper`,0,`profusely means in great abundance or intensity, which clashes with whispering`],[`thank someone`,1]],0],
+ [`a boisterous …`,[[`crowd`,1],[`nap`,0,`boisterous means noisy and rowdy, the opposite of a quiet nap`],[`party`,1],[`group of kids`,1]],1],
+ [`a … reprimand`,[[`formal`,1],[`sharp`,1],[`festive`,0,`a reprimand is an official scolding, never festive`],[`written`,1]],2],
+ [`sit uneasily …`,[[`with the committee`,1],[`on his shoulders`,1],[`alongside those facts`,1],[`about the picnic`,0,`sit uneasily pairs with on, with, or alongside, never about`]],3],
+ [`a sudden hush …`,[[`fell over the room`,1],[`fell on the crowd`,1],[`had fallen over the hall`,1],[`dropped on the crowd`,0,`English pairs hush with the verb fall, never drop or come`]],4],
+ [`a jovial …`,[[`host`,1],[`mood`,1],[`warning`,0,`jovial means cheerful and hearty, which clashes with a serious warning`],[`greeting`,1]],5],
+ [`… paraphernalia`,[[`camping`,1],[`fishing`,1],[`a single`,0,`paraphernalia is uncountable and refers to assorted gear, never "a single paraphernalia"`],[`wedding`,1]],7],
+ [`a perfunctory …`,[[`nod`,1],[`inspection`,1],[`masterpiece`,0,`perfunctory means done hastily with minimal care, never a masterpiece`],[`apology`,1]],8],
+ [`rattle off …`,[[`a list of names`,1],[`five excuses`,1],[`phone numbers`,1],[`a slow nap`,0,`you rattle off spoken items quickly from memory, never a nap`]],9],
+ [`… can lapse`,[[`a membership`,1],[`two hours`,0,`for neutral passing of time, English uses elapse, not lapse`],[`an old custom`,1],[`a contract`,1]],10],
+ [`… interminably`,[[`drag on`,1],[`talk`,1],[`wait`,1],[`blink`,0,`interminably describes something stretching on endlessly, not an instant blink`]],11],
+ [`stoutly …`,[[`defend a plan`,1],[`deny the rumor`,1],[`weigh fifty pounds`,0,`stoutly means firmly and resolutely, not heavily`],[`insist on the rules`,1]],16],
+ [`shabby …`,[[`treatment`,1],[`coat`,1],[`excuse`,1],[`sunrise`,0,`shabby describes worn-out things or unfair behavior, never a sunrise`]],17],
+ [`… daintily`,[[`sip tea`,1],[`step around a puddle`,1],[`fold a napkin`,1],[`slam a door`,0,`daintily describes neat, delicate movements, never slamming`]],18]
+];
+
+/* Stage 4b: build the frame from tiles (1 trap tile per set). ok lists every accepted order. */
+const FRAMES = [
+ {s:`The sudden change in schedule ___.`, tiles:[`sat`,`uneasily`,`with`,`the`,`committee`,`about`], ok:[`sat uneasily with the committee`], i:3},
+ {s:`She knew every route number and ___.`, tiles:[`rattled`,`them`,`off`,`from`,`memory`,`on`], ok:[`rattled them off from memory`], i:9},
+ {s:`In a busy kitchen, the puppy is ___.`, tiles:[`always`,`getting`,`underfoot`,`underfeet`], ok:[`always getting underfoot`], i:12},
+ {s:`By five o'clock, we finally ___.`, tiles:[`got`,`through`,`with`,`the`,`paperwork`,`to`], ok:[`got through with the paperwork`], i:14},
+ {s:`Martin politely ___ and walked toward the gate.`, tiles:[`disengaged`,`himself`,`from`,`the`,`crowd`,`of`], ok:[`disengaged himself from the crowd`], i:13},
+ {s:`Over the decades, the old harbor custom ___.`, tiles:[`was`,`allowed`,`to`,`lapse`,`elapse`], ok:[`was allowed to lapse`], i:10},
+ {s:`Just as the announcer tapped the microphone, ___.`, tiles:[`a`,`sudden`,`hush`,`fell`,`over`,`the`,`square`,`dropped`], ok:[`a sudden hush fell over the square`], i:4},
+ {s:`We somehow fit ___ into the back of the wagon.`, tiles:[`all`,`the`,`camping`,`paraphernalia`,`paraphernalias`], ok:[`all the camping paraphernalia`], i:7}
+];
+
+/* Stage 6: Russian to English. [Russian, English, calque or grammar note, itemIndex] */
+const RU = [
+ [`Новое решение комитета не давало покоя многим жителям.`,`The committee's new decision sat uneasily with many residents.`,`Use sit uneasily with sb for a decision or idea you dislike, and sit uneasily on sb for a role or freedom. Avoid literal calques like "did not give peace".`,3],
+ [`Как только дирижёр поднял палочку, в зале воцарилась внезапная тишина.`,`As soon as the conductor raised the baton, a sudden hush fell over the hall.`,`English pairs hush with the verb fall (a hush fell over / on), never "dropped" or "came". Keep the article "a" before hush.`,4],
+ [`В багажнике еле поместились все туристические принадлежности.`,`All the camping paraphernalia barely fit in the trunk.`,`Paraphernalia is uncountable: never "a paraphernalia" or "paraphernalias". In US English it usually takes a singular verb.`,7],
+ [`Он лишь машинально кивнул и прошёл мимо.`,`He gave only a perfunctory nod and walked past.`,`A perfunctory nod captures "для галочки" much better than literal "mechanical" or "formal".`,8],
+ [`Она знала все даты наизусть и оттараторила их без запинки.`,`She knew all the dates by heart and rattled them off without hesitating.`,`With a pronoun (it, them), split the phrasal verb: rattled them off, never "rattled off them". Do not confuse with rattle on (talk aimlessly).`,9],
+ [`Эту старую городскую традицию со временем забросили.`,`That old town tradition was eventually allowed to lapse.`,`Use lapse for rules, memberships, and traditions that fade out. For neutral passing of time ("two hours passed"), use elapse.`,10],
+ [`Щенок постоянно путается под ногами, пока я готовлю.`,`The puppy is constantly getting underfoot while I am cooking.`,`Always one word and singular foot: underfoot, never "underfeet" or "under foot".`,12],
+ [`Она вежливо отстранилась от шумной компании и вышла на крыльцо.`,`She politely disengaged herself from the noisy group and stepped onto the porch.`,`Disengage (oneself) takes from, never of. Both "disengaged herself from" and "disengaged from" are natural.`,13],
+ [`Как только мы покончим с бумагами, можно идти на обед.`,`As soon as we get through with the paperwork, we can go to lunch.`,`Get through with + noun/-ing means finish a chore. Watch the preposition: get through to sb means reach by phone or make someone understand.`,14],
+ [`Председатель твёрдо отстаивал прежний план, несмотря на критику.`,`The chair stoutly defended the old plan despite the criticism.`,`Stoutly means firmly and resolutely (stoutly defend, stoutly deny), never "heavily".`,16],
+ [`После стольких лет работы такое некрасивое отношение к нему всех возмутило.`,`After so many years of work, such shabby treatment upset everyone.`,`Shabby covers both worn-out objects (a shabby coat) and unfair, mean behavior (shabby treatment, a shabby excuse).`,17],
+ [`Она с вызовом подняла подбородок и отказалась садиться.`,`She raised her chin defiantly and refused to sit down.`,`Watch the spelling trap: defiantly (from defy) is completely different from definitely.`,19]
+];
+
+/* Stage 7: Town Hall Notes. Clara's bulletin notes, the target item to use, and a model reply. */
+const NOTES = [
+ {them:[`Morning! Are we setting up the kids' relay race right next to the bake-sale table again?`,`Last year the lemonade pitcher nearly went flying.`], use:1, model:`Let's move the race across the green. The kids get way too boisterous near the pastry tables.`},
+ {them:[`Mr. Hollis wants to know if the bandstand lawn dried out after last night's rain.`,`Can we set the folding chairs on the grass yet?`], use:12, model:`I just walked across the green, and it is still pretty wet underfoot. Let's wait an hour.`},
+ {them:[`Just checked the town hall shed.`,`Who is bringing the folding chairs, bunting, bell, and all the raffle gear?`], use:7, model:`Sam already loaded all the festival paraphernalia into his station wagon this morning.`},
+ {them:[`Quick question: should we ask the mayor to keep the opening remarks under five minutes?`,`Remember two summers ago?`], use:11, model:`Please do. Last time those speeches dragged on interminably while everyone stood in the sun.`},
+ {them:[`Martin says the permit forms and booth sign-ins are stacked two inches high on his desk.`,`Will he even make it out to the picnic by noon?`], use:14, model:`He told me he will join us on the green as soon as he gets through with the sign-in sheets.`},
+ {them:[`One last thing: Aunt Evelyn is bringing her fragile porcelain teacups for the judges' table.`,`Any chance they survive the morning?`], use:18, model:`Only if we seat the judges far from the relay race and remind them to lift every cup daintily.`}
+];
+
+/* Stage 8: Speak 90s, then write. [question, suggested item indices] + model answer per question */
+const SPEAK = [
+ [`Why do communities keep certain local traditions alive long after nobody remembers how they started?`,[4,10,16]],
+ [`Think of a public ceremony, meeting, or routine people attend mostly out of habit. What makes it feel alive, and what makes it feel empty?`,[8,9,11]],
+ [`When everyone around you goes along with a questionable rule, what does it take for one person to push back?`,[2,17,19]],
+ [`How do small-town social manners differ from big-city anonymity when neighbors disagree?`,[5,6,13]],
+ [`Describe a lively neighborhood event, street fair, or family gathering where you were asked to take on a new role or pitch in. What caught your eye?`,[1,3,12]],
+ [`When a tedious group task or public mistake puts everyone under pressure, how do people's manners change the mood?`,[0,14,15]]
+];
+const MODEL = [
+`Communities hold onto old rituals because familiar habits make a town feel steady. Even when nobody can explain the origin of a festival, [[a hush falls over]] the square the moment the opening bell rings, because everyone knows their cue. People worry that if one custom is allowed to [[lapse]], the neighborhood itself will start to drift apart. That is why older residents often [[stoutly]] defend the exact timetable of an event, even when a simpler format would make much more sense for everyone today.`,
+`The annual homeowners' meeting in my building is a classic example. Half the neighbors show up out of obligation, offer a [[perfunctory]] nod at the door, and check their watches every three minutes. Routine budget figures are [[rattled off]] at top speed even when nobody understands the math. Because the agenda never changes, the announcements drag on [[interminably]]. The one year it actually felt alive was when a new resident asked a genuine question and everyone started talking honestly.`,
+`Standing up to a group is harder than people admit, especially when a polite room treats disagreement as bad manners. Most adults fear an awkward silence almost as much as a formal [[reprimand]]. Even when people recognize [[shabby]] treatment of a coworker or neighbor, the majority often prefers to keep moving on autopilot. Usually nothing shifts until one person speaks up [[defiantly]] and breaks the illusion that everyone silently agrees.`,
+`In a big city, you can disagree with a neighbor on Tuesday and not see them again for a month. In a small town, you see the same faces at the bakery every morning, so people work hard to keep a [[jovial]] tone in public. Nobody wants to be whispered about as a neighborhood [[scold]] who ruins every gathering. When a conversation turns tense, the safest move is to stay polite and quietly [[disengage yourself from]] the argument before it becomes personal.`,
+`I still remember helping run my neighborhood's June street fair for the first time. A [[boisterous]] crowd packed the square before ten o'clock, and the grass by the bandstand was still damp [[underfoot]] from an early shower. Having to wear an official volunteer badge and tell neighbors where to park [[sat uneasily on]] me at first, since I had known most of them since childhood. Once the music started, though, everyone relaxed and the whole morning flew by.`,
+`How a group handles a long, frustrating morning depends almost entirely on people's tone. Whenever we are trying to [[get through with]] a mountain of tedious setup work, one person complaining [[petulantly]] can drain everyone's patience in five minutes. By contrast, if someone accidentally knocks over a stack of boxes and apologizes [[profusely]] while grabbing a broom, everyone laughs it off and pitches in. Adults forgive honest clumsiness much faster than they forgive sulkiness.`
+];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const FAST=/[?&]fast=1/.test(location.search);
+const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), main=$('#main');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"([^"]*)"/g,'\u201C$1\u201D').replace(/'/g,'\u2019');
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”"]/g,' ').replace(/[^a-z0-9'\- ]+/g,' ').replace(/\s+/g,' ').trim();
+const N=I.length;
+const hit=(i,txt)=>I[i].re.exec(txt)!==null&&!(I[i].no&&I[i].no.test(txt));
+function scramble(n){ /* random order where no item keeps its reference position and no reference neighbors stay neighbors */
+  for(let t=0;t<5000;t++){ const a=[...Array(n).keys()];
+    for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+    if(a.every((v,k)=>v!==k)&&a.every((v,k)=>k===0||Math.abs(v-a[k-1])!==1)) return a; }
+  return [...Array(n).keys()].reverse(); }
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- autosave ---------- */
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return (h>>>0).toString(36)}
+const SAVE_KEY='vp:the-lottery-lexical-trail:'+hash(JSON.stringify([I.map(x=>[x.c,x.m,x.re.source,x.no?x.no.source:'',x.q,x.a]),TEXT,FORKS,FRAMES,RU,NOTES.map(t=>[t.them,t.use,t.model]),SPEAK,MODEL]));
+function loadState(){try{return JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){return null}}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,FAST?0:300)}
+let WIPING=false;
+function saveNow(){if(WIPING)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function wipeState(){WIPING=true;clearTimeout(saveT);try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+window.addEventListener('pagehide',saveNow);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
+
+const fresh=()=>({stage:0,level:{},found:[],ccq:{queue:shuffle([...Array(N).keys()]),right:[]},
+  forks:{},frames:{},adv:{order:scramble(N),v:{},ok:[],tried:[]},ru:{v:{},shown:[]},
+  tn:{step:0,v:{},done:[],tried:[]},use:{sq:0,txt:{},done:[]},recall:{order:scramble(N),v:{},checked:false,best:null,when:null},
+  sortOrder:scramble(N),celebrated:[]});
+let S=loadState(); const RETURNING=!!S; if(!S) S=fresh();
+
+/* ---------- sound kit (1948 mid-century typewriter, post-office stamp & radio chimes) ---------- */
+const SFX=(function(){
+  let ctx=null,master=null,on=true,hushed=false;const log=[];
+  try{on=localStorage.getItem('vp:sound')!=='off'}catch(e){}
+  function ac(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{ctx=new AC()}catch(e){return null}
+    const comp=ctx.createDynamicsCompressor();comp.connect(ctx.destination);master=ctx.createGain();master.gain.value=.55;master.connect(comp)}
+    if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}return ctx}
+  function tone(f,at,dur,type,vol,slide){const c=ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+  function bell(f,at,dur,vol){/* warm vintage brass / vibraphone chime with antique metallic partials */
+    tone(f,at,dur,'sine',vol);tone(f*2.01,at,dur*.52,'sine',vol*.32);tone(f*2.99,at,dur*.26,'triangle',vol*.14)}
+  function noise(at,dur,vol,ft,f1,f2){const c=ctx,t=c.currentTime+at,len=Math.max(1,Math.floor(c.sampleRate*dur)),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=c.createBufferSource();src.buffer=buf;const fl=c.createBiquadFilter();fl.type=ft||'bandpass';fl.Q.value=1.6;fl.frequency.setValueAtTime(f1||1600,t);
+    if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.1,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(fl);fl.connect(g);g.connect(master);src.start(t);src.stop(t+dur+.05)}
+  function clack(at,vol){/* manual typewriter keybar striking platen */
+    noise(at,.024,vol||.13,'bandpass',2900,1500);tone(175,at,.032,'triangle',(vol||.13)*.65,92);noise(at+.016,.018,(vol||.13)*.55,'highpass',2200)}
+  const SOUNDS={
+    right:()=>{clack(0,.10);bell(1174.7,.028,.36,.15)},                                                                         /* typewriter key tap + carriage margin bell */
+    wrong:()=>{tone(135,0,.06,'triangle',.09,85);tone(185,.012,.28,'sine',.10,138)},                                            /* muted wooden desk knock + warm low tube sigh */
+    pop:  ()=>{clack(0,.14)},                                                                                                   /* crisp 1948 manual typewriter keystroke */
+    sent: ()=>{tone(155,0,.095,'triangle',.14,68);noise(0,.042,.09,'bandpass',900,420);noise(.045,.11,.06,'bandpass',1350,2500)}, /* post-office rubber date-stamp + blotter slide */
+    stage:()=>{[392.0,659.25,523.25].forEach((f,i)=>bell(f,i*.15,.40,.14))},                                                    /* classic 1940s three-note radio chime (G-E-C) */
+    win:  ()=>{[523.25,659.25,783.99,880.0,1046.5].forEach((f,i)=>bell(f,i*.10,i===4?.68:.30,.12));
+               noise(.46,.14,.065,'bandpass',1400,3000);bell(1568,.60,.62,.13);
+               for(let k=0;k<5;k++)noise(.72+k*.11,.045,.04,'bandpass',1700+k*150,2500)}                                        /* 1940s major-6th radio sign-off + carriage bell & paper flutter */
+  };
+  function play(n){if(!on||hushed||!SOUNDS[n])return;if(!ac())return;try{SOUNDS[n]();log.push(n)}catch(e){}}
+  function set(v){on=v;try{localStorage.setItem('vp:sound',v?'on':'off')}catch(e){}}
+  return {play,set,isOn:()=>on,hush:v=>{hushed=!!v},log};
+})();
+window.SFX=SFX;
+function drawMute(){const b=$('#mute'),on=SFX.isOn();b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',on?'false':'true');b.setAttribute('aria-label',on?'Sound on. Tap to mute.':'Sound off. Tap to turn on.')}
+drawMute();$('#mute').onclick=()=>{SFX.set(!SFX.isOn());drawMute();if(SFX.isOn())SFX.play('pop')};
+
+/* ---------- celebration ---------- */
+function rain(n,sage){if(RM||FAST)return;const box=$('#rain');for(let i=0;i<n;i++){const d=document.createElement('span');
+  if(sage||i%3===0)d.className='g'; else if(i%3===1)d.className='o';
+  d.textContent=sage?'✓':String(1+(Math.random()*26|0));d.style.left=Math.random()*96+'vw';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.5+'s';
+  d.style.setProperty('--r',(Math.random()>.5?'':'-')+(180+Math.random()*380)+'deg');box.appendChild(d);setTimeout(()=>d.remove(),4000)}}
+function celebrate(key,n){if(S.celebrated.includes(key))return;S.celebrated.push(key);save();SFX.play(key==='all'?'win':'stage');rain(n||26,key==='all')}
+
+/* ---------- slips left per stage ---------- */
+const STAGES=[`Sort`,`Notice`,`Meaning`,`Partners`,`Upgrade`,`Translate`,`Town Notes`,`Use it`,`Lock it in`];
+function remaining(){
+  const lv=Object.keys(S.level).length;
+  const forksDone=Object.values(S.forks).filter(f=>f.good).length, framesDone=Object.values(S.frames).filter(f=>f.good).length;
+  const recallRight=S.recall.best==null?0:S.recall.best;
+  return [N-lv, N-S.found.length, N-S.ccq.right.length, (FORKS.length-forksDone)+(FRAMES.length-framesDone), N-S.adv.ok.length,
+          RU.length-S.ru.shown.length, NOTES.length-S.tn.done.length, S.use.done.length?0:1, N-recallRight];
+}
+let lastRem=null;
+function drawBadges(){
+  const r=remaining(), tot=r.reduce((a,b)=>a+b,0);
+  const t=$('#total'); if(lastRem&&+t.textContent!==tot){t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump')}
+  t.textContent=tot; t.classList.toggle('zero',tot===0); if(tot===0)t.textContent='✓';
+  document.querySelectorAll('#nav button').forEach((b,i)=>{const bd=b.querySelector('.badge');
+    if(lastRem&&lastRem[i]!==r[i]&&r[i]<lastRem[i]){bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump')}
+    bd.textContent=r[i];bd.classList.toggle('zero',r[i]===0);b.classList.toggle('clear',r[i]===0)});
+  lastRem=r;
+  if(tot===0)celebrate('all',56);
+}
+function buildNav(){
+  $('#nav').innerHTML=STAGES.map((t,i)=>`<button type="button" data-i="${i}">${i+1}. ${t}<span class="badge">0</span></button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+}
+function go(i){
+  clearInterval(window._tm); SFX.hush(false);
+  S.stage=i; save();
+  document.querySelectorAll('#nav button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  const on=$('#nav').children[i]; if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest',behavior:FAST||RM?'auto':'smooth'});
+  $('#prev').style.visibility=i?'visible':'hidden'; $('#next').style.visibility=i<STAGES.length-1?'visible':'hidden';
+  main.innerHTML=''; R[i](); drawBadges();
+  const top=document.querySelector('.bar').getBoundingClientRect().top+window.pageYOffset;
+  if(window.pageYOffset>top) window.scrollTo(0,top);
+}
+$('#prev').onclick=()=>go(S.stage-1);
+$('#next').onclick=()=>go(S.stage+1);
+let wipeArmed=false;
+$('#wipe').onclick=()=>{if(!wipeArmed){wipeArmed=true;$('#wipe').textContent='Tap again to clear everything on this page';setTimeout(()=>{wipeArmed=false;$('#wipe').textContent='Start over'},4000);return}
+  wipeState();location.reload()};
+const head=(n,h,t)=>`<div class="shead"><span class="badge">${n}</span><div><h2>${h}</h2><p>${t}</p></div></div>`;
+const short=i=>I[i].c;
+function markText(s){return esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}
+
+/* ---------- STAGES ---------- */
+const R=[];
+
+/* 1 Sort: honest self-assessment, unchecked */
+R[0]=()=>{
+  main.innerHTML=`<section class="stage">`+head(1,`Where do you stand?`,`Be honest. Sort all 20 items. Nothing is graded here: your picks tag priority dashed chips for you in stage 8.`)+
+  `<div class="grid">`+S.sortOrder.map((i,k)=>`<div class="card" style="animation-delay:${FAST?0:k*.025}s"><div class="chunk">${esc(I[i].c)}</div>
+   <div class="lv" data-i="${i}">${[`I use it`,`I get it`,`New to me`].map((l,k2)=>`<button type="button" data-k="${k2}" class="${S.level[i]===k2?'on':''}">${l}</button>`).join('')}</div></div>`).join('')+`</div>
+   <p class="hand" id="sum"></p></section>`;
+  const sum=()=>{const v=Object.values(S.level);$('#sum').textContent=v.length?`Sorted ${v.length} of ${N} · I use it: ${v.filter(x=>x===0).length} · I get it: ${v.filter(x=>x===1).length} · New to me: ${v.filter(x=>x===2).length}`:''};
+  main.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{const i=+b.parentNode.dataset.i;S.level[i]=+b.dataset.k;
+    b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sum();save();drawBadges();
+    if(Object.keys(S.level).length===N)celebrate('s0')});
+  sum();
+};
+
+/* 2 Notice in the wild */
+R[1]=()=>{
+  main.innerHTML=`<section class="stage">`+head(2,`Notice in the wild`,`Read the June morning scene once for the picture. Then tap every word or phrase you recognize from the 20 items.`)+
+  `<div class="card text">`+TEXT.map(p=>`<p>`+esc(p).replace(/\[\[(\d+)\|(.+?)\]\]/g,(m,i,t)=>`<span class="t ${S.found.includes(+i)?'f':''}" data-i="${i}">${t}</span>`)+`</p>`).join('')+`</div>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="hand" id="cnt"></span><button type="button" class="btn ghost sm" id="rev" hidden>Show me the ones I missed</button></div>
+  <div class="detail" id="det"><span class="mute">Tap a target word or phrase to see its meaning, Russian gloss, and usage note.</span></div></section>`;
+  let misses=0;
+  const cnt=()=>{$('#cnt').textContent=`Found ${S.found.length} of ${N}`;$('#rev').hidden=!(S.found.length>=7||misses>=4)||S.found.length===N};
+  main.querySelectorAll('.text p').forEach(p=>p.onclick=e=>{
+    const s=e.target.closest('span.t');
+    if(!s){misses++;p.classList.remove('miss');void p.offsetWidth;p.classList.add('miss');SFX.play('wrong');cnt();return}
+    const i=+s.dataset.i,isNew=!S.found.includes(i);
+    if(isNew){S.found.push(i);s.classList.add('f');SFX.play('right');save();drawBadges()}
+    $('#det').innerHTML=`<div class="pilltag">${esc(I[i].c)}</div> <span class="ru">${esc(I[i].ru)}</span><div>${esc(I[i].m[0].toUpperCase()+I[i].m.slice(1))}.</div><div class="mute small">${esc(I[i].n)}</div>`;
+    cnt(); if(S.found.length===N)celebrate('s1');
+  });
+  $('#rev').onclick=()=>{main.querySelectorAll('span.t').forEach(s=>{s.classList.add('f');if(!S.found.includes(+s.dataset.i))S.found.push(+s.dataset.i)});save();cnt();drawBadges()};
+  cnt();
+};
+
+/* 3 Meaning: either/or CCQs, wrong answers go to the back of the queue */
+R[2]=()=>{
+  main.innerHTML=`<section class="stage">`+head(3,`Do you really get it?`,`Quick either/or concept checks for all 20 items. A wrong answer sends the item to the back of the queue, so it comes back around.`)+`<div class="prog"><i id="pg"></i></div><div id="q"></div></section>`;
+  const show=()=>{
+    $('#pg').style.width=(S.ccq.right.length/N*100)+'%';
+    if(!S.ccq.queue.length){$('#q').innerHTML=`<div class="card"><span class="okc">All ${N} cleared.</span> <span class="mute">Next: the natural partners and frames each item keeps.</span></div>`;celebrate('s2');return}
+    const i=S.ccq.queue[0],q=I[i].q;
+    $('#q').innerHTML=`<div class="card"><div class="q">${esc(q[0])}</div><div class="opts"><button type="button" class="opt">${esc(q[1])}</button><button type="button" class="opt">${esc(q[2])}</button></div><div class="fb" id="fb"></div></div>`;
+    const bs=[...main.querySelectorAll('.opt')];
+    bs.forEach((b,k)=>b.onclick=()=>{
+      bs.forEach(x=>x.disabled=true);const ok=k===q[3];
+      bs[q[3]].classList.add('r');if(!ok)b.classList.add('w');
+      S.ccq.queue.shift();if(ok){if(!S.ccq.right.includes(i))S.ccq.right.push(i)}else S.ccq.queue.push(i);
+      SFX.play(ok?'right':'wrong');save();drawBadges();
+      $('#fb').className='fb show';
+      $('#fb').innerHTML=`<b>${esc(I[i].c)}</b>: ${esc(I[i].m)}.<div class="mute small">${esc(I[i].n)}</div><p style="margin:10px 0 0"><button type="button" class="btn sm" id="nx">Next</button></p>`;
+      $('#nx').onclick=show;$('#nx').focus({preventScroll:true});
+    });
+  };
+  show();
+};
+
+/* 4 Partners: Part A collocation forks + Part B build the frame */
+R[3]=()=>{
+  main.innerHTML=`<section class="stage">`+head(4,`Which words go together?`,`Part A: each stem pairs naturally with three of the four options. Pick the three that fit, then check. Part B: assemble the exact frame from the tiles. One tile in each set is a trap.`)+
+  `<h3 class="hand" style="font-size:22px;margin:4px 0 8px">Part A · Collocation forks</h3><div class="grid" id="forks"></div>
+   <h3 class="hand" style="font-size:22px;margin:18px 0 8px">Part B · Build the frame</h3><div id="frames"></div></section>`;
+  FORKS.forEach((f,fi)=>{
+    const st=S.forks[fi]||{sel:[],checked:false,good:false};
+    const c=document.createElement('div');c.className='card fork';
+    c.innerHTML=`<div class="stem">${esc(f[0])}</div><div class="row">${f[1].map((o,k)=>`<button type="button" class="pill" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>
+     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost sm chk">Check</button></div><div class="fb small"></div>`;
+    $('#forks').appendChild(c);
+    const ps=[...c.querySelectorAll('.pill')];
+    const paint=(checked)=>{ps.forEach((p,k)=>{const sel=st.sel.includes(k),ok=!!f[1][k][1];p.classList.toggle('sel',sel&&!checked);p.classList.remove('r','w','m');
+        if(checked){if(sel&&ok)p.classList.add('r');else if(sel&&!ok)p.classList.add('w');else if(!sel&&ok)p.classList.add('m')}});
+      if(checked){const odd=f[1].find(o=>!o[1]);c.querySelector('.fb').innerHTML=(st.good?`<span class="okc">Right.</span> `:`<span class="badc">Not quite.</span> Dashed = it fits, but you left it out. `)+`Odd one out: <b>${esc(odd[0])}</b>, because ${esc(odd[2])}.`}
+      else c.querySelector('.fb').innerHTML=''};
+    ps.forEach((p,k)=>p.onclick=()=>{if(st.checked&&st.good)return;st.checked=false;st.sel=st.sel.includes(k)?st.sel.filter(x=>x!==k):[...st.sel,k];S.forks[fi]=st;save();paint(false)});
+    c.querySelector('.chk').onclick=()=>{if(!st.sel.length)return;st.checked=true;st.good=f[1].every((o,k)=>!!o[1]===st.sel.includes(k));S.forks[fi]=st;
+      SFX.play(st.good?'right':'wrong');paint(true);save();drawBadges();checkPartners()};
+    paint(st.checked);
+  });
+  FRAMES.forEach((f,fi)=>{
+    const st=S.frames[fi]||{built:[],good:false};
+    const c=document.createElement('div');c.className='card frame';
+    const order=st.order||(st.order=shuffle(f.tiles.map((_,k)=>k)));S.frames[fi]=st;
+    c.innerHTML=`<div class="s">${esc(f.s).replace('___','<span class="hand">______</span>')}</div><div class="slotline"></div><div class="row tray">${order.map(k=>`<button type="button" class="tile" data-k="${k}">${esc(f.tiles[k])}</button>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn ghost sm chk">Check</button><button type="button" class="btn ghost sm clr">Clear</button></div><div class="fb small"></div>`;
+    $('#frames').appendChild(c);
+    const line=c.querySelector('.slotline');
+    const draw=()=>{line.innerHTML=st.built.map(k=>`<button type="button" class="tile" data-k="${k}">${esc(f.tiles[k])}</button>`).join('');
+      c.querySelectorAll('.tray .tile').forEach(t=>t.classList.toggle('used',st.built.includes(+t.dataset.k)));
+      line.classList.toggle('r',st.good);
+      line.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(st.good)return;st.built=st.built.filter(x=>x!==+t.dataset.k);c.querySelector('.fb').innerHTML='';save();draw()})};
+    c.querySelectorAll('.tray .tile').forEach(t=>t.onclick=()=>{if(st.good)return;const k=+t.dataset.k;if(st.built.includes(k))return;st.built.push(k);c.querySelector('.fb').innerHTML='';save();draw()});
+    c.querySelector('.clr').onclick=()=>{if(st.good)return;st.built=[];c.querySelector('.fb').innerHTML='';save();draw()};
+    c.querySelector('.chk').onclick=()=>{if(!st.built.length)return;const said=st.built.map(k=>f.tiles[k]).join(' ');st.good=f.ok.includes(said);
+      SFX.play(st.good?'right':'wrong');
+      if(st.good)c.querySelector('.fb').innerHTML=`<span class="okc">Yes.</span> ${esc(f.s.replace('___',said))}`;
+      else{line.classList.remove('w');void line.offsetWidth;line.classList.add('w');c.querySelector('.fb').innerHTML=`<span class="badc">Not yet.</span> Check the grammar, small words, and tile order.`}
+      S.frames[fi]=st;save();draw();drawBadges();checkPartners()};
+    draw(); if(st.good)c.querySelector('.fb').innerHTML=`<span class="okc">Yes.</span> ${esc(f.s.replace('___',st.built.map(k=>f.tiles[k]).join(' ')))}`;
+  });
+  function checkPartners(){if(remaining()[3]===0)celebrate('s3')}
+};
+
+/* 5 Upgrade: plain paraphrase -> target item typed from memory */
+R[4]=()=>{
+  main.innerHTML=`<section class="stage">`+head(5,`Upgrade the plain version`,`The highlighted part is accurate but plain. Type the target word or phrase that sharpens it, in the form the sentence needs. No word bank and no first-letter hints.`)+
+  `<div class="prog"><i id="pg"></i></div><div id="advs"></div></section>`;
+  const pg=()=>$('#pg').style.width=(S.adv.ok.length/N*100)+'%';
+  S.adv.order.forEach((i,k)=>{
+    const c=document.createElement('div');c.className='card adv';c.style.animationDelay=(FAST?0:k*.025)+'s';
+    c.innerHTML=`<div class="s">${esc(I[i].a).replace(/\[(.+?)\]/,'<b>$1</b>')}</div>
+     <div class="row"><input type="text" placeholder="your upgrade" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Upgrade ${k+1}"><button type="button" class="btn sm chk">Check</button><button type="button" class="btn ghost sm rev" hidden>Show target</button></div><div class="fb"></div>`;
+    $('#advs').appendChild(c);
+    const inp=c.querySelector('input'),fb=c.querySelector('.fb'),rev=c.querySelector('.rev');
+    inp.value=S.adv.v[i]||'';
+    const okNow=()=>{inp.className='r';fb.innerHTML=`<span class="okc">Yes.</span> <span class="mute small">${esc(I[i].n)}</span>`};
+    if(S.adv.ok.includes(i))okNow(); else if(S.adv.tried.includes(i))rev.hidden=false;
+    inp.oninput=()=>{S.adv.v[i]=inp.value;inp.className='';save()};
+    const check=()=>{const v=norm(inp.value);if(!v)return;
+      if(!S.adv.tried.includes(i))S.adv.tried.push(i);
+      const whole=norm(I[i].a.replace(/\[.+?\]/,' '+inp.value+' '));
+      if(hit(i,whole)){if(!S.adv.ok.includes(i))S.adv.ok.push(i);okNow();SFX.play('right');if(S.adv.ok.length===N)celebrate('s4')}
+      else{inp.classList.remove('w');void inp.offsetWidth;inp.className='w';fb.innerHTML=`<span class="badc">Not the target from our list.</span> <span class="mute small">Your wording may still be good English, or a grammar detail needs adjusting.</span>`;rev.hidden=false;SFX.play('wrong')}
+      save();pg();drawBadges()};
+    c.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+    rev.onclick=()=>{fb.innerHTML=`Target: <b>${esc(I[i].c)}</b>. <span class="mute small">${esc(I[i].n)}</span> <span class="mute small">Type it in the right form to clear the slip.</span>`};
+  });
+  pg();
+};
+
+/* 6 Translate: Russian -> English, attempt first, then compare */
+R[5]=()=>{
+  main.innerHTML=`<section class="stage">`+head(6,`Say it in English`,`Type or say your English version first, then compare. These 12 sentences target the trickiest Russian calques and grammar traps.`)+`<div id="rus"></div></section>`;
+  RU.forEach((x,k)=>{
+    const c=document.createElement('div');c.className='card';c.style.animationDelay=(FAST?0:k*.025)+'s';
+    c.innerHTML=`<div class="rus">${esc(x[0])}</div><div class="row" style="margin-top:10px"><input type="text" placeholder="your English version" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Translation ${k+1}"><button type="button" class="btn sm cmp">Compare</button></div><div class="reveal" hidden></div>`;
+    $('#rus').appendChild(c);
+    const inp=c.querySelector('input'),rv=c.querySelector('.reveal');inp.value=S.ru.v[k]||'';
+    const showIt=()=>{const used=hit(x[3],norm(inp.value));
+      rv.innerHTML=`<b>${esc(x[1])}</b><div class="mute small">${esc(x[2])}</div><div class="small" style="margin-top:4px">${used?`<span class="okc">You used ${esc(I[x[3]].c)}.</span>`:`<span class="mute">Target item: ${esc(I[x[3]].c)}. Say the English version aloud once more.</span>`}</div>`;rv.hidden=false};
+    if(S.ru.shown.includes(k))showIt();
+    inp.oninput=()=>{S.ru.v[k]=inp.value;save()};
+    const cmp=()=>{if(!norm(inp.value)){inp.classList.remove('w');void inp.offsetWidth;inp.className='w';return}inp.className='';
+      if(!S.ru.shown.includes(k))S.ru.shown.push(k);showIt();SFX.play(hit(x[3],norm(inp.value))?'right':'pop');save();drawBadges();if(S.ru.shown.length===RU.length)celebrate('s5')};
+    c.querySelector('.cmp').onclick=cmp;inp.onkeydown=e=>{if(e.key==='Enter')cmp()};
+  });
+};
+
+/* 7 Town Hall Notes: post-office bulletin exchange with neighbor Clara */
+R[6]=()=>{
+  main.innerHTML=`<section class="stage">`+head(7,`Town Hall Notes`,`You and your neighbor Clara are leaving quick notes on the Post Office Bulletin before Saturday's summer fair. Reply in your own words using the required target item.`)+
+  `<div class="board"><div class="top"><strong>Post Office Bulletin</strong><small>June Summer Fair Committee · Notes with Clara</small></div><div class="notes" id="notes"></div><div id="need" class="small" style="margin-top:10px"></div>
+   <div class="compose"><input type="text" id="reply" placeholder="Write your note to Clara..." autocomplete="off" autocapitalize="sentences" aria-label="Your note"><button type="button" class="send" id="send" aria-label="Post note">↑</button></div>
+   <div class="fb small" id="tfb"></div></div></section>`;
+  const box=$('#notes');
+  const add=(cls,txt)=>{const d=document.createElement('div');d.className='slip '+cls;d.textContent=txt;box.appendChild(d);return d};
+  /* replay finished turns instantly */
+  for(let s=0;s<S.tn.step&&s<NOTES.length;s++){NOTES[s].them.forEach(t=>add('them',t));add('me',S.tn.v[s]||'');add('meta','Model note: '+NOTES[s].model)}
+  const step=()=>{
+    const s=S.tn.step;
+    if(s>=NOTES.length){$('#need').innerHTML='';$('#reply').disabled=true;$('#send').disabled=true;add('meta','Bulletin cleared. Six target items used in natural replies.');celebrate('s6');return}
+    const t=NOTES[s];let k=0;
+    const typing=document.createElement('div');typing.className='typing';typing.innerHTML='<i></i><i></i><i></i>';
+    const next=()=>{if(!box.isConnected)return;if(k<t.them.length){box.appendChild(typing);setTimeout(()=>{if(!box.isConnected)return;typing.remove();add('them',t.them[k]);SFX.play('pop');k++;next()},FAST?0:680)}
+      else{$('#need').innerHTML=`Use: <span class="need">${esc(I[t.use].c)}</span>`;$('#reply').value=S.tn.draft||'';$('#reply').focus({preventScroll:true})}};
+    next();
+  };
+  const send=()=>{
+    const s=S.tn.step;if(s>=NOTES.length)return;const t=NOTES[s],raw=$('#reply').value.trim();if(!raw)return;
+    if(!S.tn.tried.includes(s))S.tn.tried.push(s);
+    if(hit(t.use,norm(raw))){
+      add('me',raw);SFX.play('sent');S.tn.v[s]=raw;if(!S.tn.done.includes(s))S.tn.done.push(s);S.tn.step++;S.tn.draft='';$('#reply').value='';$('#tfb').innerHTML='';
+      setTimeout(()=>{if(!box.isConnected)return;add('meta','Model note: '+t.model);save();drawBadges();step()},FAST?0:450);
+    } else {
+      SFX.play('wrong');$('#reply').classList.remove('w');void $('#reply').offsetWidth;$('#reply').className='w';
+      S.tn.fails=S.tn.fails||{};S.tn.fails[s]=(S.tn.fails[s]||0)+1;
+      $('#tfb').innerHTML=`<span class="badc">Not posted yet.</span> Work in <b>${esc(I[t.use].c)}</b> in the form your sentence needs.`+
+        (S.tn.fails[s]>=2?` <button type="button" class="btn ghost sm" id="peek">See a model note</button>`:'');
+      const pk=$('#peek');if(pk)pk.onclick=()=>{$('#tfb').innerHTML=`<span class="mute">Model note:</span> ${esc(t.model)} <span class="mute">Now post your own version.</span>`};
+    }
+    save();
+  };
+  $('#send').onclick=send;$('#reply').onkeydown=e=>{if(e.key==='Enter')send()};
+  $('#reply').oninput=()=>{S.tn.draft=$('#reply').value;$('#reply').className='';save()};
+  step();
+};
+
+/* 8 Use it: speak for 90 seconds, then write; all 20 chips light up */
+R[7]=()=>{
+  const q=SPEAK[S.use.sq],pri=Object.keys(S.level).filter(i=>S.level[i]>0).map(Number);
+  main.innerHTML=`<section class="stage">`+head(8,`Now say something real`,`Pick a question. Answer it aloud for 90 seconds, aiming for the three suggested items. Then write your response: every target item lights up as you use it. Dashed chips mark items you flagged as not yet yours in stage 1.`)+
+  `<div class="row" style="margin-bottom:12px">${SPEAK.map((_,k)=>`<button type="button" class="btn sm ${k===S.use.sq?'':'ghost'}" data-q="${k}">Q${k+1}${S.use.done.includes(k)?' ✓':''}</button>`).join('')}</div>
+  <div class="card"><div class="q">${esc(q[0])}</div>
+   <div class="row"><button type="button" class="btn sage sm" id="tm">Start 90 seconds</button><span class="timer" id="tt"></span></div>
+   <p class="small mute" style="margin:12px 0 6px">Target items used</p><div class="chips" id="chips"></div>
+   <p style="margin:14px 0 0"><textarea id="ta" placeholder="Write 5 to 7 sentences. Adjust forms naturally: rattled them off, sat uneasily with me, getting underfoot..." aria-label="Your answer"></textarea></p>
+   <div class="fb" id="res"></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Model answer</b><button type="button" class="btn ghost sm" id="mb">Show</button></div>
+   <p class="mute small" id="mh" style="margin:8px 0 0">Write at least 40 words of your own first.</p><div class="model" id="mo" hidden></div></div></section>`;
+  const ta=$('#ta');ta.value=S.use.txt[S.use.sq]||'';
+  const draw=()=>{const v=norm(ta.value);let n=0,need=0;
+    $('#chips').innerHTML=I.map((it,i)=>{const hit2=hit(i,v);if(hit2){n++;if(q[1].includes(i))need++}
+      return `<span class="chip ${q[1].includes(i)?'needc':''} ${pri.includes(i)?'pri':''} ${hit2?'hit':''}">${esc(short(i))}</span>`}).join('');
+    const words=(ta.value.trim().match(/\S+/g)||[]).length;
+    $('#res').innerHTML=v?`${n} target item${n===1?'':'s'} used, ${need} of 3 suggested (${words} word${words===1?'':'s'}). ${n>=3?`<span class="okc">Now reread it: does each word sound like your own voice?</span>`:`<span class="mute">Aim for at least three target items.</span>`}`:'';
+    $('#mb').disabled=words<40;$('#mh').hidden=words>=40;
+    if(n>=3&&!S.use.done.includes(S.use.sq)){S.use.done.push(S.use.sq);save();drawBadges();celebrate('s7')}};
+  ta.oninput=()=>{S.use.txt[S.use.sq]=ta.value;save();draw()};draw();
+  $('#mb').onclick=()=>{const m=$('#mo');m.hidden=!m.hidden;$('#mb').textContent=m.hidden?'Show':'Hide';
+    m.innerHTML=`<p>${markText(MODEL[S.use.sq])}</p><p class="mute small">Now cover the model and retell the idea aloud from memory, keeping the highlighted items and swapping in your own examples.</p>`};
+  main.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{clearInterval(window._tm);S.use.sq=+b.dataset.q;save();R[7]()});
+  $('#tm').onclick=()=>{clearInterval(window._tm);let s=FAST?1:90;$('#tt').textContent=s+'s';
+    window._tm=setInterval(()=>{s--;$('#tt').textContent=s>0?s+'s':'Time!';if(s<=0){clearInterval(window._tm);SFX.play('stage');$('#tt').textContent='Time! Which words came out easily?'}},1000)};
+};
+
+/* 9 Lock it in: delayed recall from definition only */
+R[8]=()=>{
+  const when=S.recall.when?new Date(S.recall.when):null;
+  main.innerHTML=`<section class="stage">`+head(9,`Lock it in`,`Best done a day or two after the other stages, without peeking back. Read the definition and type the target item from memory. Retrieval after a gap makes vocabulary stick.`)+
+  `<div class="card"><p class="hand" id="last" style="margin:0 0 6px">${when?`Last try: ${when.toLocaleDateString()} · best ${S.recall.best} of ${N}`:`First try`}</p><div id="rcs"></div>
+   <div class="row" style="margin-top:12px"><button type="button" class="btn" id="rck">Check all</button><button type="button" class="btn ghost" id="rnew">New round</button></div><div class="fb" id="rres"></div></div></section>`;
+  S.recall.order.forEach((i,k)=>{
+    const d=document.createElement('div');d.className='rc';
+    d.innerHTML=`<span class="badge num">${k+1}</span><span class="mean">${esc(I[i].m[0].toUpperCase()+I[i].m.slice(1))}</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Item ${k+1}"><span class="ans" hidden></span>`;
+    $('#rcs').appendChild(d);const inp=d.querySelector('input');inp.value=S.recall.v[i]||'';
+    inp.oninput=()=>{S.recall.v[i]=inp.value;inp.className='';save()};
+  });
+  const mark=()=>{let r=0;[...$('#rcs').children].forEach((d,k)=>{const i=S.recall.order[k],inp=d.querySelector('input'),a=d.querySelector('.ans');const ok=hit(i,norm(inp.value));if(ok)r++;
+      inp.className=inp.value.trim()?(ok?'r':'w'):'w';a.hidden=false;a.innerHTML=ok?`<span class="okc">✓</span>`:`<span class="mute">Target: <b>${esc(I[i].c)}</b></span>`});return r};
+  if(S.recall.checked)mark();
+  $('#rck').onclick=()=>{const r=mark();S.recall.checked=true;S.recall.when=Date.now();S.recall.best=Math.max(S.recall.best||0,r);
+    $('#rres').innerHTML=`${r} of ${N} from memory. ${r===N?`<span class="okc">Locked in.</span>`:`<span class="mute">Come back tomorrow and press New round. The ones you missed will feel easier next time.</span>`}`;
+    $('#last').textContent=`Last try: ${new Date(S.recall.when).toLocaleDateString()} · best ${S.recall.best} of ${N}`;
+    SFX.play(r===N?'right':'pop');save();drawBadges();if(r===N)celebrate('s8')};
+  $('#rnew').onclick=()=>{S.recall.v={};S.recall.checked=false;S.recall.order=scramble(N);save();R[8]()};
+};
+
+/* ---------- start ---------- */
+buildNav();
+go(Math.min(S.stage||0,STAGES.length-1));
+if(RETURNING){const t=document.createElement('div');t.className='toast';t.innerHTML='Welcome back. Your progress is saved. <button type="button">Start over</button>';
+  document.body.appendChild(t);t.querySelector('button').onclick=()=>{wipeState();location.reload()};setTimeout(()=>t.remove(),FAST?1500:5000)}
+</script>
+</body>
+</html>

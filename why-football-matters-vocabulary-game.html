@@ -82,6 +82,9 @@ h1{font-family:Georgia,serif;font-size:clamp(2.9rem,6.2vw,5.25rem);line-height:.
 input[type=text],textarea{width:100%;border:1px solid #aebfad;border-radius:9px;background:#fff;color:var(--ink);padding:11px 13px;line-height:1.5}
 textarea{min-height:116px;resize:vertical}
 .field-prompt{margin-bottom:12px}
+.challenge-context{margin-bottom:12px}
+.challenge-context mark{background:var(--lime);color:inherit;border-radius:3px;padding:0 2px}
+.challenge-stem{padding:11px 15px;background:var(--sage);border-radius:8px;color:var(--green);font-weight:680;line-height:1.55}
 .answer-label{display:block;font-weight:725;font-size:.9rem;margin:10px 0 6px}
 .cues{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:13px 0 18px}
 .cues li{background:var(--sage);border:1px solid #cfddca;border-radius:6px;padding:5px 8px;font-size:.85rem;font-weight:650}
@@ -298,298 +301,759 @@ const ITEMS = [
 ];
 const DRILLS = [
   {
-    "choose": "School parades are ___ the town’s identity.",
-    "options": [
-      "deeply ingrained in the fabric of",
-      "deeply ingrained on the fabric of",
-      "deeply ingrained to the fabric of"
-    ],
-    "recall": "Local election nights are ___ this community.",
-    "answer": "deeply ingrained in the fabric of",
-    "accept": [
-      "deeply ingrained in",
-      "deeply ingrained in the fabric of",
-      "ingrained in the fabric of"
-    ],
+    "meaning": {
+      "context": "Even after the festival lost its sponsors, neighbors kept organizing it. It was [[deeply ingrained in the fabric of]] the town.",
+      "options": [
+        "It had become part of the town’s identity.",
+        "It depended on a small circle of long-time sponsors.",
+        "It stayed popular because it changed with the times."
+      ],
+      "reason": "The phrase describes how firmly established the custom is, even when its funding changes."
+    },
+    "kickoff": {
+      "context": "The tradition survived several changes of ownership and is now part of the town’s identity.",
+      "gap": "The opening-day parade is ___ the town.",
+      "options": [
+        "deeply ingrained in the fabric of",
+        "carefully adapted to the needs of",
+        "closely associated with the founding of"
+      ],
+      "reason": "Ingrained in the fabric of expresses a firmly rooted cultural role. The alternatives describe adaptation or an origin story."
+    },
+    "first": {
+      "gap": "Locals kept running the parade after the funding disappeared. It’s ___ community life.",
+      "answer": "deeply ingrained in the fabric of",
+      "accept": [
+        "deeply ingrained in the fabric of",
+        "ingrained in the fabric of",
+        "deeply ingrained in"
+      ]
+    },
+    "review": {
+      "gap": "The idea of a Sunday family dinner is ___ life here. People keep the tradition even after they move away.",
+      "answer": "deeply ingrained in the fabric of",
+      "accept": [
+        "deeply ingrained in the fabric of",
+        "ingrained in the fabric of",
+        "deeply ingrained in"
+      ]
+    },
     "pattern": "ingrained in (the fabric of)?"
   },
   {
-    "choose": "We had to open another entrance because of ___ people arriving at once.",
-    "options": [
-      "the sheer number of",
-      "the sheer amount of",
-      "the sheer deal of"
-    ],
-    "recall": "The organizers were overwhelmed by ___ volunteers who signed up.",
-    "answer": "the sheer number of",
-    "accept": [
-      "the sheer number of"
-    ],
+    "meaning": {
+      "context": "The [[sheer number of]] complaints forced the league to add a second hotline.",
+      "options": [
+        "The volume of complaints alone was enough to force action.",
+        "A higher share of callers were complaining than before.",
+        "Complaints became more serious as the season went on."
+      ],
+      "reason": "Sheer emphasizes the scale of the count. It makes no claim about the proportion or severity."
+    },
+    "kickoff": {
+      "context": "The line was manageable until hundreds arrived at once. The size of the crowd alone triggered the change.",
+      "gap": "They opened another gate because of ___ fans arriving at once.",
+      "options": [
+        "the sheer number of",
+        "the rising proportion of",
+        "the steady flow of"
+      ],
+      "reason": "Sheer number identifies absolute volume. A proportion needs a comparison group, and a steady flow does not express a sudden surge."
+    },
+    "first": {
+      "gap": "The building could handle either crowd separately. What overwhelmed the staff was ___ people arriving at once.",
+      "answer": "the sheer number of",
+      "accept": [
+        "the sheer number of"
+      ]
+    },
+    "review": {
+      "gap": "The portal could handle complicated forms. It crashed because of ___ people filing at the same time.",
+      "answer": "the sheer number of",
+      "accept": [
+        "the sheer number of"
+      ]
+    },
     "pattern": "sheer number of"
   },
   {
-    "choose": "The two neighbors were ___ over where to put the fence.",
-    "options": [
-      "at each other’s throats",
-      "on each other’s throats",
-      "at each other’s throat"
-    ],
-    "recall": "The board members are ___ over who should lead the team.",
-    "answer": "at each other’s throats",
-    "accept": [
-      "at each other’s throats"
-    ],
+    "meaning": {
+      "context": "Two board members who had once worked well together are now [[at each other’s throats]] over the budget.",
+      "options": [
+        "They are in an openly hostile conflict.",
+        "They are competing for the same position while staying cordial.",
+        "They are divided on the budget and have agreed to table it."
+      ],
+      "reason": "The idiom suggests open hostility. It goes beyond being on opposite sides of an issue."
+    },
+    "kickoff": {
+      "context": "The disagreement has turned into an openly hostile fight between the two co-captains.",
+      "gap": "The co-captains are ___ over who should start.",
+      "options": [
+        "at each other’s throats",
+        "at opposite ends of the spectrum",
+        "at an impasse"
+      ],
+      "reason": "All three can describe a disagreement. Only the first specifically conveys hostility."
+    },
+    "first": {
+      "gap": "The merger went from a disagreement behind closed doors to a public feud. Now the two directors are ___ over who will run the new company.",
+      "answer": "at each other’s throats",
+      "accept": [
+        "at each other’s throats"
+      ]
+    },
+    "review": {
+      "gap": "The two parents are ___ over the team’s travel costs. Both have started sending angry messages to the entire group.",
+      "answer": "at each other’s throats",
+      "accept": [
+        "at each other’s throats"
+      ]
+    },
     "pattern": "at each other's throats"
   },
   {
-    "choose": "With a scholarship ___, she couldn’t afford to miss the deadline.",
-    "options": [
-      "on the line",
-      "in the line",
-      "at the line"
-    ],
-    "recall": "After three losses, the coach’s job was ___.",
-    "answer": "on the line",
-    "accept": [
-      "on the line"
-    ],
+    "meaning": {
+      "context": "With a sponsorship deal [[on the line]], the club had until Friday to settle the dispute.",
+      "options": [
+        "The club could lose the deal depending on what happened next.",
+        "The deal would go ahead once Friday’s deadline had passed.",
+        "The sponsor was waiting to announce a deal that was already secure."
+      ],
+      "reason": "On the line means at risk. The sponsorship is unsettled, and it could be lost."
+    },
+    "kickoff": {
+      "context": "The board’s vote could cost him the coach’s job he already holds.",
+      "gap": "His job is ___ ahead of the vote.",
+      "options": [
+        "on the line",
+        "up for grabs",
+        "in the pipeline"
+      ],
+      "reason": "On the line puts an existing job at risk. Up for grabs suggests something available to be won."
+    },
+    "first": {
+      "gap": "A failed safety inspection could cost her the license she needs to work. Her whole career is ___.",
+      "answer": "on the line",
+      "accept": [
+        "on the line"
+      ]
+    },
+    "review": {
+      "gap": "If the sponsor walks away, the club could fold. Its future is ___ at tomorrow’s meeting.",
+      "answer": "on the line",
+      "accept": [
+        "on the line"
+      ]
+    },
     "pattern": "on the line"
   },
   {
-    "choose": "You’ll follow the broadcast more easily once you ___.",
-    "options": [
-      "know the lingo",
-      "know on the lingo",
-      "know several lingo"
-    ],
-    "recall": "I was new to live theater and didn’t yet ___.",
-    "answer": "know the lingo",
-    "accept": [
-      "know the lingo",
-      "understand the lingo"
-    ],
+    "meaning": {
+      "context": "I understood the rules well enough, but I didn’t [[know the lingo]] at my first team meeting.",
+      "options": [
+        "I had trouble following the team’s specialized language.",
+        "I understood the terms, but I couldn’t follow the team’s tactics.",
+        "I could follow the discussion, but I didn’t know the unwritten rules of the group."
+      ],
+      "reason": "Lingo refers to a group’s words and expressions. Someone can know the rules and still miss the jargon."
+    },
+    "kickoff": {
+      "context": "She already understands the sport. Her challenge is unfamiliar shorthand used by the production crew.",
+      "gap": "Before her first shift she needs to ___.",
+      "options": [
+        "pick up the lingo",
+        "learn the ropes",
+        "get the lay of the land"
+      ],
+      "reason": "Pick up the lingo targets the crew’s language. The others refer more broadly to the job or the situation."
+    },
+    "first": {
+      "gap": "I understood how the game worked, but all the shorthand on the headset made me realize I didn’t ___.",
+      "answer": "know the lingo",
+      "accept": [
+        "know the lingo",
+        "understand the lingo"
+      ]
+    },
+    "review": {
+      "gap": "I know the basic rules of the fantasy league. I still can’t follow the group chat because I don’t ___.",
+      "answer": "know the lingo",
+      "accept": [
+        "know the lingo",
+        "understand the lingo"
+      ]
+    },
     "pattern": "(know|knows|knew|learn|learned|learnt|learning|pick up|picked up|understand|understood)( the)? lingo"
   },
   {
-    "choose": "The food truck by the stadium is ___ the busiest in the city.",
-    "options": [
-      "far and away",
-      "far away",
-      "far from"
-    ],
-    "recall": "Of all the courses I’ve taken, this one is ___ the most practical.",
-    "answer": "far and away",
-    "accept": [
-      "far and away"
-    ],
+    "meaning": {
+      "context": "The afternoon slot was [[far and away]] the most requested, even though half the members couldn’t make it.",
+      "options": [
+        "It led the other options by a large margin.",
+        "It led the other options by a narrow margin.",
+        "It was the only option with majority support."
+      ],
+      "reason": "The phrase marks the size of the lead. The leading option can still fall short of a majority."
+    },
+    "kickoff": {
+      "context": "A survey gave the downtown site 68 votes and the runner-up 21. Express the size of the lead explicitly.",
+      "gap": "The downtown site was ___ the most popular option.",
+      "options": [
+        "far and away",
+        "by all accounts",
+        "for the time being"
+      ],
+      "reason": "Far and away marks a wide margin. The others mark the source of a judgment or its expected duration."
+    },
+    "first": {
+      "gap": "The next-best proposal drew 15 votes. The park plan drew 63. It was ___ the most popular.",
+      "answer": "far and away",
+      "accept": [
+        "far and away"
+      ]
+    },
+    "review": {
+      "gap": "We tested four versions, and this one was ___ the fastest. The runner-up took twice as long.",
+      "answer": "far and away",
+      "accept": [
+        "far and away"
+      ]
+    },
     "pattern": "far and away"
   },
   {
-    "choose": "Interest in the trend is ___, and the shops are selling off their stock.",
-    "options": [
-      "on the wane",
-      "in the wane",
-      "on a wane"
-    ],
-    "recall": "Once a nationwide craze, the fad is now ___.",
-    "answer": "on the wane",
-    "accept": [
-      "on the wane"
-    ],
+    "meaning": {
+      "context": "The show still sells out in its hometown, but its national appeal is [[on the wane]].",
+      "options": [
+        "Its national popularity is gradually fading.",
+        "Its national popularity has dropped suddenly and sharply.",
+        "Its national popularity has reached a stable, modest level."
+      ],
+      "reason": "On the wane describes a decline in progress. It does not specify a one-time drop or a new plateau."
+    },
+    "kickoff": {
+      "context": "The series still has an audience, but it has lost viewers slowly for several seasons.",
+      "gap": "Viewers haven’t disappeared overnight. Interest is ___.",
+      "options": [
+        "on the wane",
+        "at a standstill",
+        "on shaky ground"
+      ],
+      "reason": "On the wane identifies an ongoing decline. The other phrases imply a pause or instability."
+    },
+    "first": {
+      "gap": "It was a nationwide craze in 2022. It hasn’t vanished, but sales drop a little every quarter and interest is clearly ___.",
+      "answer": "on the wane",
+      "accept": [
+        "on the wane"
+      ]
+    },
+    "review": {
+      "gap": "The website still has loyal readers, but it’s been losing subscribers a few at a time for years. Its influence is ___.",
+      "answer": "on the wane",
+      "accept": [
+        "on the wane"
+      ]
+    },
     "pattern": "on the wane"
   },
   {
-    "choose": "I see ___ about the noise, but a total ban seems extreme.",
-    "options": [
-      "where you’re coming from",
-      "where are you coming from",
-      "where you’re coming of"
-    ],
-    "recall": "I understand ___ about the fee, even though I’d vote differently.",
-    "answer": "where you’re coming from",
-    "accept": [
-      "where you are coming from",
-      "where you’re coming from"
-    ],
+    "meaning": {
+      "context": "I see [[where you’re coming from]] about raising dues. I’d still vote against it.",
+      "options": [
+        "I understand the reasoning behind your position.",
+        "I accept your proposal, even if I won’t vote publicly for it.",
+        "I can tell what you hope to gain personally from the decision."
+      ],
+      "reason": "The speaker acknowledges the other person’s reasoning. Agreement is a separate matter."
+    },
+    "kickoff": {
+      "context": "You understand why a friend supports a fee hike, but you still oppose it. Open by acknowledging their reasoning.",
+      "gap": "I see ___ about the fee increase, but I’d still vote against it.",
+      "options": [
+        "where you’re coming from",
+        "where this is going",
+        "what you want me to do about it"
+      ],
+      "reason": "Where you’re coming from acknowledges the perspective behind an opinion. The other options acknowledge a likely outcome or suggest an action."
+    },
+    "first": {
+      "gap": "With three kids to get to school, of course you’re worried about the new schedule. I see ___, even though the early start works for me.",
+      "answer": "where you’re coming from",
+      "accept": [
+        "where you’re coming from",
+        "where you are coming from"
+      ]
+    },
+    "review": {
+      "gap": "You’ve been burned by a similar deal before. I understand ___ about wanting the details in writing.",
+      "answer": "where you’re coming from",
+      "accept": [
+        "where you’re coming from",
+        "where you are coming from"
+      ]
+    },
     "pattern": "where [a-z' ]{1,40} coming from"
   },
   {
-    "choose": "We doubled attendance after the change. The ___ speak for themselves.",
-    "options": [
-      "numbers",
-      "number",
-      "record"
-    ],
-    "recall": "Cancellations fell from 40 a month to just three. ___.",
-    "answer": "The numbers speak for themselves",
-    "accept": [
-      "The numbers speak for themselves",
-      "the figures speak for themselves",
-      "the results speak for themselves"
-    ],
+    "meaning": {
+      "context": "Attendance doubled and repeat visits went up. [[The numbers speak for themselves]].",
+      "options": [
+        "The figures make the point with little further explanation.",
+        "The figures are useful once someone clarifies what they mean.",
+        "The figures disagree with each other, so more evidence is needed."
+      ],
+      "reason": "The speaker treats the evidence as clear enough to stand on its own."
+    },
+    "kickoff": {
+      "context": "The attendance figures tell a clear story, so you’re ending the presentation without more explanation.",
+      "gap": "We went from 200 attendees to 650. ___.",
+      "options": [
+        "The numbers speak for themselves",
+        "The numbers don’t add up",
+        "The numbers only tell part of the story"
+      ],
+      "reason": "The first response treats the figures as sufficient evidence. The others call for more explanation."
+    },
+    "first": {
+      "gap": "Twelve people signed up last year. This year we have two hundred. I don’t need to make a case for the new format. ___.",
+      "answer": "The numbers speak for themselves",
+      "accept": [
+        "The numbers speak for themselves",
+        "the figures speak for themselves",
+        "the results speak for themselves",
+        "the statistics speak for themselves"
+      ]
+    },
+    "review": {
+      "gap": "The soccer clinic went from 30 kids to 120 in a season. I don’t think I need another slide to make the point. ___.",
+      "answer": "The numbers speak for themselves",
+      "accept": [
+        "The numbers speak for themselves",
+        "the figures speak for themselves",
+        "the results speak for themselves",
+        "the statistics speak for themselves"
+      ]
+    },
     "pattern": "(numbers|stats|statistics|figures|results|data) speak for themselves"
   },
   {
-    "choose": "The owners cut costs ___ team morale.",
-    "options": [
-      "to the detriment of",
-      "to the detriment for",
-      "on the detriment of"
-    ],
-    "recall": "They rushed the launch ___ quality.",
-    "answer": "to the detriment of",
-    "accept": [
-      "to the detriment of"
-    ],
+    "meaning": {
+      "context": "The league squeezed more games into fewer weeks, [[to the detriment of]] recovery time between games.",
+      "options": [
+        "The change left players with less time to recover.",
+        "The change was made to protect time for recovery.",
+        "The change was made after recovery time had already decreased."
+      ],
+      "reason": "To the detriment of identifies what suffered as a result of a decision."
+    },
+    "kickoff": {
+      "context": "A streaming deal brought in more money, and player recovery suffered as a direct consequence.",
+      "gap": "The league expanded the schedule ___ player recovery.",
+      "options": [
+        "to the detriment of",
+        "in the interest of",
+        "in response to concerns about"
+      ],
+      "reason": "To the detriment of states the harm that followed. The others describe a motive or trigger."
+    },
+    "first": {
+      "gap": "Weekly output rose, but the defects multiplied. Management had prioritized speed ___ quality.",
+      "answer": "to the detriment of",
+      "accept": [
+        "to the detriment of"
+      ]
+    },
+    "review": {
+      "gap": "The team secured a bigger TV audience by adding a late game every week ___ players’ recovery time.",
+      "answer": "to the detriment of",
+      "accept": [
+        "to the detriment of"
+      ]
+    },
     "pattern": "to the detriment of"
   },
   {
-    "choose": "After years of saving, she finally had ___ open a studio.",
-    "options": [
-      "the wherewithal to",
-      "the wherewithal for",
-      "wherewithal of"
-    ],
-    "recall": "He didn’t have ___ hire more staff until the business picked up.",
-    "answer": "the wherewithal to",
-    "accept": [
-      "the wherewithal to"
-    ],
+    "meaning": {
+      "context": "The neighborhood backed the plan, but the center didn’t have the [[wherewithal to]] carry it out.",
+      "options": [
+        "The center lacked the means to put the plan into action.",
+        "The center lacked the willingness to act on an unpopular plan.",
+        "The center was still waiting for residents to authorize the plan."
+      ],
+      "reason": "Wherewithal refers to resources or practical means, such as money, staffing, or equipment."
+    },
+    "kickoff": {
+      "context": "The center wanted to expand and had permission, but only recently got money and equipment.",
+      "gap": "The center finally had ___ open a second site.",
+      "options": [
+        "the wherewithal to",
+        "the authority to",
+        "the resolve to"
+      ],
+      "reason": "Wherewithal refers to the practical means needed to act. Authority is permission, and resolve is determination."
+    },
+    "first": {
+      "gap": "The organizer had the permits and the public’s support. She didn’t have ___ pay for insurance until a sponsor came on board.",
+      "answer": "the wherewithal to",
+      "accept": [
+        "the wherewithal to"
+      ]
+    },
+    "review": {
+      "gap": "They already had the space and the go-ahead. The new grant gave them ___ hire two more instructors.",
+      "answer": "the wherewithal to",
+      "accept": [
+        "the wherewithal to"
+      ]
+    },
     "pattern": "wherewithal to"
   },
   {
-    "choose": "They claim the move will save money without cutting services. ___",
-    "options": [
-      "Do you buy that?",
-      "Do you buy to that?",
-      "Do you buy on that?"
-    ],
-    "recall": "They say the ticket price will go back down next year. ___",
-    "answer": "Do you buy that?",
-    "accept": [
-      "Do you buy that?",
-      "do you buy it",
-      "do you guys buy that"
-    ],
+    "meaning": {
+      "context": "Management says the new fee is temporary. [[Do you buy that?]]",
+      "options": [
+        "Do you find the claim believable?",
+        "Would you be willing to pay the fee anyway?",
+        "Do you approve of the reason they gave for charging it?"
+      ],
+      "reason": "The speaker is testing credibility. Accepting a charge and believing the explanation are separate questions."
+    },
+    "kickoff": {
+      "context": "A spokesperson claims a fee is temporary. You want to ask a friend, informally, if the claim seems believable.",
+      "gap": "They say the fee will be gone by June. ___",
+      "options": [
+        "Do you buy that?",
+        "Do you back that?",
+        "Do you take that for granted?"
+      ],
+      "reason": "Buy that asks about belief. Back that asks about support, and take that for granted asks whether it is assumed."
+    },
+    "first": {
+      "gap": "They say the fee will go back down once costs fall. I’d like to believe them. ___",
+      "answer": "Do you buy that?",
+      "accept": [
+        "Do you buy that?",
+        "do you guys buy that",
+        "do you buy it"
+      ]
+    },
+    "review": {
+      "gap": "She says those numbers fell because it rained and they’ll rebound next month. ___",
+      "answer": "Do you buy that?",
+      "accept": [
+        "Do you buy that?",
+        "do you guys buy that",
+        "do you buy it"
+      ]
+    },
     "pattern": "(buy|buys|bought|buying) (that|this|it|the (claim|story|idea|argument|excuse))"
   },
   {
-    "choose": "The basic thrust ___ her argument is that more families need access to the games.",
-    "options": [
-      "of",
-      "on",
-      "at"
-    ],
-    "recall": "He had lots of examples, but ___ his argument was that nobody could afford the fee.",
-    "answer": "the basic thrust of",
-    "accept": [
-      "the basic thrust of",
-      "the main thrust of",
-      "the overall thrust of",
-      "the thrust of"
-    ],
+    "meaning": {
+      "context": "The report gives several reasons for the change, but the [[basic thrust of its argument]] is about access.",
+      "options": [
+        "Access is the central point the report is making.",
+        "Access is the report’s most detailed supporting example.",
+        "Access is a side issue the writers raise in passing."
+      ],
+      "reason": "The thrust of an argument is its main direction or claim, even when much of the report is devoted to details."
+    },
+    "kickoff": {
+      "context": "You’re giving a neutral one-sentence summary of the proposal’s central claim.",
+      "gap": "The ___ of her argument is that lower prices will bring in more families.",
+      "options": [
+        "basic thrust",
+        "weakest link",
+        "logical consequence"
+      ],
+      "reason": "Basic thrust signals the main point. The others identify a vulnerability or a result of the argument."
+    },
+    "first": {
+      "gap": "She cited half a dozen studies, but ___ her argument was that the fee keeps low-income families out.",
+      "answer": "the basic thrust of",
+      "accept": [
+        "the basic thrust of",
+        "the main thrust of",
+        "the overall thrust of",
+        "the thrust of"
+      ]
+    },
+    "review": {
+      "gap": "The presentation had endless charts, but ___ his case was simple. The city needed safer places to play.",
+      "answer": "the basic thrust of",
+      "accept": [
+        "the basic thrust of",
+        "the main thrust of",
+        "the overall thrust of",
+        "the thrust of"
+      ]
+    },
     "pattern": "thrust of"
   },
   {
-    "choose": "After the loss, fans were quick to point fingers ___ the coach.",
-    "options": [
-      "at",
-      "on",
-      "into"
-    ],
-    "recall": "The project failed, and everyone started ___ the same coworker.",
-    "answer": "pointing fingers at",
-    "accept": [
-      "pointing fingers at",
-      "pointing the finger at"
-    ],
+    "meaning": {
+      "context": "As soon as the event went over budget, people started [[pointing fingers at]] the organizers.",
+      "options": [
+        "People began blaming the organizers for the problem.",
+        "People asked the organizers to account for the money before drawing conclusions.",
+        "People gave the organizers the job of fixing the problem."
+      ],
+      "reason": "Pointing fingers assigns blame. Asking for an explanation or delegating a repair leaves responsibility open."
+    },
+    "kickoff": {
+      "context": "After the budget overrun, managers started to assign blame before anyone had looked at the accounts.",
+      "gap": "Several managers immediately ___ the finance team.",
+      "options": [
+        "pointed fingers at",
+        "asked for answers from",
+        "called for a review by"
+      ],
+      "reason": "Pointed fingers at assigns blame. Requesting answers or a review could be neutral fact-finding."
+    },
+    "first": {
+      "gap": "The launch failed for several reasons, but instead of investigating, everyone started ___ the same coworker.",
+      "answer": "pointing fingers at",
+      "accept": [
+        "pointing fingers at",
+        "pointing the finger at"
+      ]
+    },
+    "review": {
+      "gap": "When the event lost money, the organizers started ___ each other before anyone had checked the receipts.",
+      "answer": "pointing fingers at",
+      "accept": [
+        "pointing fingers at",
+        "pointing the finger at"
+      ]
+    },
     "pattern": "(point|points|pointed|pointing) (fingers|the finger|a finger) at"
   },
   {
-    "choose": "The weekly meetups gave new members a sense ___ belonging.",
-    "options": [
-      "of",
-      "for",
-      "to"
-    ],
-    "recall": "The choir helped me meet people and gave me ___ in my new town.",
-    "answer": "a sense of belonging",
-    "accept": [
-      "a sense of belonging"
-    ],
+    "meaning": {
+      "context": "The club gave her [[a sense of belonging]] long before she had a formal role there.",
+      "options": [
+        "She felt accepted and part of the group.",
+        "She felt responsible for keeping the group together.",
+        "She felt she had earned the right to make decisions."
+      ],
+      "reason": "The phrase describes feeling included. It requires neither an official role nor decision-making authority."
+    },
+    "kickoff": {
+      "context": "New members say the weekly dinners help them feel accepted as part of the community.",
+      "gap": "The dinners give new members a sense of ___.",
+      "options": [
+        "belonging",
+        "responsibility",
+        "ownership"
+      ],
+      "reason": "Belonging is about inclusion. Responsibility involves a duty, and ownership involves a stake or control."
+    },
+    "first": {
+      "gap": "The players knew her name and saved her a seat on the bus. For the first time since moving, she felt ___ in town.",
+      "answer": "a sense of belonging",
+      "accept": [
+        "a sense of belonging"
+      ]
+    },
+    "review": {
+      "gap": "He joined because he wanted to get fit and stayed because the group gave him ___ after a tough year.",
+      "answer": "a sense of belonging",
+      "accept": [
+        "a sense of belonging"
+      ]
+    },
     "pattern": "sense of belonging"
   },
   {
-    "choose": "That tiny diner has charm ___.",
-    "options": [
-      "in spades",
-      "in a spade",
-      "with spades"
-    ],
-    "recall": "The film has its flaws, but it delivers suspense ___.",
-    "answer": "in spades",
-    "accept": [
-      "in spades"
-    ],
+    "meaning": {
+      "context": "The old stadium lacks modern facilities, but it has character [[in spades]].",
+      "options": [
+        "It has a great deal of character.",
+        "Its character is most obvious in a few areas.",
+        "It has just enough character to offset its shortcomings."
+      ],
+      "reason": "In spades emphasizes abundance or an unusually high degree."
+    },
+    "kickoff": {
+      "context": "The team had energy in abundance. You’re giving a casual, emphatic compliment.",
+      "gap": "Whatever else they lacked, they had energy ___.",
+      "options": [
+        "in spades",
+        "to an extent",
+        "in reserve"
+      ],
+      "reason": "In spades means in abundance. To an extent qualifies the claim, and in reserve suggests energy held back."
+    },
+    "first": {
+      "gap": "It’s a cramped old place, but the owners remember everyone’s name. What it lacks in space, it makes up for with charm ___.",
+      "answer": "in spades",
+      "accept": [
+        "in spades"
+      ]
+    },
+    "review": {
+      "gap": "The show was light on plot, but it had all the biting humor I’d hoped for. It delivered that ___.",
+      "answer": "in spades",
+      "accept": [
+        "in spades"
+      ]
+    },
     "pattern": "in spades"
   },
   {
-    "choose": "How do you reconcile the need to cut spending ___ the promise to protect jobs?",
-    "options": [
-      "with",
-      "at",
-      "from"
-    ],
-    "recall": "How do we ___ the need for more housing with the desire to protect green space?",
-    "answer": "reconcile",
-    "accept": [
-      "reconcile"
-    ],
+    "meaning": {
+      "context": "The board is trying to [[reconcile keeping tickets affordable with paying staff fairly]].",
+      "options": [
+        "It is looking for a way to make both aims work together.",
+        "It is deciding which of the two aims to abandon.",
+        "It is agreeing to tolerate the conflict without changing anything."
+      ],
+      "reason": "Reconcile X with Y asks how both can be made compatible rather than which one should win."
+    },
+    "kickoff": {
+      "context": "A ticket plan has to satisfy both the team’s need for revenue and fans’ need for affordable seats.",
+      "gap": "The board wants to ___ affordability ___ higher operating costs.",
+      "options": [
+        "reconcile … with",
+        "trade … for",
+        "prioritize … over"
+      ],
+      "reason": "Reconcile brings competing considerations together. Trade and prioritize put one ahead of the other."
+    },
+    "first": {
+      "gap": "How do we ___ the need to raise revenue with a promise to keep seats affordable?",
+      "answer": "reconcile",
+      "accept": [
+        "reconcile"
+      ]
+    },
+    "review": {
+      "gap": "We need to ___ residents’ need for parking with the club’s wish to make the area more pedestrian-friendly.",
+      "answer": "reconcile",
+      "accept": [
+        "reconcile"
+      ]
+    },
     "pattern": "(reconcile|reconciles|reconciled|reconciling) [a-z' ]{1,85} (with|and)"
   },
   {
-    "choose": "The board has little appetite ___ reopening the debate.",
-    "options": [
-      "for",
-      "on",
-      "to"
-    ],
-    "recall": "Everyone agrees the system is outdated, but there’s ___ another expensive overhaul.",
-    "answer": "little appetite for",
-    "accept": [
-      "little appetite for",
-      "no appetite for",
-      "very little appetite for"
-    ],
+    "meaning": {
+      "context": "The members agreed that the website needed work, but there was [[little appetite for]] a complete redesign.",
+      "options": [
+        "Members had little enthusiasm for going as far as a full redesign.",
+        "Members liked the idea of a full redesign but could not afford it.",
+        "Members thought the website was fine as it was."
+      ],
+      "reason": "Appetite here means willingness or interest. The phrase does not establish a financial constraint."
+    },
+    "kickoff": {
+      "context": "Almost nobody supports a new vote. The problem is willingness, even though there’s time for it.",
+      "gap": "There’s little ___ holding another vote.",
+      "options": [
+        "appetite for",
+        "time for",
+        "precedent for"
+      ],
+      "reason": "Appetite measures willingness. The other choices speak to available time or earlier examples."
+    },
+    "first": {
+      "gap": "People agreed the format was outdated, but two recent overhauls had exhausted them. There was ___ starting over a third time.",
+      "answer": "little appetite for",
+      "accept": [
+        "little appetite for",
+        "very little appetite for",
+        "no appetite for"
+      ]
+    },
+    "review": {
+      "gap": "Several members think the fundraiser has run its course, but there’s ___ replacing it altogether this year.",
+      "answer": "little appetite for",
+      "accept": [
+        "little appetite for",
+        "very little appetite for",
+        "no appetite for"
+      ]
+    },
     "pattern": "(little|no|very little) appetite for"
   },
   {
-    "choose": "Our plan is predicated ___ the assumption that demand will rise.",
-    "options": [
-      "on",
-      "from",
-      "at"
-    ],
-    "recall": "The proposal ___ the idea that people will leave their cars at home.",
-    "answer": "is predicated on",
-    "accept": [
-      "is predicated on",
-      "is predicated upon"
-    ],
+    "meaning": {
+      "context": "The revenue forecast is [[predicated on]] the assumption that attendance will rise ten percent.",
+      "options": [
+        "Higher attendance is a premise the forecast relies on.",
+        "Higher attendance is a result the forecast proves will happen.",
+        "Higher attendance is one possible outcome with no bearing on the forecast."
+      ],
+      "reason": "The assumption is an input to the forecast. If it changes, the forecast may no longer hold."
+    },
+    "kickoff": {
+      "context": "The coach’s plan works only if three injured starters return by the playoffs.",
+      "gap": "The plan is ___ the assumption that all three will return.",
+      "options": [
+        "predicated on",
+        "consistent with",
+        "a response to"
+      ],
+      "reason": "Predicated on makes the assumption a condition the plan relies on. The other choices signal compatibility or motivation."
+    },
+    "first": {
+      "gap": "This contract breaks even only if the sponsor renews. In other words, the budget ___ that assumption.",
+      "answer": "is predicated on",
+      "accept": [
+        "is predicated on",
+        "is predicated upon"
+      ]
+    },
+    "review": {
+      "gap": "The proposal ___ the idea that residents will leave their cars at home. If they don’t, it won’t ease congestion.",
+      "answer": "is predicated on",
+      "accept": [
+        "is predicated on",
+        "is predicated upon"
+      ]
+    },
     "pattern": "predicated (on|upon)"
   },
   {
-    "choose": "The report tracked the ___ effects of the cuts on nearby businesses.",
-    "options": [
-      "downstream",
-      "down the stream",
-      "downstreams"
-    ],
-    "recall": "We can measure the savings today. The ___ of these cuts may take months to show up.",
-    "answer": "downstream effects",
-    "accept": [
-      "downstream effects"
-    ],
+    "meaning": {
+      "context": "The town saved money by cutting late buses. Months later, downtown businesses began to see [[downstream effects]].",
+      "options": [
+        "Consequences were showing up later in parts of the local economy.",
+        "The businesses were seeing the immediate savings from running fewer buses.",
+        "The businesses were seeing conditions that had caused the cuts in the first place."
+      ],
+      "reason": "Downstream effects follow a decision through a chain of consequences. They are distinct from the original causes."
+    },
+    "kickoff": {
+      "context": "A bus cut saved money immediately, but the following winter it also hurt shops near the stadium.",
+      "gap": "The report traced the ___ of the cuts on nearby businesses.",
+      "options": [
+        "downstream effects",
+        "immediate drivers",
+        "short-term objectives"
+      ],
+      "reason": "Downstream effects are consequences that appear further along a chain. Drivers help cause the cut, and objectives describe its aims."
+    },
+    "first": {
+      "gap": "The later closing time brought in more money at first. The ___ included higher staffing costs and fewer people willing to work weekends.",
+      "answer": "downstream effects",
+      "accept": [
+        "downstream effects",
+        "downstream consequences",
+        "downstream impacts"
+      ]
+    },
+    "review": {
+      "gap": "Cutting the late bus saved money right away. The ___ took longer to become clear, including lower attendance at evening classes.",
+      "answer": "downstream effects",
+      "accept": [
+        "downstream effects",
+        "downstream consequences",
+        "downstream impacts"
+      ]
+    },
     "pattern": "downstream effects?"
   }
 ];
@@ -599,71 +1063,107 @@ const PLAYS = [
       0,
       4
     ],
-    "prompt": "You’re helping a visitor understand why the annual rivalry game matters so much to your town. Explain its cultural role and reassure them that they can follow along as a newcomer.",
-    "model": "The game is deeply ingrained in the fabric of the town. You don't need to know the lingo to enjoy it."
+    "prompt": "Write to a newcomer who thinks an annual rivalry game is just a game. Give one concrete sign that it matters to the town and explain how you’d help them follow the language of the event.",
+    "checks": [
+      "Have you given a concrete sign that the tradition is rooted in local life?",
+      "Have you made clear how the newcomer could handle the specialized language?"
+    ],
+    "model": "The game is deeply ingrained in the fabric of the town. Even the bakeries put their rivalry colors in the windows. You don’t have to know the lingo to come along. I’ll explain the basics when we get there."
   },
   {
     "ids": [
       14,
       15
     ],
-    "prompt": "A friend has just moved away from home. Recommend a specific club or activity and explain what they’ll get from it in abundance.",
-    "model": "Joining a community choir can give you a sense of belonging. This one has warmth and humor in spades."
+    "prompt": "A friend has moved away from home. Recommend one specific group, give a detail about what makes newcomers feel welcome, and name another quality the group has in abundance.",
+    "checks": [
+      "Does the response show how someone would feel included?",
+      "Is the second phrase attached to a quality the group has in abundance?"
+    ],
+    "model": "The volunteer kitchen gave me a sense of belonging. On day one someone put me in charge of the dessert table. The regulars have patience in spades."
   },
   {
     "ids": [
       1,
       5
     ],
-    "prompt": "Two local events are competing for more space. Make a case for the popular one using the size of its turnout.",
-    "model": "The sheer number of people lining up told me it was far and away the most popular event."
+    "prompt": "Two events are asking for the same space. Argue for one by giving a pair of numbers or a concrete sign of turnout. Make the size of the gap between them clear.",
+    "checks": [
+      "Have you used a concrete turnout detail to justify the claim?",
+      "Have you made the wide margin clear?"
+    ],
+    "model": "The sheer number of people lining up for the night market surprised even the organizer. It drew 400 visitors against 80 for the film screening. It was far and away the bigger draw."
   },
   {
     "ids": [
       6,
       8
     ],
-    "prompt": "A local tradition has lost most of its audience. Use a couple of numbers to explain what’s happening to its popularity.",
-    "model": "Attendance fell from 800 to 150 in two years. The numbers speak for themselves. Interest is on the wane."
+    "prompt": "Explain to a town council why a long-running event should move to a smaller venue. Give comparable numbers from two dates and distinguish a decline from a sudden collapse.",
+    "checks": [
+      "Do the numbers support a decline over time?",
+      "Have you used the evidence phrase to signal what the figures on their own show?"
+    ],
+    "model": "Attendance fell from 800 to 150 over three seasons. The numbers speak for themselves. Interest is on the wane, and a smaller venue could keep the event going."
   },
   {
     "ids": [
       7,
       11
     ],
-    "prompt": "A friend thinks higher ticket prices will improve the fan experience. Acknowledge their perspective and ask another friend if they find the claim convincing.",
-    "model": "I see where you’re coming from about raising prices. But do you buy that it will make the games more enjoyable?"
+    "prompt": "A friend argues that higher ticket prices will improve the fan experience. Acknowledge one reason they might think so, then frame a skeptical question to a third person without sounding hostile.",
+    "checks": [
+      "Does the first phrase acknowledge the reason behind the opinion?",
+      "Does your question test whether the claim is believable?"
+    ],
+    "model": "I see where you’re coming from about raising prices if the extra money goes into better seats. But do you buy that management will spend it that way?"
   },
   {
     "ids": [
       12,
       18
     ],
-    "prompt": "Summarize a speaker’s main argument for a new sports complex, then name the assumption it relies on.",
-    "model": "The basic thrust of her argument is that the complex will pay for itself. That claim is predicated on a big increase in ticket sales."
+    "prompt": "Brief another club member on a proposal for a new sports complex. Give its main claim, then identify an assumption that would undermine the claim if it proved false.",
+    "checks": [
+      "Have you separated the central claim from the supporting premise?",
+      "Could the assumption fail, and would that undermine the claim?"
+    ],
+    "model": "The basic thrust of her argument is that the complex will pay for itself. That claim is predicated on the assumption that ticket sales will double."
   },
   {
     "ids": [
       2,
       3
     ],
-    "prompt": "Two teammates are fighting before a tournament. Explain why the argument is serious and what they could lose.",
-    "model": "The captains are at each other’s throats over the lineup, and their place in the playoffs is on the line."
+    "prompt": "Write a short update for the coach about two teammates arguing before a tournament. Show how heated the fight has become and name what they stand to lose if it continues.",
+    "checks": [
+      "Have you signaled a genuinely heated conflict?",
+      "Have you stated something at real risk of being lost?"
+    ],
+    "model": "The captains are at each other’s throats over the lineup and are refusing to train together. Their place in the playoffs is on the line."
   },
   {
     "ids": [
       13,
       16
     ],
-    "prompt": "A club’s latest event went badly. Suggest moving the conversation from blame to a plan that respects two competing priorities.",
-    "model": "Instead of pointing fingers at one person, let’s figure out how to reconcile cheaper tickets with paying the staff fairly."
+    "prompt": "After a club event goes badly, suggest how to move from blame to a plan. Name two competing priorities and one concrete step that could accommodate both.",
+    "checks": [
+      "Have you made clear who was being blamed or why blame is unhelpful?",
+      "Have you named both priorities and offered a way to make them work together?"
+    ],
+    "model": "Instead of pointing fingers at one person, let’s figure out how to reconcile cheaper tickets with paying the staff fairly. We could offer a handful of discounted seats rather than cutting every ticket price."
   },
   {
     "ids": [
       9,
       10
     ],
-    "prompt": "Someone wants to save a struggling after-school program. Explain what could get worse if they move too fast, and what resources they’d need to do it right.",
+    "prompt": "Someone wants to save a struggling after-school program. Name something that would suffer if they rushed, then say what resources they would need to make a safer change.",
+    "checks": [
+      "Have you explained what could suffer as a consequence?",
+      "Have you named a resource that makes the change possible?"
+    ],
     "model": "Don’t cut costs to the detriment of the kids’ safety. We need the wherewithal to hire qualified coaches first."
   },
   {
@@ -671,8 +1171,12 @@ const PLAYS = [
       17,
       19
     ],
-    "prompt": "The city wants to cut bus service around the stadium. Explain the public’s reaction and a consequence no one has considered.",
-    "model": "There’s little appetite for service cuts. One downstream effect could be fewer customers at nearby restaurants."
+    "prompt": "The city wants to cut bus service around the stadium. Explain what residents are unwilling to support and trace a less obvious effect through one intermediate step.",
+    "checks": [
+      "Have you made clear what residents are unwilling to back?",
+      "Have you traced a consequence beyond the direct effect on bus service?"
+    ],
+    "model": "There’s little appetite for service cuts. If fewer fans can get home after the game, one downstream effect may be lower sales at nearby restaurants."
   }
 ];
 const FINALS = [
@@ -683,13 +1187,13 @@ const FINALS = [
       14,
       15
     ],
-    "title": "The ritual worth keeping",
-    "prompt": "Pitch a tradition from your own town or community to a newcomer. Explain why it lasts, what it offers, and how someone can join in.",
+    "title": "Save the tradition",
+    "prompt": "You’re recording a voice note for a newcomer deciding whether to attend a local tradition. Persuade them with one concrete detail and an invitation.",
     "cues": [
-      "How deeply rooted is it?",
-      "Can a beginner follow the local language?",
-      "What makes people feel included?",
-      "What does it offer in abundance?"
+      "How firmly established is the tradition?",
+      "How could a newcomer follow the local language?",
+      "What would help them feel accepted?",
+      "What quality does the event have in abundance?"
     ]
   },
   {
@@ -699,13 +1203,13 @@ const FINALS = [
       6,
       8
     ],
-    "title": "What’s taking over?",
-    "prompt": "Compare a newer craze with something it’s replacing. Use real or hypothetical numbers to make a case about what’s changing.",
+    "title": "Make the case with numbers",
+    "prompt": "Give a short update to a committee choosing between a newer event and an older one. Invent or use two comparable figures, then recommend where the committee should put its money.",
     "cues": [
-      "How many people are involved?",
-      "Which one leads by a wide margin?",
-      "What’s losing popularity?",
-      "What do the figures make clear?"
+      "How big is the crowd or response?",
+      "Which event is ahead by a wide margin?",
+      "What is gradually losing popularity?",
+      "What do the figures make clear on their own?"
     ]
   },
   {
@@ -715,13 +1219,13 @@ const FINALS = [
       12,
       18
     ],
-    "title": "The stadium debate",
-    "prompt": "Respond to the claim that a bigger stadium will help the whole town. Show you understand the case, then test its main claim and assumption.",
+    "title": "Challenge the stadium plan",
+    "prompt": "At a town meeting, respond to a supporter of a bigger stadium. Summarize their argument fairly, test one assumption, and ask the audience a skeptical question.",
     "cues": [
-      "What’s the person’s perspective?",
+      "How can you acknowledge their perspective?",
       "How would you question the claim casually?",
-      "What’s their core argument?",
-      "What assumption is it built on?"
+      "What’s their central argument?",
+      "What premise is the claim built on?"
     ]
   },
   {
@@ -731,13 +1235,13 @@ const FINALS = [
       13,
       16
     ],
-    "title": "The locker-room argument",
-    "prompt": "Tell a story about a group dispute, real or imagined. Explain who clashed, what was at risk, and how you’d move the conversation toward a solution.",
+    "title": "Defuse the locker-room argument",
+    "prompt": "Give a captain a private account of a heated dispute. Explain why it matters and suggest one compromise that could be tried at the next practice.",
     "cues": [
-      "How heated was it?",
-      "What could they lose?",
-      "Who got blamed?",
-      "How might the group make two goals fit together?"
+      "How hostile has the dispute become?",
+      "What could the group lose?",
+      "Who’s getting blamed?",
+      "Which two competing aims need to work together?"
     ]
   },
   {
@@ -747,26 +1251,26 @@ const FINALS = [
       17,
       19
     ],
-    "title": "The cost of a cut",
-    "prompt": "Advise a school that’s considering cutting sports funding. Talk about the trade-off, available resources, people’s willingness to act, and a longer-term effect.",
+    "title": "Advise the school board",
+    "prompt": "The board wants to save money by cutting sports funding. Offer a specific alternative and trace one indirect consequence of the cut through an intermediate step.",
     "cues": [
-      "What might suffer?",
-      "Does the school have the resources to act?",
-      "What would people resist?",
+      "What might suffer as a result?",
+      "What means would the school need to act?",
+      "What would people have little willingness to support?",
       "What might happen further down the road?"
     ]
   }
 ];
 const STAGES = [
-  {name:'Warm-up', task:'Recognize the meaning', instructions:'Choose the closest meaning. After each play, see how the phrase works in a sentence.'},
-  {name:'Kickoff', task:'Build the phrase', instructions:'Choose the wording that completes the sentence. Pay attention to the words that go together.'},
-  {name:'First Half', task:'Recall from context', instructions:'Type the phrase that fits the gap. A hint is available, and any item you need help with comes back at halftime.'},
-  {name:'Halftime', task:'Review and retrieve', instructions:'Work from the Russian cue and context. Say the English phrase before you type it. This round brings back the items that gave you trouble.'},
-  {name:'Second Half', task:'Write it your way', instructions:'Write one or two original sentences using both phrases. Check your wording, then compare it with a possible answer.'},
-  {name:'Two-Minute Drill', task:'Speak from memory', instructions:'Make a short spoken response. The cues describe the ideas you need to express. Try all four phrases, then check them off yourself.'}
+  {name:'Warm-up', instructions:'Read the example. Choose the interpretation that best captures what the highlighted phrase means in this situation.'},
+  {name:'Kickoff', instructions:'Use the situation to choose the exact wording. More than one option may sound natural on its own.'},
+  {name:'First Half', instructions:'Fill the gap with a phrase from the playbook. Type only the missing words. Hinted and missed phrases come back at halftime.'},
+  {name:'Halftime', instructions:'Retrieve the phrase in a new situation. Try saying it first, then type only the missing words.'},
+  {name:'Second Half', instructions:'Write two or three sentences that achieve the goal and use both phrases. Check your draft, compare it with a model, and review the two usage checks.'},
+  {name:'Two-Minute Drill', instructions:'Give a short response aloud using all four phrases. Aim for a concrete detail or example. Check your language afterward and try a second take if you missed anything.'}
 ];
-const KEY = 'why-football-matters:vocabulary-game:v1';
-const SOUND_KEY = KEY + ':sound';
+const KEY = 'why-football-matters:vocabulary-game:v2';
+const SOUND_KEY = 'why-football-matters:vocabulary-game:v1:sound';
 const $ = id => document.getElementById(id);
 const arena = $('arena');
 const indices = Array.from({length:ITEMS.length}, (_, index) => index);
@@ -789,14 +1293,29 @@ function shuffle(array) {
 function fresh() {
   return {
     active:0, queue:[shuffle(indices),shuffle(indices),shuffle(indices),null,shuffle(PLAYS.map((_,i)=>i)),FINALS.map((_,i)=>i)],
-    cursor:[0,0,0,0,0,0], done:[false,false,false,false,false,false], review:[], accepted:{}, drafts:{}, reviewed:{}, spoken:{}
+    cursor:[0,0,0,0,0,0], done:[false,false,false,false,false,false], review:[], choices:{}, accepted:{}, drafts:{}, reviewed:{}, spoken:{}
   };
+}
+function validSave(value) {
+  if (!value || !Number.isInteger(value.active) || value.active < 0 || value.active >= STAGES.length) return false;
+  const {queue, cursor, done, review} = value;
+  const limits = [ITEMS.length, ITEMS.length, ITEMS.length, ITEMS.length, PLAYS.length, FINALS.length];
+  if (![queue,cursor,done].every(array=>Array.isArray(array) && array.length===STAGES.length)) return false;
+  if (!Array.isArray(review) || review.some(id=>!indices.includes(id))) return false;
+  if (!['choices','accepted','drafts','reviewed','spoken'].every(key=>value[key] && typeof value[key]==='object' && !Array.isArray(value[key]))) return false;
+  return queue.every((list,i)=>{
+    if (!Number.isInteger(cursor[i]) || cursor[i]<0 || typeof done[i]!=='boolean') return false;
+    if (i===3 && list===null) return !done[2] && value.active!==3 && !cursor[3] && !done[3];
+    if (!Array.isArray(list) || (i===3?list.length<5 || list.length>limits[i]:list.length!==limits[i])) return false;
+    if (new Set(list).size!==list.length || list.some(id=>!Number.isInteger(id) || id<0 || id>=limits[i])) return false;
+    return cursor[i]<=list.length && done[i]===(cursor[i]===list.length) && (i===0 || done[i-1] || !cursor[i] && value.active!==i);
+  });
 }
 function load() {
   try {
-    soundEnabled = localStorage.getItem(SOUND_KEY)==='on';
-    const value = JSON.parse(localStorage.getItem(KEY));
-    if (value && value.queue?.length===6 && value.cursor?.length===6 && value.done?.length===6 && Number.isInteger(value.active) && value.active>=0 && value.active<6) return value;
+    soundEnabled=localStorage.getItem(SOUND_KEY)==='on';
+    const value=JSON.parse(localStorage.getItem(KEY));
+    if (validSave(value)) return value;
   } catch {}
   return fresh();
 }
@@ -929,44 +1448,68 @@ function nextButton(label='Next play') {
   return `<button type="button" id="continue" class="btn" hidden>${label} →</button>`;
 }
 function connectContinue() { $('continue').onclick=nextPlay; }
-function makeOptions(choices, right, id) {
-  const ordered=shuffle(choices);
+function makeOptions(question, id, key, showAnswer) {
+  const tried=Array.isArray(state.choices[key])?state.choices[key]:[];
+  const right=question.options[0];
+  const ordered=shuffle(question.options);
   $('options').innerHTML=ordered.map((item,k)=>`<button class="option" type="button" data-choice="${k}">${esc(item)}</button>`).join('');
-  const buttons = [...$('options').querySelectorAll('button')];
-  for (const button of buttons) button.onclick=()=>{
-    if (ordered[Number(button.dataset.choice)]===right) {
-      button.classList.add('correct');
-      for (const choice of buttons) choice.disabled=true;
-      note('good', `<strong>Correct.</strong> ${esc(ITEMS[id].example)}`);
-      sound('snap'); $('continue').hidden=false; $('continue').focus({preventScroll:true});
+  const buttons=[...$('options').querySelectorAll('button')];
+  function paint() {
+    const solved=tried.includes(right);
+    for (const [k, button] of buttons.entries()) {
+      if (tried.includes(ordered[k])) button.classList.add(ordered[k]===right?'correct':'incorrect');
+      button.disabled=solved || tried.includes(ordered[k]);
+    }
+    if (solved) {
+      note('good', `<strong>${esc(showAnswer())}</strong><br>${esc(question.reason)}`);
+      $('continue').hidden=false;
+    } else if (tried.length) {
+      note('bad','Read the situation again and compare the remaining options. This phrase will come back at halftime.');
+    }
+  }
+  for(const [k,button] of buttons.entries()) button.onclick=()=>{
+    tried.push(ordered[k]);
+    state.choices[key]=tried;
+    if (ordered[k]!==right) remember(id);
+    save();
+    paint();
+    if (ordered[k]===right) {
+      sound('snap'); $('continue').focus();
     } else {
-      button.classList.add('incorrect'); button.disabled=true;
-      remember(id);
-      note('bad','Try another option. This one will come back at halftime.');
       buttons.find(choice=>!choice.disabled)?.focus({preventScroll:true});
     }
   };
+  paint();
 }
 function recognition(stage,id,pos,len,focus) {
   const item=ITEMS[id], drill=DRILLS[id];
-  const phrase=stage===0?item.phrase:drill.choose;
-  panel(heading(stage,pos,len,phrase)+intro(stage)+
+  const question=stage===0?drill.meaning:drill.kickoff;
+  const title=stage===0?item.phrase:'Choose the best fit';
+  const display=stage===0?'':`<p class="challenge-stem">${esc(question.gap)}</p>`;
+  panel(heading(stage,pos,len,title)+intro(stage)+
+    `<p class="lead challenge-context">${esc(question.context).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>`+display+
     '<div class="options" id="options"></div><div class="feedback" id="feedback" role="status"></div>'+
     `<div class="actions">${nextButton(pos===len-1?'Finish stage':'Next play')}</div>`,focus);
-  const options=stage===0?[item.meaning,...shuffle(indices.filter(k=>k!==id)).slice(0,2).map(k=>ITEMS[k].meaning)]:drill.options;
-  makeOptions(options,stage===0?item.meaning:drill.options[0],id);
+  const completed=()=>{
+    if (stage===0) return question.options[0];
+    const parts=question.options[0].split(' … ');
+    let i=0;
+    return question.gap.replace(/___/g,()=>parts[i++]);
+  };
+  makeOptions(question,id,`${stage}:${id}`,completed);
   connectContinue();
 }
 function retrieval(stage,id,pos,len,focus) {
-  const item=ITEMS[id], drill=DRILLS[id];
+  const item=ITEMS[id];
   const isReview=stage===3;
+  const drill=isReview?DRILLS[id].review:DRILLS[id].first;
   const key=`${stage}:${id}`;
   const prior=state.accepted[key];
-  const prompt=isReview?'Retrieve the phrase':drill.recall;
+  const prompt=isReview?'Retrieve it in a new setting':'Fill the gap from memory';
   panel(heading(stage,pos,len,prompt)+intro(stage)+
-    (isReview?`<p class="lead field-prompt"><span lang="ru">${esc(item.ru)}</span> · ${esc(item.meaning)}</p><p><strong>${esc(drill.recall)}</strong></p>`:'')+
+    `<p class="challenge-stem lead field-prompt">${esc(drill.gap)}</p>`+
     `<form id="recallForm"><label for="recall" class="answer-label">Fill the gap</label>
-    <input id="recall" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" value="${esc(prior||state.drafts[key]||'')}">
+    <input id="recall" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" value="${esc(prior?.value||state.drafts[key]||'')}">
     <div class="actions"><button type="submit" class="btn" id="check">Check</button>
     <button class="btn ghost" type="button" id="hint">Hint</button>
     <button class="btn ghost" type="button" id="reveal">Show answer</button>
@@ -975,13 +1518,13 @@ function retrieval(stage,id,pos,len,focus) {
   const input=$('recall');
   let revealed=false;
   function showResult(value, modeled=false) {
-    state.accepted[key]=value; save();
+    state.accepted[key]={value,modeled}; save();
     input.readOnly=true;
     ['check','reveal','hint'].forEach(button=>$(button).hidden=true);
     $('continue').hidden=false;
-    note('good',`<strong>${modeled?'Model answer':'Correct'}</strong> · ${esc(drill.answer)}<br>${esc(item.frame)}`);
+    note('good',`<strong>${modeled?'Model answer':'Correct'}</strong> · ${esc(drill.gap.replace('___',()=>value))}<br>${esc(item.frame)}`);
   }
-  if (prior) showResult(prior);
+  if (prior?.value) showResult(prior.value, prior.modeled);
   input.oninput=()=>{ state.drafts[key]=input.value; save(); };
   $('recallForm').onsubmit=event=>{
     event.preventDefault();
@@ -990,7 +1533,7 @@ function retrieval(stage,id,pos,len,focus) {
     if (!answer) { note('bad','Type an answer first.'); input.focus(); return; }
     if (!valid) {
       if (!isReview) remember(id);
-      note('bad','Check the wording and try again. Use Hint or Show answer if you’re unsure.');
+      note('bad','That wording doesn’t match a target phrase here. Type only the missing words, or use Hint to check the phrasing.');
       input.focus(); return;
     }
     showResult(input.value,revealed); sound('snap'); $('continue').focus({preventScroll:true});
@@ -1019,19 +1562,26 @@ function productive(id,pos,len,focus) {
     <textarea id="draft" maxlength="1500" placeholder="Write your response here…">${esc(state.drafts[key]||'')}</textarea>
     <div class="actions">
       <button type="button" id="checkWrite" class="btn">Check for both phrases</button>
-      <button type="button" id="modelBtn" class="btn ghost">Show model</button>
+      <button type="button" id="modelBtn" class="btn ghost" disabled>Show model</button>
       ${nextButton(pos===len-1?'Finish stage':'Next play')}
     </div>
     <div class="feedback" id="feedback" role="status"></div>
     <div class="model" id="writeModel" hidden><strong>One possible response</strong><br>${esc(play.model)}</div>
-    <div class="checklist" id="selfCheck" hidden><label><input id="verify" type="checkbox"> I checked both phrases and used them in context.</label></div>`,focus);
+    <div class="checklist" id="selfCheck" hidden><strong>Review your response</strong><label><input id="verifyFirst" type="checkbox"> ${esc(play.checks[0])}</label><label><input id="verifySecond" type="checkbox"> ${esc(play.checks[1])}</label></div>`,focus);
   const draft=$('draft');
   function ready() { $('continue').hidden=false; }
-  if (state.reviewed[key]) ready();
+  if (state.reviewed[key]) {
+    ready();
+    $('selfCheck').hidden=false;
+    $('verifyFirst').checked=$('verifySecond').checked=true;
+    $('modelBtn').disabled=false;
+  }
   draft.oninput=()=>{
     state.drafts[key]=draft.value;
     delete state.reviewed[key]; $('continue').hidden=true; $('selfCheck').hidden=true;
-    $('verify').checked=false; note('',''); save();
+    $('verifyFirst').checked=$('verifySecond').checked=false;
+    $('writeModel').hidden=true; $('modelBtn').disabled=true; $('modelBtn').textContent='Show model';
+    note('',''); save();
   };
   $('modelBtn').onclick=()=>{
     $('writeModel').hidden=!$('writeModel').hidden;
@@ -1039,19 +1589,22 @@ function productive(id,pos,len,focus) {
   };
   $('checkWrite').onclick=()=>{
     if (!draft.value.trim()) { note('bad','Write a response first.'); draft.focus(); return; }
+    $('modelBtn').disabled=false;
     const normalized=normalize(draft.value);
     const missing=play.ids.filter(k=>!new RegExp(`\\b(?:${DRILLS[k].pattern})\\b`).test(normalized));
     $('selfCheck').hidden=false;
     if (missing.length) {
       note('bad',`I couldn’t match ${missing.map(k=>`<strong>${esc(ITEMS[k].phrase)}</strong>`).join(' or ')}. Compare your wording with the model, then revise or confirm your phrasing below.`);
     } else {
-      note('good','Both phrases are present. Check that they fit what you wanted to say, then confirm below.');
+      note('good','Both phrase patterns are present. Compare with the model if helpful, then review the two usage checks below.');
     }
   };
-  $('verify').onchange=()=>{
-    $('continue').hidden=!$('verify').checked;
-    state.reviewed[key]=$('verify').checked; save();
-  };
+  function verifyDraft(){
+    const confirmed=$('verifyFirst').checked && $('verifySecond').checked;
+    $('continue').hidden=!confirmed;
+    state.reviewed[key]=confirmed; save();
+  }
+  $('verifyFirst').onchange=$('verifySecond').onchange=verifyDraft;
   connectContinue();
 }
 function speaking(id,pos,len,focus) {
@@ -1061,7 +1614,7 @@ function speaking(id,pos,len,focus) {
     `<p class="lead">${esc(play.prompt)}</p>
     <ol class="recall-list">${play.cues.map(cue=>`<li>${esc(cue)}</li>`).join('')}</ol>
     <div class="actions"><button type="button" class="btn ghost" id="showCues">Reveal phrases</button>
-    <button type="button" class="btn ghost" id="timerBtn">Start 60-second clock</button><span class="clock" id="clock" hidden></span></div>
+    <button type="button" class="btn ghost" id="timerBtn">Start two-minute clock</button><span class="clock" id="clock" hidden></span></div>
     <ul class="cues" id="speakingHints" aria-label="Target phrases" hidden>${play.ids.map(k=>`<li>${esc(ITEMS[k].phrase)}</li>`).join('')}</ul>
     <div class="checklist" id="spokenList" ${marked.length?'':'hidden'}>
       ${play.ids.map(k=>`<label><input type="checkbox" value="${k}" ${marked.includes(k)?'checked':''}> I used <strong>${esc(ITEMS[k].phrase)}</strong></label>`).join('')}
@@ -1081,8 +1634,12 @@ function speaking(id,pos,len,focus) {
     state.spoken[id]=boxes.filter(input=>input.checked).map(input=>Number(input.value));
     $('continue').hidden=state.spoken[id].length!==4; save();
   };
-  let remaining=60000, deadline=0;
-  function displayClock(){ $('clock').textContent=`0:${String(Math.ceil(remaining/1000)).padStart(2,'0')}`.replace('0:60','1:00'); }
+  const clockLength=120000;
+  let remaining=clockLength, deadline=0;
+  function displayClock(){
+    const seconds=Math.ceil(remaining/1000);
+    $('clock').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+  }
   $('timerBtn').onclick=()=>{
     const button=$('timerBtn');
     if (clockInterval) {
@@ -1090,7 +1647,7 @@ function speaking(id,pos,len,focus) {
       clearInterval(clockInterval);clockInterval=null;
       button.textContent='Resume clock'; displayClock(); return;
     }
-    if (!remaining) remaining=60000;
+    if (!remaining) remaining=clockLength;
     $('clock').hidden=false;
     button.textContent='Pause clock';
     deadline=Date.now()+remaining; displayClock();

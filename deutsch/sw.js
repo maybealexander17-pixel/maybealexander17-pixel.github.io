@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='deutsch-shell-01',PHOTOS='deutsch-bilder-v1';
+const CACHE='deutsch-shell-02',PHOTOS='deutsch-bilder-v1';
 const FILES=['./index.html','./content.js','./app.js','./design.css','./icon-180.png','./icon-192.png','./icon-512.png','./app.webmanifest','./newsreader.ttf','./rs.js','./rs-license.txt','./OFL.txt'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);

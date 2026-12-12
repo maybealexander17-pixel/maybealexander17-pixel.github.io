@@ -156,6 +156,25 @@ const sources=[
  {id:'dlf',title:'Nachrichten in Einfacher Sprache',cat:'Deutschlandfunk',kind:'Podcast',img:1,desc:'Die aktuelle Folge von Nachrichtenleicht. Wähle eine Meldung und erkläre sie in drei Sätzen.',url:'https://www.deutschlandfunk.de/podcast-nachrichtenleicht-der-wochenrueckblick-in-einfacher-sprache-100.html',talk:'Was ist passiert? Wer ist betroffen? Warum ist die Meldung wichtig?'},
  {id:'srf2',title:'Mundart oder Hochdeutsch?',cat:'SRF · Schnabelweid',kind:'Podcast',img:4,desc:'Welche Art von Deutsch braucht man, um in der Schweiz anzukommen?',url:'https://www.srf.ch/audio/dini-mundart-schnabelweid/mundart-oder-hochdeutsch-w?id=AUDI20260618_RS_0018',audio:'https://download-media.srf.ch/world/audio/Schnabelweid_radio/2026/06/Schnabelweid_radio_AUDI20260618_RS_0018_ac974bdaab394fa8a047c1a35b3437d8.mp3?assetId=1d6ef944-3582-370c-a546-ec1cba5ad204&d=ap',talk:'Wie würdest du als Sprachlehrer mit zwei so unterschiedlichen Sprachvarianten umgehen?'}
 ];
+// Übungen zur frei zugänglichen SRF-Sendung. Der Kurztext ist eine eigene Zusammenfassung.
+Object.assign(sources.find(s=>s.id==='srf2'),{
+  topic:'Infinitiv mit zu',
+  text:'Wer neu in die Deutschschweiz kommt, muss sich zwischen zwei Sprachformen zurechtfinden. Viele Menschen lesen und schreiben auf Hochdeutsch, sprechen aber im Alltag miteinander Dialekt. In der Sendung berichten zwei Gäste, was es für sie bedeutet hat, unter diesen Bedingungen Deutsch zu lernen. Welche Rolle spielen persönliche Begegnungen dabei?',
+  words:[
+    ['sich zwischen zwei Sprachformen zurechtfinden','sich zurechtfinden','in einer neuen Situation wissen, was man tun muss','Wie hast du dich in der neuen Stadt zurechtgefunden?'],
+    ['im Alltag','im Alltag','im täglichen Leben','Im Alltag spreche ich oft Dialekt.'],
+    ['Welche Rolle spielen','eine Rolle spielen','für etwas wichtig sein','Beim Lernen spielt Motivation eine große Rolle.']
+  ],
+  tasks:[
+    ['wahl','Worin liegt die besondere Herausforderung beim Ankommen in der Deutschschweiz?',['Hochdeutsch kommt nur im Unterricht vor.','Schrift und Alltagsgespräche können unterschiedliche Sprachformen verlangen.','Man muss zwei verschiedene Schriftsysteme lernen.'],1,'Im Alltag hören Neuankömmlinge oft Dialekt, während viele Texte auf Hochdeutsch verfasst sind.'],
+    ['luecke','Es ist gar nicht so leicht, einen Dialekt ___ verstehen.','zu','Nach „es ist leicht“ folgt hier ein Infinitiv mit „zu“.'],
+    ['umbau','Ich will mich an die Aussprache gewöhnen.','Ich versuche, ___.','mich an die Aussprache zu gewöhnen','Nach „versuchen“ steht „zu“ vor dem Infinitiv.'],
+    ['bildung','Um mich besser ___, spreche ich oft mit Nachbarn.','zurechtfinden · Infinitiv mit zu','zurechtzufinden','Bei diesem trennbaren Verb steht „zu“ zwischen „zurecht“ und „finden“.'],
+    ['satz',['Ich','muss','mich','erst','an den Dialekt','gewöhnen.'],'Nach dem Modalverb „müssen“ steht der reine Infinitiv.'],
+    ['paar',[['eine Sprache','beherrschen'],['sich an einen Klang','gewöhnen'],['eine Rolle','spielen']],'Mit „beherrschen“ sagst du, dass du eine Sprache sehr gut kannst.'],
+    ['korrektur','Ich möchte den Dialekt zu verstehen.','Ich möchte den Dialekt verstehen.','Nach „möchte“ folgt der Infinitiv ohne „zu“.']
+  ]
+});
 const themes=[
  ['Erinnerungen','see','stimme','srf1'],
  ['Familie und Alltag','abend','weg','dlf'],

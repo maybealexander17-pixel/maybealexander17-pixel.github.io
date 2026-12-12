@@ -43,7 +43,16 @@ const studied=()=>list('log:').map(p=>p[1]);
 const books=['Artikel','Buch','Video','Podcast','Hörtext'];
 const isAudio=l=>['Video','Podcast','Hörtext'].includes(l.kind);
 const words=()=>list('word:').map(([id,w])=>({...w,id}));
-const week=()=>{let start=local(monday(new Date()));return [...new Set(studied().filter(x=>x.day>=start&&x.day<=dateKey()&&x.secs>0).map(x=>x.unit))].length};
+function week(){
+ const start=local(monday(new Date())), totals=new Map(), units=new Set();
+ for(const x of studied()){
+   if(x.day<start||x.day>dateKey())continue;
+   totals.set(x.unit,(totals.get(x.unit)||0)+x.secs);
+   if(x.finished||x.manual||totals.get(x.unit)>=300)units.add(x.unit)
+ }
+ return units.size
+}
+function finishTime(){if(active){active.finished=true;active.secs=Math.max(1,active.secs);tick(true)}}
 let page='home',current='',prev='home',tab='Alle',month=dateKey().slice(0,7),quiz=null,mode='',active=null,readURL='',voice=null,token=0,topicPick='',recap='',pace=1,goal=0,lessonSpeed=1,trackMedia=null,modalMode='',chosenTime=0,toastTimer,scrolls={},news=[],hiddenTime=0,lastDay=dateKey();
 const here=()=>find(current);
 const tabs=[['home','Heute','home'],['read','Lesen','book'],['listen','Hören','ears'],['practice','Üben','pen'],['progress','Fortschritt','chart']];
@@ -57,7 +66,7 @@ function db(){if(!dbHandle)dbHandle=new Promise((res,rej)=>{const req=indexedDB.
 async function fileOp(mode,id,data){const b=await db();return new Promise((res,rej)=>{let t=b.transaction('files',mode==='get'?'readonly':'readwrite'),o=t.objectStore('files'),r=mode==='put'?o.put(data,id):o[mode](id);t.oncomplete=()=>res(r.result);t.onabort=()=>rej(t.error);t.onerror=()=>rej(t.error)})}
 function begin(unit,title){if(active?.unit===unit)return;end();active={key:'log:'+uid(),day:dateKey(),unit,title,secs:0,last:Date.now(),paused:false}}
 function tick(force=false){if(!active)return;const t=Date.now(),d=Math.floor((t-active.last)/1000);if(d>0){if(!active.paused&&(!document.hidden||trackMedia&&!trackMedia.paused||voice))active.secs+=Math.min(d,d>90&&!trackMedia&&!voice?1:3600);active.last+=d*1000}
-if(el('clock'))el('clock').textContent=clock(active.secs);if(active.secs&&(force||d&&active.secs%15===0)){const {day,unit,title,secs}=active;set(active.key,{day,unit,title,secs})}}
+if(el('clock'))el('clock').textContent=clock(active.secs);if(active.secs&&(force||d&&active.secs%15===0)){const {day,unit,title,secs}=active;set(active.key,{day,unit,title,secs,finished:!!active.finished})}}
 function end(){tick(true);active=null;stopVoice();if(trackMedia){if(Number.isFinite(trackMedia.currentTime))set('pos:'+current,Math.floor(trackMedia.currentTime));trackMedia.pause();trackMedia=null}if(readURL){URL.revokeObjectURL(readURL);readURL=''}}
 function timer(){return active?btn('pause',ic(active.paused?'play':'pause',15)+'<span id="clock">'+clock(active.secs)+'</span>','timer','aria-label="'+(active.paused?'Lernzeit fortsetzen':'Lernzeit pausieren')+'"'):''}
 function tabPage(){return tabs.some(x=>x[0]===page)?page:prev}
@@ -88,7 +97,7 @@ let options=slot===5?[['talk/'+w[1],'chat','Frei sprechen','Eine Erinnerung erz�
 return '<div class="dateline"><span>'+t+'</span>'+btn('plan','<span class="steps">'+[1,2,3].map(x=>'<i class="'+(n>=x?'hit':'')+'"></i>').join('')+'</span>'+n+' von 3 Einheiten','week')+'</div><div class="front"><article class="feature"><div class="cover">'+btn('open/'+l.id,photo(l,'lead',true),'coverbutton','aria-label="'+e(l.title)+'"')+mark(l)+'</div><div class="intro"><small class="rubric">'+e(resume?'Weiterlernen':l.cat||l.kind)+'<span></span>'+e(l.mins?l.mins+' Min.':l.kind)+'</small><h1>'+btn('open/'+l.id,e(l.title),'headline')+'</h1><p>'+e(l.desc)+'</p>'+btn('open/'+l.id,ic(isAudio(l)?'ears':'book',19)+(resume?'Fortsetzen':isAudio(l)?'Jetzt hören':'Jetzt lesen'),'primary')+'</div></article><aside>'+section('Zeit für Deutsch')+'<div class="choices">'+[[0,'Für dich'],[5,'5 Min.'],[15,'15 Min.'],[30,'30 Min.']].map(([v,n])=>btn('time/'+v,n,slot===v?'sel':'')).join('')+'</div>'+options.map(p=>quick(...p)).join('')+'<div class="wordday">'+todayWord()+'</div></aside></div><div class="more">'+section('Zum Entdecken','to/read','Alle Beiträge')+'<div class="gallery">'+[...new Set(['abend','srf1','koffer','stimme','brief'])].filter(id=>id!==l.id).slice(0,3).map(id=>{let a=find(id);return btn('open/'+a.id,photo(a,'tile')+'<small>'+e(descLine(a))+'</small><h3>'+e(a.title)+'</h3>','tilebutton')}).join('')+'</div>'+quick('news','pages','Was Deutschland bewegt','Nachrichten und Gesprächsstoff')+'</div>'}
 function todayWord(){let i=Math.floor(dt(dateKey()).getTime()/86400000)%lessons.length,l=lessons[i],j=Math.floor(dt(dateKey()).getTime()/86400000)%l.words.length,w=l.words[j];return '<small>Ausdruck des Tages</small><h3>'+e(w[1])+'</h3><p>'+e(w[3])+'</p>'+btn('def/'+l.id+'/'+j,'Bedeutung ansehen','text')}
 function library(){const read=page==='read',arr=all().filter(l=>isAudio(l)!==read),types=['Alle',...(read?['Artikel','Buch']:['Hörtext','Podcast','Video']),'Eigene'];return '<div class="reading"><div class="titlerow"><h1>'+(read?'Lesen':'Hören')+'</h1>'+btn('add',ic('plus',18)+'Hinzufügen','outlined')+'</div><div class="chips">'+types.map(k=>btn('filter/'+k,k,tab===k?'sel':'')).join('')+'</div>'+(read&&tab==='Alle'?quick('news','pages','Aktuelle Nachrichten','Schlagzeilen und Gesprächsimpulse'):'')+(arr.filter(l=>tab==='Alle'||tab===l.kind||tab==='Eigene'&&l.user).map(row).join('')||empty('Noch keine Einträge. Füge hier dein eigenes Material hinzu.'))+'</div>'}
-function plan(){return '<div class="reading">'+backbar()+'<h1>Dein Lernplan</h1><p>Wähle jede Woche drei Einheiten in beliebiger Reihenfolge. Wenn du Zeit hast, ergänze eine Sprechübung und einen Podcast. Nach einer Pause steigst du einfach wieder ein.</p>'+themes.map(([title,a,b,c],i)=>'<details '+(i===todayTheme()?'open':'')+'><summary>Woche '+(i+1)+' · '+title+'</summary>'+[a,b].map(l=>row(find(l))).join('')+quick('ex/'+a,'pen',find(a).topic,'Übungen zum Text')+'<small>Freiwillig</small>'+quick('talk/'+a,'chat','Frei sprechen',find(a).talk)+row(find(c))+'</details>').join('')+section('Nächste Themen')+'<p>Ab Woche fünf kannst du die Themen vertiefen oder in „Lesen“ eine neue Ausgabe importieren. Der Vierwochenplan beginnt dann wieder von vorn.</p></div>'}
+function plan(){return '<div class="reading">'+backbar()+'<h1>Dein Lernplan</h1><p>Wähle jede Woche drei Einheiten in beliebiger Reihenfolge. Wenn du Zeit hast, ergänze eine Sprechübung und einen Podcast. Nach einer Pause steigst du einfach wieder ein.</p><p class="dim">Eine Einheit zählt, wenn du sie abschließt oder fünf Minuten daran arbeitest. Manuelle Einträge zählen sofort. Jede Aufgabe oder Lektüre zählt einmal pro Woche.</p>'+themes.map(([title,a,b,c],i)=>'<details '+(i===todayTheme()?'open':'')+'><summary>Woche '+(i+1)+' · '+title+'</summary>'+[a,b].map(l=>row(find(l))).join('')+quick('ex/'+a,'pen',find(a).topic,'Übungen zum Text')+'<small>Freiwillig</small>'+quick('talk/'+a,'chat','Frei sprechen',find(a).talk)+row(find(c))+'</details>').join('')+section('Nächste Themen')+'<p>Ab Woche fünf kannst du die Themen vertiefen oder in „Lesen“ eine neue Ausgabe importieren. Der Vierwochenplan beginnt dann wieder von vorn.</p></div>'}
 
 
 function article(l){let s=l.text||'',parts=[],defs=(l.words||[]).map((w,j)=>({w,j})).sort((a,b)=>b.w[0].length-a.w[0].length);
@@ -101,9 +110,9 @@ return '<article class="reading">'+backbar()+'<div class="titlerow"><small class
 (l.audio?'<audio id="media" controls preload="none" src="'+e(safeURL(l.audio))+'"></audio><p class="dim">Originalton von SRF. Falls der Player nicht startet, öffne die Sendung direkt.</p>':'')+
 (l.file?'<div id="attached" class="space">Datei wird geladen …</div>':'')+
 (l.url?'<div class="space">'+link(l.url,'Quelle öffnen','primary')+'</div>':'')+
-(l.text?controls(l)+(a?'<details id="transcript"><summary>Text mitlesen</summary>'+article(l)+'</details>':(oldPos>.02&&!finished?btn('resume','An der letzten Stelle weiterlesen','text space'):'')+article(l)):'')+
+(l.text?(l.audio?'':controls(l))+(a?'<details id="transcript"><summary>'+(l.audio?'Zusammenfassung lesen':'Text mitlesen')+'</summary>'+article(l)+'</details>':(oldPos>.02&&!finished?btn('resume','An der letzten Stelle weiterlesen','text space'):'')+article(l)):'')+
 ((l.tasks||[]).length||l.talk?section('Deine Übung'):'')+
-(l.tasks?.length?quick('ex/'+l.id,'pen',l.topic,l.tasks.length+' Aufgaben',get('master:'+l.id)?'✓':''):'')+
+(l.tasks?.length?quick('ex/'+l.id,'pen',l.topic,l.tasks.length+(l.tasks.length===1?' Aufgabe':' Aufgaben'),get('master:'+l.id)?'✓':''):'')+
 (l.talk?quick('talk/'+l.id,'chat','Frei sprechen',l.talk):'')+
 '<div class="space">'+field('Meine Notiz','<textarea id="note" rows="3" placeholder="Ein Gedanke, ein Ausdruck oder eine Frage …">'+e(get('note:'+l.id,''))+'</textarea>')+'</div>'+
 (user?btn('make/'+l.id,ic('box',17)+'Aufgaben vorbereiten','outlined space'):'')+
@@ -142,7 +151,7 @@ if(k==='wahl')ok=a===q[3];else if(k==='satz'){a=quiz.order.map(i=>q[1][i]).join(
 else if(k==='paar'){a=quiz.matched.filter(x=>x!=null).length===q[1].length?'x':'';ok=q[1].every((p,i)=>quiz.matched[i]===i)}
 else{a=el('response').value;quiz.response=a;ok=q.at(-2).split('|').some(x=>norm(x)===norm(a)||(k==='umbau'&&norm(q[2].split('   ·')[0].replace('___',x))===norm(a)))}
 if(!show&&a==='')return notice('Bitte ergänze zuerst deine Antwort.');quiz.feedback={ok:ok&&!show};paint(true);el('main').querySelector('.response')?.scrollIntoView({block:'nearest'})}
-function nextStep(){if(!quiz.feedback)return;let l=here();if(quiz.feedback.ok)quiz.pts++;else quiz.miss.push(quiz.i);quiz.i++;if(quiz.i===l.tasks.length){set('inQuiz:'+current,null);set('test:'+current,{day:dateKey(),pts:quiz.pts});if(!l.auto&&quiz.pts===l.tasks.length&&!get('master:'+current))set('master:'+current,{day:dateKey(),title:l.topic});ping();end()}else{set('inQuiz:'+current,{i:quiz.i,pts:quiz.pts,miss:quiz.miss});resetStep()}paint()}
+function nextStep(){if(!quiz.feedback)return;let l=here();if(quiz.feedback.ok)quiz.pts++;else quiz.miss.push(quiz.i);quiz.i++;if(quiz.i===l.tasks.length){finishTime();set('inQuiz:'+current,null);set('test:'+current,{day:dateKey(),pts:quiz.pts});if(!l.auto&&quiz.pts===l.tasks.length&&!get('master:'+current))set('master:'+current,{day:dateKey(),title:l.topic});ping();end()}else{set('inQuiz:'+current,{i:quiz.i,pts:quiz.pts,miss:quiz.miss});resetStep()}paint()}
 
 
 let reportData;
@@ -258,7 +267,7 @@ switch(a){
  case 'add':addDialog();break;
  case 'remove':modal('Beitrag entfernen?','<p>Auch die zugehörige Datei auf diesem Gerät wird entfernt. Gespeicherte Ausdrücke und Lernzeiten bleiben erhalten.</p>'+btn('yesremove/'+b,'Jetzt entfernen','danger'));break;
  case 'yesremove':{let l=find(b);if(l?.user){if(l.file)await fileOp('delete',b);for(let t of ['add','note','talknote','mark','place','inQuiz','pos'])set(t+':'+b,null);go(isAudio(l)?'listen':'read')}break}
- case 'done':{let l=find(b),v=!done(b);if(active&&!active.secs)active.secs=1;set('done:'+b,v?{day:dateKey(),title:l.title,kind:l.kind}:null);if(v)ping();go(prev,'',true);notice(v?'Abgeschlossen und gespeichert.':'Wieder geöffnet.');break}
+ case 'done':{let l=find(b),v=!done(b);if(v)finishTime();set('done:'+b,v?{day:dateKey(),title:l.title,kind:l.kind}:null);if(v)ping();go(prev,'',true);notice(v?'Abgeschlossen und gespeichert.':'Wieder geöffnet.');break}
  case 'pause':if(active){tick(true);active.paused=!active.paused;target.outerHTML=timer()}break;
  case 'resume':window.scrollTo({top:get('place:'+current)*(document.documentElement.scrollHeight-innerHeight),behavior:'smooth'});break;
  case 'sound':readOut();break;
@@ -272,7 +281,7 @@ switch(a){
  case 'csv':{let csv=words().map(w=>[w.term,w.meaning,w.example].map(x=>'"'+String(x||'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');download('Deutsch-Wortschatz.csv','\uFEFF'+csv,'text/csv;charset=utf-8');break}
  case 'chooseTalk':modal('Sprechthema wählen',all().filter(l=>l.talk).map(l=>quick('talk/'+l.id,'chat',l.title,l.cat)).join(''));break;
  case 'talk':go('speak',b);break;
- case 'spoken':ping();go('practice');notice('Sprechzeit gespeichert.');break;
+ case 'spoken':finishTime();ping();go('practice');notice('Sprechzeit gespeichert.');break;
  case 'make':await copyText(promptFor(here()));break;
  case 'copyTalk':await copyText('Führe mit mir ein Gespräch auf Deutsch auf Niveau A2+/B1. Stell immer nur eine Frage. Korrigiere größere Fehler sofort und kleinere am Ende. Fordere mich auf, in ganzen Sätzen zu antworten. Thema: '+here().title+'. '+here().talk+' Verwende diese Ausdrücke: '+(here().words||[]).map(w=>w[1]).join(', ')+'\n'+(here().text||''));break;
  case 'ex':go('exercise',b);break;

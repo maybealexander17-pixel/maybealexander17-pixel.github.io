@@ -1,328 +1,575 @@
 'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], el=id=>document.getElementById(id);
-const e=s=>String(s??'').replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const str=v=>typeof v==='string' && v.trim().length>0;
-const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-const safeURL=x=>{try{let u=new URL(x);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
-const pad=i=>String(i).padStart(2,'0'), local=(d=new Date())=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
-const dateKey=()=>local(), dt=s=>new Date(s+'T12:00:00'), moveDay=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
-const fmt=(d,opts)=>new Intl.DateTimeFormat('de-DE',opts).format(d);
-const monday=d=>moveDay(d,-((d.getDay()+6)%7)), clock=n=>Math.floor(n/60)+':'+pad(n%60);
-const duration=n=>n<60?(n?n+' Sek.':'0 Min.'):n<3600?Math.floor(n/60)+' Min.':Math.floor(n/3600)+' Std. '+Math.floor(n%3600/60)+' Min.';
 const icons={
- home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3z', book:'M12 6C8 3 4 4 2 4v15c3-1 7-1 10 1 4-2 7-2 10-1V4c-3-1-7-1-10 2v14',
- ears:'M3 15v-3a9 9 0 0 1 18 0v3M3 14q0-2 2-2h2v9H5q-2 0-2-2zM21 14q0-2-2-2h-2v9h2q2 0 2-2z',
- pen:'m4 14 11-11q1-1 2 0l3 3q1 1 0 2L9 19l-6 2zM13 5l6 6M13 21h8',chart:'M4 20v-6m5 6V7m6 13V4m5 16v-9',
- mark:'M6 3h12v18l-6-4-6 4z',bell:'M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 20q2 3 4 0M12 2V1',
- gear:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
- back:'m15 5-7 7 7 7',close:'M5 5l14 14M19 5 5 19',check:'m4 12 5 5L20 6',play:'M7 4v16l13-8z',pause:'M8 5v14m8-14v14',plus:'M4 12h16M12 4v16',pin:'M12 22c3-4 8-9 8-13a8 8 0 1 0-16 0c0 4 5 9 8 13zM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
- time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
- chat:'M21 11a9 8 0 1 1-17 4l-1 6 6-3M21 11a9 8 0 0 0-18 0q0 2 1 4M8 10h8m-8 3h5',
- cards:'M6 8h15v12H6zM3 16V4h14M10 12h7m-7 4h4',
- pages:'M4 3h16v18H4zM8 7h8m-8 5h8m-8 5h4',
- wave:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',redo:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
- cal:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
- cloud:'M6 18a4 4 0 0 1 0-8 6.5 6.5 0 0 1 13 1 3.5 3.5 0 1 1 0 7z',box:'M4 12v9h16v-9M12 16V3m-5 5 5-5 5 5',alert:'M12 8v5m0 4h.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'
+ book:'M12 6C9 4 5 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15',
+ paper:'M5 5H2v14a2 2 0 0 0 4 0V3h16v16a2 2 0 0 1-2 2H4M10 7h8m-8 4h8m-8 4h4',
+ video:'M9.5 8.5v7l6-3.5zM5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3z',
+ listen:'M3 16v-4a9 9 0 0 1 18 0v4M3 15q0-2 2-2h2v8H5q-2 0-2-2zM21 15q0-2-2-2h-2v8h2q2 0 2-2z',
+ talk:'M4 13a6.5 6 0 1 1 4 2l-5 1 1-3zM10 18c1 2 4 3 7 2l4 1-1-3a6 6 0 0 0-2-9',
+ cards:'m3 7 11-4 2 5M3 7l4 12M9 9h12v12H9zM12 13h6m-6 4h4',
+ pen:'m4 14 11-11a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3L10 20l-7 1zM14 5l5 5M4 15l5 5',
+ dots:'M4 12a.8.8 0 1 0 1.6 0 .8.8 0 1 0-1.6 0m7.2 0a.8.8 0 1 0 1.6 0 .8.8 0 1 0-1.6 0m7.2 0a.8.8 0 1 0 1.6 0 .8.8 0 1 0-1.6 0',
+ chart:'M4 20v-6m5 6V7m5 13V4m5 16v-9',
+ bell:'M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 20q2 3 4 0M12 2V1',
+ gear:'m10 2-.7 2.2-2 .9-2.1-.9-2 3.5 1.6 1.8v4.7L3 16l2.2 3.7 2.2-.8 2 .9.6 2.2h4l.6-2.2 2-.9 2.2.8L21 16l-1.8-1.8V9.5l1.6-1.8-2-3.5-2.1.9-2-.9L14 2zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+ cal:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h2m4 0h2M8 17h2',
+ left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',close:'M5 5l14 14M19 5 5 19',check:'m4 12 5 5L20 6',
+ plus:'M5 12h14M12 5v14',down:'m6 9 6 6 6-6',time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+ file:'M20 11 11 20a6 6 0 0 1-8-9l9-8a4.2 4.2 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8',
+ link:'M10 13.5a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+ photo:'M3 3h18v18H3zM3 17l5-5 3 3 6-6 4 4M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6',
+ mark:'M6 3h12v18l-6-4-6 4z',copy:'M8 8h12v13H8zM15 5V3H3v13h2',
+ save:'M5 12l5 5L20 6',download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',cloud:'M6 18a4 4 0 0 1 0-8 6.5 6.5 0 0 1 13 1 3.5 3.5 0 1 1 0 7z',
+ trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',
+ journal:'M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M11 8h5m-5 4h5',
+ stop:'M5 5h14v14H5z'
 };
-const ic=(k,size=21,fill=false)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
-const mountains='<svg class="mountains" viewBox="0 0 84 39" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"><path d="M1 34 19 14l7 6L41 2l16 20 8-8 18 20M14 34 31 16 34 21l7-7 6 6 2-7m0 21 9-12 9 12m-48-9-5 1M9 35h66"/><circle fill="currentColor" stroke="none" cx="60" cy="6" r="4"/></svg>';
-const btn=(a,t,c='',extra='')=>'<button type="button" class="'+c+'" data-a="'+e(a)+'" '+extra+'>'+t+'</button>';
-const iconbtn=(a,k,title,on=false)=>btn(a,ic(k,22,on),'round'+(on?' active':''),'aria-label="'+e(title)+'" title="'+e(title)+'"');
-const link=(url,txt,cls='text')=>safeURL(url)?'<a class="'+cls+'" href="'+e(safeURL(url))+'" target="_blank" rel="noopener noreferrer">'+e(txt)+'</a>':'';
-const field=(label,inside)=>'<label>'+label+inside+'</label>';
-let state={}, localOK=true,device=uid(),flashTimeout,draftURL,dbHandle,cloud,cloudState='',cloudHandle,cloudTimer,cloudBusy=false;
-try{state=JSON.parse(localStorage.getItem('deutsch:v1')||'{}');device=localStorage.getItem('deutsch:device')||device;localStorage.setItem('deutsch:device',device)}catch{localOK=false}
-const get=(k,f=null)=>state[k]?.v??f;
-function list(prefix){return Object.entries(state).filter(([k,v])=>k.startsWith(prefix)&&v.v!=null).map(([k,r])=>[k.substring(prefix.length),r.v])}
-function save(){try{localStorage.setItem('deutsch:v1',JSON.stringify(state));localOK=true}catch{localOK=false;notice('Speicher voll oder gesperrt. Bitte sichere deine Daten.')}if(cloudHandle){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>sync(true),1800)}}
-function set(k,v){state[k]={t:Date.now(),v};save()}
-const all=()=>[...list('add:').map(p=>p[1]).reverse(),...lessons,...sources];
-const find=id=>all().find(l=>l.id===id);
-const done=id=>get('done:'+id);
-const studied=()=>list('log:').map(p=>p[1]);
-const books=['Artikel','Buch','Video','Podcast','Hörtext'];
-const isAudio=l=>['Video','Podcast','Hörtext'].includes(l.kind);
-const words=()=>list('word:').map(([id,w])=>({...w,id}));
-function week(){
- const start=local(monday(new Date())), totals=new Map(), units=new Set();
- for(const x of studied()){
-   if(x.day<start||x.day>dateKey())continue;
-   totals.set(x.unit,(totals.get(x.unit)||0)+x.secs);
-   if(x.finished||x.manual||totals.get(x.unit)>=300)units.add(x.unit)
- }
- return units.size
+function icon(k,size=20){
+ if(k==='fire')return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d56d32" d="M12 23C1 23 1 12 7 7c-.1 2 .7 3.4 1.7 4C8.5 8.2 13 6 11.6 1 20 6.1 26 22 12 23"/><path fill="#ffc16b" d="M12 22c-4.8 0-4-5.3-.1-9 0 3.2 3.2 3.4 3.1 6.3a3 3 0 0 1-3 2.7"/></svg>`;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 }
-function finishTime(){if(active){active.finished=true;active.secs=Math.max(1,active.secs);tick(true)}}
-let page='home',current='',prev='home',tab='Alle',month=dateKey().slice(0,7),quiz=null,mode='',active=null,readURL='',voice=null,token=0,topicPick='',recap='',pace=1,goal=0,lessonSpeed=1,trackMedia=null,modalMode='',chosenTime=0,toastTimer,scrolls={},news=[],hiddenTime=0,lastDay=dateKey();
-const here=()=>find(current);
-const tabs=[['home','Heute','home'],['read','Lesen','book'],['listen','Hören','ears'],['practice','Üben','pen'],['progress','Fortschritt','chart']];
-function notice(s){el('toast').textContent=s;el('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').classList.remove('show'),3500)}
-function modal(title,html,which=''){modalMode=which;const d=el('dialog');d.innerHTML='<div class="modalTop"><h2 id="modalHead">'+e(title)+'</h2>'+iconbtn('close','close','Schließen')+'</div><div class="modalbody">'+html+'</div>';if(!d.open)d.showModal();d.scrollTop=0;document.body.classList.add('locked')}
-function closeModal(){el('dialog').close();document.body.classList.remove('locked')}
-el('dialog').onclose=()=>document.body.classList.remove('locked');
-el('dialog').onclick=ev=>{if(ev.target===el('dialog')&&ev.target.getBoundingClientRect().top>ev.clientY)closeModal()};
-function ping(){if(!get('sound',true))return;try{const ctx=new AudioContext(),g=ctx.createGain();g.connect(ctx.destination);g.gain.setValueAtTime(.035,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.52);[523,784].forEach((n,i)=>{const a=ctx.createOscillator();a.type='sine';a.frequency.value=n;a.connect(g);a.start(ctx.currentTime+i*.12);a.stop(ctx.currentTime+.58)});setTimeout(()=>ctx.close(),800)}catch{}}
-function db(){if(!dbHandle)dbHandle=new Promise((res,rej)=>{const req=indexedDB.open('deutsch-medien',1);req.onupgradeneeded=()=>req.result.createObjectStore('files');req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)});return dbHandle}
-async function fileOp(mode,id,data){const b=await db();return new Promise((res,rej)=>{let t=b.transaction('files',mode==='get'?'readonly':'readwrite'),o=t.objectStore('files'),r=mode==='put'?o.put(data,id):o[mode](id);t.oncomplete=()=>res(r.result);t.onabort=()=>rej(t.error);t.onerror=()=>rej(t.error)})}
-function begin(unit,title){if(active?.unit===unit)return;end();active={key:'log:'+uid(),day:dateKey(),unit,title,secs:0,last:Date.now(),paused:false}}
-function tick(force=false){if(!active)return;const t=Date.now(),d=Math.floor((t-active.last)/1000);if(d>0){if(!active.paused&&(!document.hidden||trackMedia&&!trackMedia.paused||voice))active.secs+=Math.min(d,d>90&&!trackMedia&&!voice?1:3600);active.last+=d*1000}
-if(el('clock'))el('clock').textContent=clock(active.secs);if(active.secs&&(force||d&&active.secs%15===0)){const {day,unit,title,secs}=active;set(active.key,{day,unit,title,secs,finished:!!active.finished})}}
-function end(){tick(true);active=null;stopVoice();if(trackMedia){if(Number.isFinite(trackMedia.currentTime))set('pos:'+current,Math.floor(trackMedia.currentTime));trackMedia.pause();trackMedia=null}if(readURL){URL.revokeObjectURL(readURL);readURL=''}}
-function timer(){return active?btn('pause',ic(active.paused?'play':'pause',15)+'<span id="clock">'+clock(active.secs)+'</span>','timer','aria-label="'+(active.paused?'Lernzeit fortsetzen':'Lernzeit pausieren')+'"'):''}
-function tabPage(){return tabs.some(x=>x[0]===page)?page:prev}
-function shell(){let chosen=tabPage();el('mast').innerHTML='<div class="head">'+btn('to/home',mountains+'<span>Deutsch</span>','brand')+'<div class="tools">'+iconbtn('saved','mark','Merkliste')+iconbtn('remind','bell','Erinnerungen')+iconbtn('prefs','gear','Einstellungen')+'</div></div>';el('nav').innerHTML=tabs.map(([id,n,k])=>btn('to/'+id,ic(k,22)+'<span>'+n+'</span>',id===chosen?'on':'',id===chosen?'aria-current="page"':'')).join('')}
-function paint(keep=false){let y=window.scrollY;shell();let contents=({home,read:library,listen:library,practice,progress,lesson,exercise:exerciseView,speak:speakView,wordbook,plan,news:newsView})[page]();el('main').innerHTML=(!localOK?'<p class="warn">Speichern nicht möglich. Bitte sichere deinen Stand unter Einstellungen.</p>':'')+contents;window.scrollTo(0,keep?y:0);if(page==='lesson')attach(here());if(page==='news')updateNews();if(!keep)el('main').focus({preventScroll:true})}
-function go(p,id='',back=false){if(el('dialog').open)closeModal();if(page==='lesson')savePosition();if(!back&&tabs.some(x=>x[0]===page)){prev=page;scrolls[page]=scrollY}end();current=id;page=p;tab='Alle';quiz=null;if(['lesson','speak','exercise'].includes(page)&&!here())page='home';
-if(page==='lesson'){begin(id,here().title);set('last',id)}
-if(page==='speak')begin('talk-'+id,'Sprechen · '+here().title);
-if(page==='exercise'){begin('task-'+id,here().topic);initQuiz(here())}
-if(back&&history.state?.page!==page)history.replaceState({page,id,prev,depth:0},'',location.pathname);if(!back)history.pushState({page,id,prev,depth:(history.state?.depth||0)+1},'',location.pathname+location.search);paint();if(back&&scrolls[p])window.scrollTo(0,scrolls[p])}
-function backbar(title='',action='back'){return '<div class="backbar">'+btn(action,ic('back',17)+e(title||'Zurück'),'text inline')+timer()+'</div>'}
-function photo(l,cls='',pin=false){let [path,place]=photos[l.img||0]||photos[0],src='https://upload.wikimedia.org/wikipedia/commons/',thumb=src+'thumb/'+path+'/1280px-'+path.split('/').pop(),orig=src+path;
-return '<div class="photo '+cls+'"><span class="fallback">'+mountains+'</span><img alt="'+place+' in den Schweizer Alpen" src="'+(l.img===0||l.img===3?orig:thumb)+'" data-more="'+(l.img===0||l.img===3?thumb:orig)+'" '+(pin?'fetchpriority="high"':'loading="lazy"')+'>'+(pin?'<span class="place">'+ic('pin',14)+place+'</span>':'')+'</div>'}
-document.addEventListener('error',ev=>{let x=ev.target;if(x.tagName!=='IMG')return;if(x.dataset.more){let url=x.dataset.more;delete x.dataset.more;x.src=url}else{x.hidden=true;x.parentElement.querySelector('.place')?.remove()}},true);
-function mark(l){let s=get('mark:'+l.id);return iconbtn('mark/'+l.id,'mark',s?'Aus Merkliste entfernen':'Merken',s)}
-const descLine=l=>[l.cat||l.kind,l.mins?l.mins+' Min.':l.kind].filter(Boolean).join('   ·   ');
-const row=l=>'<div class="row">'+btn('open/'+l.id,photo(l,'small')+'<span class="rowtxt"><small>'+e(descLine(l))+'</small><strong>'+e(l.title)+'</strong>'+(done(l.id)?'<span class="finished">'+ic('check',13)+'Abgeschlossen</span>':'')+'</span>','item')+mark(l)+'</div>';
-const quick=(a,k,n,d='',side='')=>btn(a,'<span class="symbol">'+ic(k,21)+'</span><span class="rowtxt"><b>'+e(n)+'</b>'+(d?'<span class="dim">'+e(d)+'</span>':'')+'</span>'+(side?'<small>'+e(side)+'</small>':''),'quick');
-const section=(s,a='',t='')=>'<div class="section"><h2>'+e(s)+'</h2>'+(a?btn(a,e(t),'text'):'')+'</div>';
-const empty=s=>'<p class="empty">'+e(s)+'</p>';
-function todayTheme(){const zero=dt(get('start',dateKey())),i=Math.max(0,Math.floor((monday(new Date())-monday(zero)+3600000)/604800000));return i%themes.length}
-function home(){
-let w=themes[todayTheme()],main=find(get('last')),resume=main&&!done(main.id);
-let l=resume?main:w.slice(1).map(find).find(x=>!done(x.id))||lessons.find(x=>!done(x.id))||find(w[1]);
-let n=week(),t=fmt(new Date(),{weekday:'long',day:'numeric',month:'long'}),slot=chosenTime;
-let options=slot===5?[['talk/'+w[1],'chat','Frei sprechen','Eine Erinnerung erzählen','2 Min.'],['open/stimme','ears','Kurz zuhören','Die Stimme im Radio','5 Min.'],['words','cards','Wörter wiederholen',words().length+' vorgemerkt','3 Min.']]:slot===15?[['ex/'+w[1],'pen','Grammatik üben',find(w[1]).topic,'8 Min.'],['open/'+w[2],'ears','Hören & nachsprechen',find(w[2]).title,'10 Min.'],['open/abend','book','Eine Geschichte lesen','Der letzte Film am Freitag','10 Min.']]:slot===30?[['open/'+w[3],'ears','Im Original hören',find(w[3]).title,'15 Min.'],['plan','pages','Thema der Woche',w[0],'30 Min.'],['talk/'+w[2],'chat','Eine Debatte beginnen',find(w[2]).title,'10 Min.']]:
-[['open/'+w[2],'ears','Für unterwegs',find(w[2]).title,'5 Min.'],['ex/'+w[1],'pen','Grammatik üben',find(w[1]).topic,'8 Min.'],['talk/'+w[1],'chat','Frei sprechen','Eine eigene Geschichte','3 Min.']];
-return '<div class="dateline"><span>'+t+'</span>'+btn('plan','<span class="steps">'+[1,2,3].map(x=>'<i class="'+(n>=x?'hit':'')+'"></i>').join('')+'</span>'+n+' von 3 Einheiten','week')+'</div><div class="front"><article class="feature"><div class="cover">'+btn('open/'+l.id,photo(l,'lead',true),'coverbutton','aria-label="'+e(l.title)+'"')+mark(l)+'</div><div class="intro"><small class="rubric">'+e(resume?'Weiterlernen':l.cat||l.kind)+'<span></span>'+e(l.mins?l.mins+' Min.':l.kind)+'</small><h1>'+btn('open/'+l.id,e(l.title),'headline')+'</h1><p>'+e(l.desc)+'</p>'+btn('open/'+l.id,ic(isAudio(l)?'ears':'book',19)+(resume?'Fortsetzen':isAudio(l)?'Jetzt hören':'Jetzt lesen'),'primary')+'</div></article><aside>'+section('Zeit für Deutsch')+'<div class="choices">'+[[0,'Für dich'],[5,'5 Min.'],[15,'15 Min.'],[30,'30 Min.']].map(([v,n])=>btn('time/'+v,n,slot===v?'sel':'')).join('')+'</div>'+options.map(p=>quick(...p)).join('')+'<div class="wordday">'+todayWord()+'</div></aside></div><div class="more">'+section('Zum Entdecken','to/read','Alle Beiträge')+'<div class="gallery">'+[...new Set(['abend','srf1','koffer','stimme','brief'])].filter(id=>id!==l.id).slice(0,3).map(id=>{let a=find(id);return btn('open/'+a.id,photo(a,'tile')+'<small>'+e(descLine(a))+'</small><h3>'+e(a.title)+'</h3>','tilebutton')}).join('')+'</div>'+quick('news','pages','Was Deutschland bewegt','Nachrichten und Gesprächsstoff')+'</div>'}
-function todayWord(){let i=Math.floor(dt(dateKey()).getTime()/86400000)%lessons.length,l=lessons[i],j=Math.floor(dt(dateKey()).getTime()/86400000)%l.words.length,w=l.words[j];return '<small>Ausdruck des Tages</small><h3>'+e(w[1])+'</h3><p>'+e(w[3])+'</p>'+btn('def/'+l.id+'/'+j,'Bedeutung ansehen','text')}
-function library(){const read=page==='read',arr=all().filter(l=>isAudio(l)!==read),types=['Alle',...(read?['Artikel','Buch']:['Hörtext','Podcast','Video']),'Eigene'];return '<div class="reading"><div class="titlerow"><h1>'+(read?'Lesen':'Hören')+'</h1>'+btn('add',ic('plus',18)+'Hinzufügen','outlined')+'</div><div class="chips">'+types.map(k=>btn('filter/'+k,k,tab===k?'sel':'')).join('')+'</div>'+(read&&tab==='Alle'?quick('news','pages','Aktuelle Nachrichten','Schlagzeilen und Gesprächsimpulse'):'')+(arr.filter(l=>tab==='Alle'||tab===l.kind||tab==='Eigene'&&l.user).map(row).join('')||empty('Noch keine Einträge. Füge hier dein eigenes Material hinzu.'))+'</div>'}
-function plan(){return '<div class="reading">'+backbar()+'<h1>Dein Lernplan</h1><p>Wähle jede Woche drei Einheiten in beliebiger Reihenfolge. Wenn du Zeit hast, ergänze eine Sprechübung und einen Podcast. Nach einer Pause steigst du einfach wieder ein.</p><p class="dim">Eine Einheit zählt, wenn du sie abschließt oder fünf Minuten daran arbeitest. Manuelle Einträge zählen sofort. Jede Aufgabe oder Lektüre zählt einmal pro Woche.</p>'+themes.map(([title,a,b,c],i)=>'<details '+(i===todayTheme()?'open':'')+'><summary>Woche '+(i+1)+' · '+title+'</summary>'+[a,b].map(l=>row(find(l))).join('')+quick('ex/'+a,'pen',find(a).topic,'Übungen zum Text')+'<small>Freiwillig</small>'+quick('talk/'+a,'chat','Frei sprechen',find(a).talk)+row(find(c))+'</details>').join('')+section('Nächste Themen')+'<p>Ab Woche fünf kannst du die Themen vertiefen oder in „Lesen“ eine neue Ausgabe importieren. Der Vierwochenplan beginnt dann wieder von vorn.</p></div>'}
-
-
-function article(l){let s=l.text||'',parts=[],defs=(l.words||[]).map((w,j)=>({w,j})).sort((a,b)=>b.w[0].length-a.w[0].length);
-let matches=[];for(let {w,j} of defs){let idx=s.indexOf(w[0]);if(idx<0)continue;let end=idx+w[0].length;if(!matches.some(m=>m.end>idx&&m.idx<end))matches.push({idx,end,j})}
-let pos=0;for(let m of matches.sort((a,b)=>a.idx-b.idx)){parts.push(e(s.slice(pos,m.idx)),btn('def/'+l.id+'/'+m.j,e(s.slice(m.idx,m.end)),'gloss'));pos=m.end}
-parts.push(e(s.slice(pos)));return '<div class="prose" id="prose"><p>'+parts.join('').replace(/\n\s*\n/g,'</p><p>').replace(/\n/g,'<br>')+'</p></div>'}
-function controls(l){return '<div class="player">'+btn('sound',ic('play',21,true),'play','id="speaker" aria-label="Vorlesen"')+'<span><b>Vorlesen</b><span id="voicestate" class="dim">Deutsche Gerätestimme</span></span>'+btn('speed',String(lessonSpeed).replace('.',',')+'×','rate','id="rate"')+'</div>'}
-function lesson(){let l=here(),a=isAudio(l),finished=done(l.id),user=l.user,oldPos=get('place:'+l.id,0);
-return '<article class="reading">'+backbar()+'<div class="titlerow"><small class="rubric">'+e(descLine(l))+'</small>'+mark(l)+'</div><h1>'+e(l.title)+'</h1><p class="dek">'+e(l.desc)+'</p>'+(!user?photo(l,'articlePic',true):'')+
-(l.audio?'<audio id="media" controls preload="none" src="'+e(safeURL(l.audio))+'"></audio><p class="dim">Originalton von SRF. Falls der Player nicht startet, öffne die Sendung direkt.</p>':'')+
-(l.file?'<div id="attached" class="space">Datei wird geladen …</div>':'')+
-(l.url?'<div class="space">'+link(l.url,'Quelle öffnen','primary')+'</div>':'')+
-(l.text?(l.audio?'':controls(l))+(a?'<details id="transcript"><summary>'+(l.audio?'Zusammenfassung lesen':'Text mitlesen')+'</summary>'+article(l)+'</details>':(oldPos>.02&&!finished?btn('resume','An der letzten Stelle weiterlesen','text space'):'')+article(l)):'')+
-((l.tasks||[]).length||l.talk?section('Deine Übung'):'')+
-(l.tasks?.length?quick('ex/'+l.id,'pen',l.topic,l.tasks.length+(l.tasks.length===1?' Aufgabe':' Aufgaben'),get('master:'+l.id)?'✓':''):'')+
-(l.talk?quick('talk/'+l.id,'chat','Frei sprechen',l.talk):'')+
-'<div class="space">'+field('Meine Notiz','<textarea id="note" rows="3" placeholder="Ein Gedanke, ein Ausdruck oder eine Frage …">'+e(get('note:'+l.id,''))+'</textarea>')+'</div>'+
-(user?btn('make/'+l.id,ic('box',17)+'Aufgaben vorbereiten','outlined space'):'')+
-'<div class="finish">'+btn('done/'+l.id,ic('check',18)+(finished?'Als offen markieren':'Abschließen'),finished?'outlined':'primary')+
-(user?btn('remove/'+l.id,'Entfernen','danger'):'')+'</div></article>'}
-function savePosition(){if(el('prose')&&document.documentElement.scrollHeight>innerHeight)set('place:'+current,Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight)))}
-async function attach(l){if(l.file){let blob;try{blob=await fileOp('get',l.id)}catch{}if(!el('attached')||current!==l.id)return;if(blob){readURL=URL.createObjectURL(blob);el('attached').innerHTML=l.file==='pdf'?'<a class="outlined" target="_blank" rel="noopener" href="'+readURL+'">PDF öffnen</a>':'<'+l.file+' id="media" controls playsinline preload="metadata" src="'+readURL+'"></'+l.file+'>'}else el('attached').innerHTML='<p>Dateien bleiben auf dem ursprünglichen Gerät. Hier kannst du die Datei erneut verknüpfen.</p><input type="file" id="relink" accept="'+(l.file==='pdf'?'application/pdf':l.file+'/*')+'">'}
-if(el('media')){let m=trackMedia=el('media');const restore=()=>{let p=get('pos:'+l.id,0);if(p>1&&p<m.duration-5)m.currentTime=p};m.onloadedmetadata=restore;if(m.readyState)restore();m.onpause=()=>{if(current===l.id)set('pos:'+l.id,Math.floor(m.currentTime))};m.onplay=stopVoice;m.ontimeupdate=()=>{let t=Math.floor(m.currentTime);if(t%10===0&&t!==get('pos:'+l.id))set('pos:'+l.id,t)}}}
-function stopVoice(){++token;if(voice&&window.speechSynthesis)window.speechSynthesis.cancel();voice=null;if(el('speaker')){el('speaker').innerHTML=ic('play',20,true);el('speaker').setAttribute('aria-label','Vorlesen');el('voicestate').textContent='Deutsche Gerätestimme'}}
-function readOut(){if(voice){stopVoice();return}if(!('speechSynthesis' in window))return notice('Vorlesen ist auf diesem Gerät nicht verfügbar.');let l=here(),su=window.speechSynthesis,seq=l.text.match(/[^.!?\n]+[.!?]?[“”"]?/g)?.filter(x=>x.trim())||[l.text],idx=get('audioPart:'+l.id,0);if(idx>=seq.length)idx=0;
-let tid=++token;let speak=()=>{if(tid!==token)return;if(idx>=seq.length){set('audioPart:'+l.id,0);stopVoice();return}
-let u=new SpeechSynthesisUtterance(seq[idx].trim()),v=su.getVoices().filter(v=>v.lang.startsWith('de')).sort((a,b)=>Number(b.localService)-Number(a.localService)).find(v=>/^de[-_]DE/i.test(v.lang));if(v)u.voice=v;u.lang='de-DE';u.rate=lessonSpeed;voice=u;
-el('voicestate').textContent='Satz '+(idx+1)+' von '+seq.length;el('speaker').setAttribute('aria-label','Vorlesen anhalten');el('speaker').innerHTML=ic('pause');
-u.onend=()=>{if(tid!==token)return;idx++;set('audioPart:'+l.id,idx);speak()};u.onerror=()=>{if(tid===token){stopVoice();notice('Bitte prüfe die deutsche Stimme in den Geräteeinstellungen.')}};su.speak(u)};speak()}
-function definition(l,j){const w=l.words[j],id=l.id+'_'+j,held=get('word:'+id);modal(w[1],'<p class="definition">'+e(w[2])+'</p><blockquote>'+e(w[3])+'</blockquote>'+btn('keep/'+l.id+'/'+j,ic(held?'check':'plus',18)+(held?'Aus Wortschatz entfernen':'Zum Wortschatz'),'primary'))}
-function wordbook(){return '<div class="reading">'+backbar()+'<h1>Mein Wortschatz</h1><p class="dim">Tippe im Lesetext auf unterstrichene Ausdrücke. Markiere hier nur Wörter als gelernt, die du selbst benutzen kannst.</p>'+(words().length?btn('csv',ic('box',18)+'Für ReWord exportieren','outlined')+words().map(w=>'<details><summary>'+e(w.term)+(w.learned?' ✓':'')+'</summary><p>'+e(w.meaning)+'</p><blockquote>'+e(w.example)+'</blockquote><div class="bar">'+btn('learn/'+w.id,w.learned?'Weiter üben':'Als gelernt markieren','primary')+btn('dropword/'+w.id,'Entfernen','danger')+'</div></details>').join(''):empty('Noch keine Ausdrücke gespeichert.'))+btn('newword',ic('plus',17)+'Ausdruck ergänzen','text space')+'</div>'}
-function practice(){let rows=all().filter(l=>l.tasks?.length);return '<div class="reading"><h1>Üben</h1>'+quick('words','cards','Mein Wortschatz',words().filter(w=>w.learned).length+' von '+words().length+' gelernt')+quick('chooseTalk','chat','Frei sprechen','Nacherzählen, Stellung nehmen, diskutieren')+quick('plan','cal','Vier Wochen Deutsch','Deine Themen und Übungen')+section('Aufgaben zum Text','add','Importieren')+rows.map(l=>quick('ex/'+l.id,get('master:'+l.id)?'check':'pen',l.topic,l.title,(get('test:'+l.id)?.pts??'–')+' / '+l.tasks.length)).join('')+'</div>'}
-function speakView(){let l=here();return '<div class="reading">'+backbar()+'<small class="rubric">Frei sprechen</small><h1>'+e(l.title)+'</h1><blockquote>'+e(l.talk)+'</blockquote><p>Sprich zuerst eine Minute lang ohne Hilfe. Erzähl dann dieselbe Geschichte noch einmal. Verwende dabei zwei neue Ausdrücke.</p>'+(l.words||[]).slice(0,4).map((w,j)=>btn('def/'+l.id+'/'+j,e(w[1]),'tag')).join('')+section('Gespräch mit deinem Tutor')+'<p>Du kannst den Auftrag in deinen Deutsch-Chat einfügen und dort den Sprachmodus starten.</p>'+btn('copyTalk','Gesprächsauftrag kopieren','outlined')+'<div class="space">'+field('Was hat dir gefehlt?','<textarea id="talknotes" placeholder="Wörter, die mir nicht eingefallen sind …">'+e(get('talknote:'+l.id,''))+'</textarea>')+'</div>'+btn('spoken',ic('check',17)+'Gespräch abschließen','primary')+'</div>'}
-const types={wahl:'Auswahl',luecke:'Lückentext',umbau:'Satzumformung',bildung:'Wortbildung',satz:'Satzbau',paar:'Wortverbindungen',korrektur:'Fehler finden'};
-const shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b.every((v,i)=>v===a[i])?b.slice(1).concat(b[0]):b};
-const norm=x=>String(x).normalize('NFC').toLocaleLowerCase('de').replace(/[.!?;:,„“”"]/g,'').trim().replace(/\s+/g,' ').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
-function initQuiz(l,retry=false){let s=retry?null:get('inQuiz:'+l.id);
-quiz=s&&s.i>=0&&s.i<l.tasks.length?s:{i:0,pts:0,miss:[]};resetStep()}
-function resetStep(){const q=here().tasks[quiz.i];Object.assign(quiz,{response:'',left:null,matched:[],order:[],bag:['paar','satz'].includes(q[0])?shuffle(q[1].map((x,i)=>i)):[],feedback:null})}
-function exerciseView(){let l=here(),n=l.tasks.length;
-if(quiz.i===n){let ok=quiz.pts===n;return '<div class="reading">'+backbar()+'<div class="result"><small>Ergebnis</small><h1>'+quiz.pts+' von '+n+' richtig</h1><p>'+(ok?(l.auto?'Alles gelöst. Erzähl den Text nun frei nach.':'Du hast alle Aufgaben richtig gelöst. Versuch das Thema später noch einmal ohne Hilfe.'):'Sieh dir die Erklärungen an und versuch es noch einmal.')+'</p>'+quiz.miss.map(i=>'<div class="review"><b>'+e(right(l.tasks[i]))+'</b><p>'+e(l.tasks[i].at(-1))+'</p></div>').join('')+'<div class="bar">'+btn('again',ic('redo',17)+'Noch einmal','outlined')+btn('to/practice','Fertig','primary')+'</div></div></div>'}
-let q=l.tasks[quiz.i],kind=q[0],feedback=quiz.feedback,body='',hint='',title=q[1];
-if(kind==='wahl'){body=q[2].map((v,i)=>btn('answer/'+i,e(v),'option '+(quiz.response===i?'sel':''),'aria-pressed="'+(quiz.response===i)+'"')).join('')}
-else if(kind==='satz'){title='Bilde einen Satz.';body='<div class="tray">'+(quiz.order.length?quiz.order.map((v,i)=>btn('undo/'+i,e(q[1][v]),'tag chosen')).join(''):'<span>Tippe die Wörter in der richtigen Reihenfolge an.</span>')+'</div>'+quiz.bag.filter(v=>!quiz.order.includes(v)).map(v=>btn('token/'+v,e(q[1][v]),'tag')).join('');hint='Tippe ein Wort noch einmal an, um es zurückzulegen.'}
-else if(kind==='paar'){title='Was gehört zusammen?';hint='Wähle erst links, dann rechts. Um ein Paar zu lösen, tippe links erneut.';body='<div class="pairs"><div>'+q[1].map((p,i)=>btn('left/'+i,(quiz.matched[i]!=null?(i+1)+'. ':'')+e(p[0]),'option '+(quiz.left===i?'sel':quiz.matched[i]!=null?'paired':''))).join('')+'</div><div>'+quiz.bag.map(i=>btn('right/'+i,(quiz.matched.includes(i)?(quiz.matched.indexOf(i)+1)+'. ':'')+e(q[1][i][1]),'option '+(quiz.matched.includes(i)?'paired':''))).join('')+'</div></div>'}
-else{hint=kind==='umbau'?q[2]+'   ·   Ergänze nur die Lücke.':kind==='bildung'?'Bilde das passende Wort aus „'+q[2]+'“.':kind==='korrektur'?'Korrigiere den ganzen Satz.':'Ergänze die Lücke.';body='<textarea id="response" rows="2" lang="de" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Deine Antwort" placeholder="Deine Antwort …">'+e(quiz.response)+'</textarea>'}
-return '<div class="reading test">'+backbar()+ '<div class="section"><small>'+types[kind]+'</small><small>'+(quiz.i+1)+' / '+n+'</small></div><progress max="'+n+'" value="'+(quiz.i+(feedback?1:0))+'"></progress><h2>'+e(title)+'</h2><p class="dim">'+e(hint)+'</p><fieldset '+(feedback?'disabled':'')+'>'+body+'</fieldset>'+(feedback?'<div role="status" class="response '+(feedback.ok?'yes':'no')+'"><b>'+(feedback.ok?'Richtig!':'Lösung')+'</b><p>'+e(right(q))+'</p>'+e(q.at(-1))+'</div>'+btn('next',quiz.i===n-1?'Ergebnis':'Weiter','primary'): '<div class="bar">'+btn('check','Prüfen','primary')+btn('reveal','Lösung zeigen','text')+'</div>')+btn('snippet','Text nachlesen','text space')+'</div>'}
-function right(q){switch(q[0]){case 'wahl':return q[2][q[3]];case 'paar':return q[1].map(p=>p.join(' – ')).join(' · ');case 'satz':return q[1].join(' ');default:return q.at(-2).split('|')[0]}}
-function check(show){if(quiz.feedback)return;let q=here().tasks[quiz.i],k=q[0],a=quiz.response,ok=false;
-if(k==='wahl')ok=a===q[3];else if(k==='satz'){a=quiz.order.map(i=>q[1][i]).join(' ');ok=norm(a)===norm(right(q))}
-else if(k==='paar'){a=quiz.matched.filter(x=>x!=null).length===q[1].length?'x':'';ok=q[1].every((p,i)=>quiz.matched[i]===i)}
-else{a=el('response').value;quiz.response=a;ok=q.at(-2).split('|').some(x=>norm(x)===norm(a)||(k==='umbau'&&norm(q[2].split('   ·')[0].replace('___',x))===norm(a)))}
-if(!show&&a==='')return notice('Bitte ergänze zuerst deine Antwort.');quiz.feedback={ok:ok&&!show};paint(true);el('main').querySelector('.response')?.scrollIntoView({block:'nearest'})}
-function nextStep(){if(!quiz.feedback)return;let l=here();if(quiz.feedback.ok)quiz.pts++;else quiz.miss.push(quiz.i);quiz.i++;if(quiz.i===l.tasks.length){finishTime();set('inQuiz:'+current,null);set('test:'+current,{day:dateKey(),pts:quiz.pts});if(!l.auto&&quiz.pts===l.tasks.length&&!get('master:'+current))set('master:'+current,{day:dateKey(),title:l.topic});ping();end()}else{set('inQuiz:'+current,{i:quiz.i,pts:quiz.pts,miss:quiz.miss});resetStep()}paint()}
-
-
-let reportData;
-function stats(key){let ms=studied().filter(s=>s.day.startsWith(key)),seconds=ms.reduce((a,b)=>a+b.secs,0);
-let completed=list('done:').map(p=>p[1]).filter(x=>x.day.startsWith(key)),m=words().filter(w=>w.learned?.startsWith(key)),g=list('master:').map(p=>p[1]).filter(x=>x.day.startsWith(key));
-return {ms,seconds,completed,m,g,days:new Set(ms.map(x=>x.day)).size}}
-function heat(){let a={},today=new Date(),start=moveDay(monday(today),-7*16),last='',months='',body='';
-for(let x of studied())a[x.day]=(a[x.day]||0)+x.secs;
-for(let w=0;w<17;w++){let d=moveDay(start,7*w),lab=fmt(d,{month:'short'}).replace('.','');months+='<span>'+(lab===last||w===16?'':lab)+'</span>';last=lab;for(let i=0;i<7;i++){let day=moveDay(d,i),k=local(day),v=a[k]||0,level=day>today?'future':v>1799?4:v>899?3:v>299?2:v?1:0,s=fmt(day,{weekday:'short',day:'numeric',month:'long'})+' · '+duration(v);body+=btn('day/'+k,'','square c'+level+(k===dateKey()?' current':''),'aria-label="'+e(s)+'" title="'+e(s)+'" '+(day>today?'disabled':''))}}
-return '<div class="heat"><div class="months">'+months+'</div><div class="letters"><span>Mo</span><span>Mi</span><span>Fr</span><span>So</span></div><div class="squares">'+body+'</div></div><div id="daytext" class="dim">Heute · '+duration(a[dateKey()]||0)+'</div><div class="legend">Weniger '+[0,1,2,3,4].map(i=>'<i class="c'+i+'"></i>').join('')+' Mehr</div>'}
-function progress(){let m=stats(month),label=fmt(dt(month+'-01'),{month:'long',year:'numeric'});reportData=['Deutsch · '+label,'Lernzeit: '+duration(m.seconds),'Lerntage: '+m.days,'Abgeschlossen: '+m.completed.map(x=>x.title).join(', '),'Gelernt: '+m.m.map(x=>x.term).join(', '),'Grammatik: '+m.g.map(x=>x.title).join(', '),'',...m.ms.map(x=>x.day+' · '+x.title+' · '+duration(x.secs))].join('\n');
-let alltime=stats('');
-return '<div class="reading"><div class="titlerow"><h1>Fortschritt</h1>'+btn('log',ic('plus',17)+'Eintragen','outlined')+'</div><div class="totals">'+[['Lernzeit',duration(alltime.seconds)],['Wörter',alltime.m.length],['Grammatik',alltime.g.length]].map(([l,n])=>'<div><b>'+n+'</b>'+l+'</div>').join('')+'</div>'+section('Deine Lerntage')+heat()+'<section class="report"><small>Monatsbericht</small><div class="titlerow">'+iconbtn('month/-1','back','Monat zurück')+'<h2>'+label+'</h2>'+btn('month/1',ic('back',20),'round flipped','aria-label="Monat vor" '+(month>=dateKey().slice(0,7)?'disabled':''))+'</div><p>'+duration(m.seconds)+' an '+m.days+' Lerntag'+(m.days===1?'':'en')+'</p>'+
-[...books.map(k=>[({Buch:'Bücher',Artikel:'Artikel',Podcast:'Podcasts',Hörtext:'Hörtexte',Video:'Videos'})[k],m.completed.filter(x=>x.kind===k).map(x=>x.title)]),['Gelernte Ausdrücke',m.m.map(x=>x.term)],['Gemeisterte Themen',m.g.map(x=>x.title)]].map(([key,v])=>v.length?'<details><summary>'+key+' · '+v.length+'</summary>'+v.map(s=>'<p>'+e(s)+'</p>').join('')+'</details>':'<div class="stat">'+key+'<b>0</b></div>').join('')+btn('report',ic('box',17)+'Bericht speichern','text space')+'</section>'+quick('prefs','gear','Einstellungen','Datensicherung und Synchronisierung')+'</div>'}
-function logDialog(){modal('Lernzeit eintragen','<form id="logform">'+field('Titel','<input required name="title" maxlength="120" placeholder="z. B. Der Zauberberg">')+field('Was hast du gemacht?','<select name="kind">'+['Freie Übung',...books].map(x=>'<option>'+x+'</option>').join('')+'</select>')+field('Tag','<input type="date" name="day" required max="'+dateKey()+'" value="'+dateKey()+'">')+field('Minuten','<input type="number" inputmode="numeric" name="min" required min="1" max="720" value="15">')+'<label class="inline"><input name="complete" type="checkbox"> Beitrag abgeschlossen</label><button class="primary">Speichern</button></form>')}
-function addDialog(){modal('Material hinzufügen','<form id="addform"><p>Füge einen Text oder ein Transkript ein. Daraus entstehen sofort Lücken- und Satzbauübungen.</p>'+field('Datei oder Aufgabenpaket','<input id="upload" type="file" accept=".json,.txt,.pdf,audio/*,video/*">')+field('Titel','<input name="title" id="customtitle" maxlength="140" placeholder="Titel deines Beitrags">')+field('Art','<select name="kind" id="customkind">'+books.map(x=>'<option>'+x+'</option>').join('')+'</select>')+field('Link (optional)','<input name="url" type="url" placeholder="https://…">')+field('Text oder Transkript','<textarea name="body" rows="5" maxlength="150000" placeholder="Hier einfügen …"></textarea>')+'<p class="dim">PDFs und Medien bleiben auf diesem Gerät. Bei Links und Dateien ohne Text kannst du im Chat ein passendes Aufgabenpaket erstellen lassen und es hier als JSON laden.</p><button class="primary">Hinzufügen</button></form>','add')}
-function autoTasks(text){
-let sentences=text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim().split(/\s+/)).filter(a=>a.length>=4&&a.length<=26);
-let out=[];for(let a of sentences){let clean=a.map(w=>w.replace(/^[^a-zäöüß]+|[^a-zäöüß]+$/gi,'')),j=clean.findIndex((w,i)=>i>0&&i<a.length-1&&/^(trotzdem|nachdem|obwohl|bevor|dass|als|wenn|weil|sondern|damit|seitdem|während|nach|an|mit|über|von|zwischen|für|aus|zum|zur|beim)$/i.test(w));
-if(j<0)j=clean.findIndex((w,i)=>i>0&&w.length>=5);if(j<0)continue;let b=a.slice();b[j]=b[j].replace(clean[j],'___');
-let answer=clean[j];out.push(['luecke',b.join(' ')+' ('+answer[0]+'…, '+answer.length+' Buchstaben)',answer,'Gesucht ist die Form aus dem Originaltext.']);if(a.length<=13)out.push(['satz',a,'So lautet der Satz im Originaltext.']);if(out.length>=6)break}return out.slice(0,6)}
-function isTask(q){if(!Array.isArray(q)||!Object.hasOwn(types,q[0])||!str(q.at(-1)))return false;let [k,p,a,b]=q;
-if(k==='paar')return Array.isArray(p)&&p.length>=2&&p.length<=8&&p.every(r=>Array.isArray(r)&&r.length===2&&r.every(str));
-if(k==='satz')return Array.isArray(p)&&p.length>=2&&p.length<=28&&p.every(str);
-if(!str(p))return false;
-if(k==='wahl')return Array.isArray(a)&&a.length>1&&a.length<=8&&a.every(str)&&Number.isInteger(b)&&b>=0&&b<a.length;
-return q.length===(['bildung','umbau'].includes(k)?5:4)&&q.every(str)}
-function validLesson(l){return l&&/^u[a-z0-9-]{8,70}$/.test(l.id)&&str(l.title)&&books.includes(l.kind)&&(!l.url||safeURL(l.url))&&(!l.audio||safeURL(l.audio))&&(!l.text||str(l.text))&&(!l.file||['pdf','audio','video'].includes(l.file))&&Array.isArray(l.words)&&l.words.every(w=>Array.isArray(w)&&w.length===4&&w.every(str))&&Array.isArray(l.tasks)&&l.tasks.every(isTask)&&Number.isInteger(l.img)&&photos[l.img]}
-const promptFor=l=>'Erstelle für die App Deutsch ein Aufgabenpaket als herunterladbare JSON-Datei (UTF-8). Alles auf Deutsch. Nutze das folgende Material, nur belegbare Details und natürliches Deutsch für A2+/B1. Prüfe jede Lösung. Bei externen Links ohne zugänglichen Inhalt bitte um Text oder Transkript. Keine erfundenen Quellen. Das Schema ist {"version":1,"lessons":[{"title":"Titel","kind":"'+l.kind+'","url":"'+(l.url||'')+'","desc":"Kurzbeschreibung","text":"Lesetext oder Transkript","words":[["genauer Textausschnitt","Grundform","einfache Erklärung","eigenes Beispiel"]],"talk":"eine persönliche offene Frage","topic":"Grammatikthema","tasks":[]}]}. Nutze 6–10 nützliche Ausdrücke und alle sieben Aufgabentypen genau wie in diesem Muster (bei wahl ist der Lösungsindex nullbasiert). Aufgaben inhaltlich neu für dieses Material schreiben, die Aufgaben des Beispiels nicht übernehmen. '+JSON.stringify(lessons[0].tasks)+'\n\nMein Material: '+l.title+'\n'+(l.url||'')+'\n'+(l.text||'Datei bitte im Chat anhängen.');
-async function addMaterial(form){const fd=new FormData(form),f=el('upload').files[0],name=f?.name||'',text=String(fd.get('body')).trim(),url=String(fd.get('url')).trim(),title=String(fd.get('title')).trim(),kind=fd.get('kind');let items=[],media;
-if(f&&/\.json$/i.test(name)){if(f.size>1500000)throw Error('Das Paket ist zu groß.');let data=JSON.parse(await f.text());if(data.version!==1||!Array.isArray(data.lessons)||!data.lessons.length||data.lessons.length>50)throw Error('Bitte wähle ein Deutsch-Aufgabenpaket (Version 1).');items=data.lessons.map((src,i)=>({title:src.title,kind:src.kind,desc:src.desc||'',cat:'Aufgabenpaket',img:i%5,topic:src.topic||'Zum Text',text:src.text||'',url:src.url||'',talk:src.talk||'Erzähle den Inhalt mit eigenen Worten.',tasks:src.tasks||[],words:src.words||[],audio:src.audio||''}))}
-else{if(!title)throw Error('Bitte gib einen Titel an.');if(url&&!safeURL(url))throw Error('Der Link muss mit https:// oder http:// beginnen.');let body=text;if(f){if(/\.txt$/i.test(name)){if(f.size>320000)throw Error('Bitte wähle einen kürzeren Text.');body=(await f.text()).trim()+(text?'\n\n'+text:'')}else if(/\.pdf$/i.test(name))media='pdf';else if(/^(audio|video)\//.test(f.type))media=f.type.split('/')[0];else throw Error('Bitte wähle eine PDF-, Text-, Audio- oder Videodatei.')}
-if(!url&&!body&&!media)throw Error('Füge einen Text, einen Link oder eine Datei hinzu.');let qs=autoTasks(body);
-items=[{title,kind,cat:'Eigene Beiträge',img:2,url,text:body,talk:'Fasse den Beitrag in eigenen Worten zusammen. Was würdest du dem Autor oder der Autorin gern sagen?',words:[],file:media,tasks:qs,topic:'Üben am Original',auto:true,desc:body&&!qs.length?'Für automatische Übungen brauchst du einige ganze Sätze.':''}]}
-for(let l of items){l.id='u'+uid();l.user=true;if(!validLesson(l))throw Error('Bitte prüfe Titel, Art, Erklärungen und Aufgabenformat.')}
-if(media)await fileOp('put',items[0].id,f);
-let before=state;state={...state};for(let l of items)state['add:'+l.id]={t:Date.now(),v:l};try{localStorage.setItem('deutsch:v1',JSON.stringify(state))}catch{state=before;throw Error('Zu wenig Platz. Versuche ein kleineres Paket.')}save();closeModal();go('lesson',items[0].id);notice(items.length+' '+(items.length===1?'Beitrag gespeichert':'Beiträge gespeichert'))}
-function newsView(){return '<div class="reading">'+backbar()+'<h1>Was Deutschland bewegt</h1><p>Wähle eine Meldung. Fasse sie in drei Sätzen zusammen und sag, wie darüber wohl in deinem Umfeld gesprochen würde.</p><div id="feed"></div><div class="bar">'+link('https://www.tagesschau.de/','Zur Tagesschau','outlined')+'</div>'+section('Nachrichten hören')+row(find('dlf'))+btn('add','Eigene Meldung hinzufügen','text space')+'</div>'}
-async function updateNews(){const render=()=>{if(el('feed'))el('feed').innerHTML=news.length?news.map(x=>'<a class="newslink" rel="noopener noreferrer" target="_blank" href="'+e(x.href)+'">'+e(x.name)+'</a>').join('')+'<p class="dim">Quelle: tagesschau.de · '+e(news[0].stamp)+'</p>':'<p class="dim">Aktuelle Meldungen findest du direkt bei der Tagesschau.</p>'};try{news=JSON.parse(localStorage.getItem('deutsch:news')||'[]').filter(x=>safeURL(x.href));render();if(!navigator.onLine)return;let r=await fetch('https://www.tagesschau.de/index~rss2.xml',{credentials:'omit',signal:AbortSignal.timeout(6000)});if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/xml');let items=[...doc.querySelectorAll('item')].slice(0,4).map(n=>({name:n.querySelector('title').textContent,href:safeURL(n.querySelector('link').textContent),stamp:new Date().toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})})).filter(x=>x.href);if(items.length){news=items;localStorage.setItem('deutsch:news',JSON.stringify(items));render()}}catch{render()}}
-
-
-function download(name,data,type='text/plain;charset=utf-8'){let blob=new Blob([data],{type}),a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-async function copyText(s){try{await navigator.clipboard.writeText(s);notice('In die Zwischenablage kopiert.')}catch{modal('Zum Kopieren','<textarea rows="9" readonly>'+e(s)+'</textarea>');$('#dialog textarea').select()}}
-const weekdays=['Mo','Di','Mi','Do','Fr','Sa','So'],codes=['MO','TU','WE','TH','FR','SA','SU'];
-const baseLink='https://maybealexander17-pixel.github.io/deutsch/';
-let schedule={days:[0,2,4],time:'12:30',enabled:false,notify:false};
-try{Object.assign(schedule,JSON.parse(localStorage.getItem('deutsch:reminder')||'{}'))}catch{}
-function calendar(p,today=new Date()){let d=new Date(today);d.setHours(+p.time.slice(0,2),+p.time.slice(3),0,0);while(d<=today||!p.days.includes((d.getDay()+6)%7))d.setDate(d.getDate()+1);
-return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Deutsch//Lernzeit//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Deutsch','BEGIN:VEVENT','UID:lernzeit-'+p.days.join('')+'-'+p.time.replace(':','')+'@maybealexander17-pixel.github.io','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+local(d).replace(/-/g,'')+'T'+p.time.replace(':','')+'00','DURATION:PT15M','RRULE:FREQ=WEEKLY;BYDAY='+p.days.map(i=>codes[i]).join(','),'SUMMARY:Zeit für Deutsch','DESCRIPTION:Ein kurzer Text oder ein Hörbeitrag.\\n'+baseLink,'URL:'+baseLink,'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:Zeit für Deutsch','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n').replace(/([^\r\n]{72})(?=[^\r\n])/g,'$1\r\n ')}
-function reminder(){modal('Erinnerungen','<form id="schedule"><p>Wann passt Deutsch in deinen Tag?</p><div class="days">'+weekdays.map((x,i)=>'<label><input type="checkbox" name="day" value="'+i+'" '+(schedule.days.includes(i)?'checked':'')+'><span>'+x+'</span></label>').join('')+'</div>'+field('Ortszeit','<input required type="time" name="time" value="'+e(schedule.time)+'">')+'<button class="primary">Plan speichern</button><button type="submit" class="outlined" value="ics">'+ic('cal',18)+'In den Kalender</button></form><p class="dim">Für Mitteilungen bei geschlossener App den Termin im Kalender hinzufügen und Hinweise erlauben. Falls die Datei auf dem iPhone nicht geöffnet wird, öffne sie im Kalender auf dem Mac mit demselben iCloud-Konto. Bei Änderungen den alten Serientermin im Kalender löschen.</p><hr>'+btn('notify',schedule.notify?'App-Mitteilungen ausschalten':'App-Mitteilungen aktivieren','text')+'<p class="dim">App-Mitteilungen funktionieren nur, solange Deutsch geöffnet ist. Auf dem iPhone zuerst zum Home-Bildschirm hinzufügen.</p>'+(schedule.enabled?btn('noschedule','Plan auf diesem Gerät ausschalten','danger'):'')+'<p class="dim" id="notifyinfo"></p>','remind')}
-async function notifyNow(test=false){if(!('Notification' in window)||Notification.permission!=='granted')return false;
-let opts={body:test?'Die Mitteilungen sind eingeschaltet.':'Zeit für eine kleine Einheit. Was möchtest du heute machen?',icon:'./icon-192.png',tag:'deutsch-lernzeit'};
-try{let sw=await navigator.serviceWorker?.getRegistration();if(sw?.active)await sw.showNotification('Deutsch',opts);else new Notification('Deutsch',opts);return true}catch{return false}}
-function scheduleStore(){localStorage.setItem('deutsch:reminder',JSON.stringify(schedule))}
-function checkSchedule(){let d=new Date();if(!schedule.enabled||!schedule.days.includes((d.getDay()+6)%7)||schedule.last===dateKey()||pad(d.getHours())+':'+pad(d.getMinutes())!==schedule.time)return;schedule.last=dateKey();scheduleStore();notice('Zeit für Deutsch. Schon fünf Minuten zählen.');if(schedule.notify)notifyNow()}
-function prefs(){modal('Einstellungen','<h3>Deutsch auf dem iPhone</h3><p class="dim">In Safari „Teilen“ und „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ einschalten und „Hinzufügen“ antippen. Öffne Deutsch danach einmal online über das Symbol.</p>'+
-quick('remind','bell','Erinnerungen',schedule.enabled?schedule.days.map(i=>weekdays[i]).join(' · ')+' · '+schedule.time:'Kalender und Mitteilungen')+
-quick('cloud','cloud','Geräte verbinden',cloudState||'Optional über remoteStorage')+quick('tone','wave','Ton beim Abschluss',get('sound',true)?'Ein':'Aus')+
-section('Datensicherung')+'<p class="dim">Fortschritt, Texte und Notizen werden auf diesem Gerät gespeichert. Vor dem Löschen von Browserdaten bitte sichern. PDF-, Audio- und Videodateien bleiben separat auf dem Gerät.</p><div class="bar">'+btn('export','Sicherung speichern','outlined')+'<label class="filelabel">Einlesen<input id="restore" type="file" accept=".json"></label></div>'+
-section('Offline')+'<p id="offline" class="dim">Offline-Speicher wird geprüft …</p>'+btn('update','Nach Updates suchen','text')+
-'<details><summary>Fotos, Quellen und Lizenzen</summary><p>Alpenfotos von Wikimedia Commons, für die Anzeige zugeschnitten.</p>'+photos.map(([p,n,u,v])=>'<p>'+link('https://commons.wikimedia.org/wiki/File:'+p.split('/').pop(),n)+' · '+u+' · '+link('https://creativecommons.org/licenses/by-sa/'+v+'/','CC BY-SA '+v)+'</p>').join('')+'<p>Eigene Lerntexte und fiktive Erzählungen. Die verlinkten Sendungen stammen von SRF und Deutschlandfunk. Nachrichten von '+link('https://www.tagesschau.de/','tagesschau.de')+'.</p><p><a href="./OFL.txt" target="_blank">Newsreader · OFL</a> · <a href="./rs-license.txt" target="_blank">remoteStorage.js · MIT</a></p></details>','prefs');checkOffline()}
-async function checkOffline(){let ok=false;try{ok=(await caches.match(new URL('./index.html',location.href)))&&!!(await navigator.serviceWorker.getRegistration())?.active}catch{}if(el('offline'))el('offline').textContent=ok?'Lerntexte und Übungen sind offline verfügbar. Für externe Inhalte brauchst du eine Verbindung. Zum Vorlesen muss eine deutsche Stimme installiert sein.':'Offline-Kopie noch nicht bereit. Bitte online öffnen und die Seite neu laden.'}
-function setCloud(s){cloudState=s;if(el('cloudStatus'))el('cloudStatus').textContent=s}
-function cloudDialog(){modal('Geräte verbinden','<p>Mit demselben remoteStorage-Konto auf beiden Geräten kannst du deinen Lernstand abgleichen. Du kannst auch ohne Konto weiterlernen.</p><p class="dim">Der gewählte Anbieter speichert deine Fortschritte, importierten Texte, Wörter und Notizen. Binärdateien und Erinnerungen bleiben auf diesem Gerät. Nur verbinden, wenn du damit einverstanden bist.</p><p id="cloudStatus">'+e(cloudState||'Noch nicht verbunden')+'</p>'+
-(cloudHandle?'<div class="bar">'+btn('sync','Jetzt abgleichen','primary')+btn('disconnect','Trennen','text')+'</div>':'<form id="cloudform">'+field('remoteStorage-Adresse','<input name="user" type="email" placeholder="name@5apps.com" autocapitalize="none" required>')+'<button class="primary">Verbinden</button></form><p class="dim">Du brauchst eine Speicheradresse, keine gewöhnliche E-Mail-Adresse. '+link('https://5apps.com/storage','Speicher bei 5apps')+'</p>')+'<p class="dim">Alternativ kannst du unter „Einstellungen“ eine Sicherung über iCloud Drive übertragen.</p>','cloud')}
-function merge(input){if(!input||input.version!==1||!input.records||Array.isArray(input.records))throw Error('Keine gültige Sicherung.');let next={...state},updated=false;
-for(let [k,obj] of Object.entries(input.records)){if(!/^(?:last|sound|start|(?:test|inQuiz|mark|word|done|add|talknote|note|master|place|pos|audioPart|log):[\w-]+)$/.test(k)||!Number.isFinite(obj?.t)||obj.t<=(next[k]?.t||0))continue;
-let v=obj.v;if(v!=null){if(k.startsWith('add:')&&(!validLesson(v)||v.id!==k.slice(4)||v.user!==true))throw Error('Fehler im Aufgabenpaket.');if(k.startsWith('word:')&&(!str(v.term)||!str(v.meaning)))continue;
-if(k.startsWith('inQuiz:')&&(!Number.isInteger(v.i)||!Array.isArray(v.miss)||!Number.isInteger(v.pts)||!v.miss.every(n=>Number.isInteger(n)&&n>=0&&n<v.i)))continue;
-if(k.startsWith('log:')&&(!Number.isFinite(v.secs)||!str(v.day)))continue;
-if(k.startsWith('test:')&&!Number.isInteger(v.pts))continue;
-if(k==='start'&&!/^\d{4}-\d{2}-\d{2}$/.test(v))continue}
-next[k]=obj;updated=true}
-if(updated){localStorage.setItem('deutsch:v1',JSON.stringify(next));state=next}return updated}
-async function sync(write=false){if(!cloudHandle||cloudBusy)return;if(!navigator.onLine){setCloud('Offline · Änderungen bleiben gespeichert');return}
-cloudBusy=true;try{setCloud('Abgleich läuft …');let allData=await cloudHandle.getAll('',0),diff=false;
-for(let a of Object.values(allData||{}))if(a?.version===1&&a.records)diff=merge(a)||diff;
-let key=device+'.json',serialized=JSON.stringify({version:1,records:state});if(write||!allData?.[key]||diff||JSON.stringify(allData[key].records)!==JSON.stringify(state))await cloudHandle.storeFile('application/json',key,serialized);
-if(diff&&tabs.some(t=>t[0]===page))paint(true);setCloud('Abgleich · '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}
-catch{setCloud('Abgleich nicht möglich. Lokal gespeichert.')}finally{cloudBusy=false}}
-async function setupCloud(address){try{if(!window.RemoteStorage){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='./rs.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-if(!cloud){cloud=new RemoteStorage();cloud.access.claim('deutsch','rw');cloud.on('connected',()=>{cloudHandle=cloud.scope('/deutsch/');sync(true);if(modalMode==='cloud'&&el('dialog').open)cloudDialog()});cloud.on('disconnected',()=>{cloudHandle=null;setCloud('Nicht verbunden')});cloud.on('error',()=>setCloud('Verbindung prüfen. Dein Stand bleibt lokal erhalten.'))}
-if(address){localStorage.setItem('deutsch:remote','1');setCloud('Speicherkonto wird geöffnet …');await cloud.connect(address)}}
-catch{setCloud('Verbindung fehlgeschlagen. Prüfe deine Speicheradresse.')}}
-
-
-let displaySave=null;
-document.addEventListener('input',ev=>{let x=ev.target;if(x.id==='note')set('note:'+current,x.value);if(x.id==='talknotes')set('talknote:'+current,x.value);if(x.id==='response'&&quiz)quiz.response=x.value});
-document.addEventListener('change',async ev=>{const x=ev.target,f=x.files?.[0];if(!f)return;
-try{if(x.id==='upload'){if(!el('customtitle').value)el('customtitle').value=f.name.replace(/\.[^.]+$/,'');if(f.type.startsWith('video'))el('customkind').value='Video';if(f.type.startsWith('audio'))el('customkind').value='Podcast'}
-if(x.id==='restore'){if(f.size>5500000)throw Error('Datei zu groß.');let data=JSON.parse(await f.text());if(!data.records||data.version!==1)throw Error('Keine Deutsch-Sicherung.');displaySave=data;modal('Sicherung einlesen','<p>Die jeweils neuere Fassung wird übernommen. Lokale Dateien bleiben erhalten.</p>'+btn('restoreok','Zusammenführen','primary'))}
-if(x.id==='relink'){let t=here().file;if(t==='pdf'?f.type!=='application/pdf':!f.type.startsWith(t+'/'))throw Error('Bitte wähle den richtigen Dateityp.');await fileOp('put',current,f);attach(here())}}catch(err){notice(err instanceof SyntaxError?'Die JSON-Datei ist ungültig.':err.message)}});
-function fail(err){let slot=el('dialog').open?$('.modalbody'):null;let msg=err instanceof SyntaxError?'Ungültiges JSON. Bitte die Datei prüfen.':err.message||'Die Aktion konnte nicht abgeschlossen werden.';if(!slot)return notice(msg);el('warn')?.remove();slot.insertAdjacentHTML('beforeend','<p id="warn" role="alert" class="warn">'+e(msg)+'</p>');el('warn').scrollIntoView({block:'nearest'})}
-document.addEventListener('submit',async ev=>{ev.preventDefault();let f=ev.target,fd=new FormData(f);try{
-if(f.id==='addform'){ev.submitter.disabled=true;try{await addMaterial(f)}finally{ev.submitter.disabled=false}}
-if(f.id==='newword'){let v=Object.fromEntries(fd);if(!v.term.trim()||!v.meaning.trim())throw Error('Ausdruck und Bedeutung fehlen.');set('word:'+uid(),v);closeModal();paint(true)}
-if(f.id==='cloudform')await setupCloud(fd.get('user').trim());
-if(f.id==='logform'){let id=uid(),day=fd.get('day'),title=fd.get('title').trim(),kind=fd.get('kind');if(!title||!day||day>dateKey())throw Error('Prüfe Titel und Datum.');set('log:'+id,{day,title,unit:id,secs:Number(fd.get('min'))*60,manual:true});if(kind!=='Freie Übung'&&fd.get('complete'))set('done:'+id,{day,title,kind});month=day.slice(0,7);closeModal();paint()}
-if(f.id==='schedule'){let days=fd.getAll('day').map(Number);if(!days.length)throw Error('Wähle mindestens einen Tag.');schedule={...schedule,days,time:fd.get('time'),enabled:true};scheduleStore();if(ev.submitter.value==='ics'){const file=new File([calendar(schedule)],'Deutsch.ics',{type:'text/calendar'});if(navigator.canShare?.({files:[file]})&&/iPhone|iPad/.test(navigator.userAgent)){try{await navigator.share({files:[file]})}catch(err){if(err.name!=='AbortError')download('Deutsch.ics',calendar(schedule),'text/calendar')}}else download('Deutsch.ics',calendar(schedule),'text/calendar');closeModal();notice('Für Hinweise den Termin im Kalender hinzufügen.')}else{closeModal();notice('Plan gespeichert. Für geschlossene App „In den Kalender“ wählen.')}}}catch(err){fail(err)}});
-function bookmarkList(){let rows=all().filter(l=>get('mark:'+l.id));modal('Merkliste',rows.map(row).join('')||empty('Tippe auf das Lesezeichen bei einem Beitrag, um ihn hier zu speichern.'),'saved')}
-document.addEventListener('click',async ev=>{let target=ev.target.closest('[data-a]');if(!target||target.disabled)return;let [a,b,c]=target.dataset.a.split('/');try{
-switch(a){
- case 'to':go(b);break;
- case 'close':closeModal();break;
- case 'back':if(history.state?.page===page&&history.state.depth>0)history.back();else go(prev,'',true);break;
- case 'open':go('lesson',b);break;
- case 'plan':go('plan');break;
- case 'news':go('news');break;
- case 'filter':tab=b;paint(true);break;
- case 'time':chosenTime=+b;paint(true);break;
- case 'saved':bookmarkList();break;
- case 'mark':{let v=!get('mark:'+b);set('mark:'+b,v);$$('[data-a="mark/'+b+'"]').forEach(x=>x.outerHTML=mark(find(b)));if(el('dialog').open&&modalMode==='saved')bookmarkList();else notice(v?'Auf der Merkliste.':'Aus der Merkliste entfernt.');break}
- case 'add':addDialog();break;
- case 'remove':modal('Beitrag entfernen?','<p>Auch die zugehörige Datei auf diesem Gerät wird entfernt. Gespeicherte Ausdrücke und Lernzeiten bleiben erhalten.</p>'+btn('yesremove/'+b,'Jetzt entfernen','danger'));break;
- case 'yesremove':{let l=find(b);if(l?.user){if(l.file)await fileOp('delete',b);for(let t of ['add','note','talknote','mark','place','inQuiz','pos'])set(t+':'+b,null);go(isAudio(l)?'listen':'read')}break}
- case 'done':{let l=find(b),v=!done(b);if(v)finishTime();set('done:'+b,v?{day:dateKey(),title:l.title,kind:l.kind}:null);if(v)ping();go(prev,'',true);notice(v?'Abgeschlossen und gespeichert.':'Wieder geöffnet.');break}
- case 'pause':if(active){tick(true);active.paused=!active.paused;target.outerHTML=timer()}break;
- case 'resume':window.scrollTo({top:get('place:'+current)*(document.documentElement.scrollHeight-innerHeight),behavior:'smooth'});break;
- case 'sound':readOut();break;
- case 'speed':lessonSpeed=lessonSpeed===1?.85:lessonSpeed===.85?.7:lessonSpeed===.7?1.15:1;target.textContent=String(lessonSpeed).replace('.',',')+'×';if(voice){stopVoice();readOut()}break;
- case 'def':definition(find(b),+c);break;
- case 'keep':{let id=b+'_'+c,w=find(b).words[c],held=get('word:'+id);set('word:'+id,held?null:{term:w[1],meaning:w[2],example:w[3]});closeModal();if(page==='wordbook')paint(true);notice(held?'Entfernt.':'Im Wortschatz gespeichert.');break}
- case 'words':go('wordbook');break;
- case 'learn':{let w=get('word:'+b);set('word:'+b,{...w,learned:w.learned?null:dateKey()});paint(true);break}
- case 'dropword':set('word:'+b,null);paint(true);break;
- case 'newword':modal('Neuer Ausdruck','<form id="newword">'+field('Ausdruck','<input required name="term" maxlength="160">')+field('Bedeutung','<input required name="meaning" maxlength="350">')+field('Beispiel','<textarea name="example" maxlength="450"></textarea>')+'<button class="primary">Speichern</button></form>');break;
- case 'csv':{let csv=words().map(w=>[w.term,w.meaning,w.example].map(x=>'"'+String(x||'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n');download('Deutsch-Wortschatz.csv','\uFEFF'+csv,'text/csv;charset=utf-8');break}
- case 'chooseTalk':modal('Sprechthema wählen',all().filter(l=>l.talk).map(l=>quick('talk/'+l.id,'chat',l.title,l.cat)).join(''));break;
- case 'talk':go('speak',b);break;
- case 'spoken':finishTime();ping();go('practice');notice('Sprechzeit gespeichert.');break;
- case 'make':await copyText(promptFor(here()));break;
- case 'copyTalk':await copyText('Führe mit mir ein Gespräch auf Deutsch auf Niveau A2+/B1. Stell immer nur eine Frage. Korrigiere größere Fehler sofort und kleinere am Ende. Fordere mich auf, in ganzen Sätzen zu antworten. Thema: '+here().title+'. '+here().talk+' Verwende diese Ausdrücke: '+(here().words||[]).map(w=>w[1]).join(', ')+'\n'+(here().text||''));break;
- case 'ex':go('exercise',b);break;
- case 'snippet':modal(here().title,here().text?'<div class="snippet">'+e(here().text)+'</div>':link(here().url,'Quelle öffnen'));break;
- case 'answer':quiz.response=+b;paint(true);break;
- case 'token':if(!quiz.order.includes(+b))quiz.order.push(+b);paint(true);break;
- case 'undo':quiz.order.splice(+b,1);paint(true);break;
- case 'left':quiz.left=+b;quiz.matched[+b]=null;paint(true);break;
- case 'right':if(quiz.left==null){notice('Wähle zuerst einen Ausdruck links.');break}if(quiz.matched.includes(+b))quiz.matched[quiz.matched.indexOf(+b)]=null;quiz.matched[quiz.left]=+b;quiz.left=null;paint(true);break;
- case 'check':check(false);break;
- case 'reveal':check(true);break;
- case 'next':nextStep();break;
- case 'again':begin('task-'+current,here().topic);initQuiz(here(),true);paint();break;
- case 'log':logDialog();break;
- case 'month':{let d=dt(month+'-01');d.setMonth(d.getMonth()+Number(b));month=local(d).slice(0,7);paint(true);break}
- case 'report':download('Deutsch-'+month+'.txt',reportData);break;
- case 'day':{let r=list('log:').filter(([k,x])=>x.day===b);modal(fmt(dt(b),{weekday:'short',day:'numeric',month:'long'}),r.length?r.map(([k,x])=>'<p>'+e(x.title)+' · '+duration(x.secs)+' '+(x.manual?btn('unlog/'+k,'Entfernen','danger'):'')+'</p>').join(''):empty('An diesem Tag wurde keine Lernzeit eingetragen.'));break}
- case 'unlog':if(get('log:'+b)?.manual){set('log:'+b,null);set('done:'+b,null);closeModal();paint(true)}break;
- case 'prefs':prefs();break;
- case 'tone':set('sound',!get('sound',true));ping();prefs();break;
- case 'update':{let sw=await navigator.serviceWorker?.getRegistration();if(!sw)throw Error('Noch keine Offline-Kopie verfügbar.');await sw.update();closeModal();location.reload();break}
- case 'export':tick(true);download('Deutsch-Sicherung-'+dateKey()+'.json',JSON.stringify({version:1,records:state}),'application/json');break;
- case 'restoreok':merge(displaySave);displaySave=null;save();go('progress');notice('Sicherung eingelesen.');break;
- case 'cloud':cloudDialog();break;
- case 'sync':await sync(true);break;
- case 'disconnect':{let old=cloud;cloudHandle=null;localStorage.removeItem('deutsch:remote');await old.disconnect();cloud=null;setCloud('Verbindung getrennt');cloudDialog();break}
- case 'remind':reminder();break;
- case 'noschedule':schedule.enabled=false;scheduleStore();closeModal();notice('Erinnerungen in Deutsch ausgeschaltet.');break;
- case 'notify':if(schedule.notify){schedule.notify=false;scheduleStore();reminder();break}
- if(!('Notification' in window)){el('notifyinfo').textContent='Hier sind keine App-Mitteilungen verfügbar. Nutze den Kalender.';break}
- if(await Notification.requestPermission()==='granted'&&await notifyNow(true)){schedule.notify=true;scheduleStore();reminder()}else el('notifyinfo').textContent='Mitteilungen sind nicht verfügbar. Bitte prüfe die Einstellungen oder nutze den Kalender.';break;
-}}catch(err){fail(err)}});
-window.addEventListener('popstate',ev=>{if(el('dialog').open)closeModal();const v=ev.state||{};prev=v.prev||'home';go(v.page||'home',v.id||'',true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){tick(true);if(page==='lesson')savePosition();hiddenTime=Date.now();if(cloudHandle)sync(true)}
-else{if(active&&hiddenTime&&!voice&&(!trackMedia||trackMedia.paused))active.last=Date.now();if(cloudHandle)sync();checkSchedule();if(lastDay!==dateKey()&&page==='home'){lastDay=dateKey();paint()}}});
-window.addEventListener('pagehide',()=>{if(page==='lesson')savePosition();tick(true)});
-window.addEventListener('online',()=>{sync(true);if(page==='news')updateNews()});
-window.addEventListener('storage',ev=>{if(ev.key==='deutsch:v1'&&ev.newValue){try{let fresh=JSON.parse(ev.newValue);for(let [k,v] of Object.entries(fresh))if(!state[k]||v.t>state[k].t)state[k]=v;if(tabs.some(t=>t[0]===page))paint(true)}catch{}}});
-if(!get('start'))set('start',dateKey());
+const logo=`<svg width="41" height="37" viewBox="0 0 44 38" aria-hidden="true"><circle cx="22" cy="12.5" r="8" fill="#d97636"/><g fill="currentColor" stroke="var(--paper)" stroke-width="1.7" stroke-linejoin="round"><path d="M1 11q12 0 21 8 9-8 21-8v21q-11-2-21 4-10-6-21-4z"/><path d="M5 7q9 1 17 10v16Q14 26 5 26zM39 7q-9 1-17 10v16q8-7 17-7z"/></g></svg>`;
+const btn=(a,t,c='',extra='')=>`<button type="button" class="${c}" data-act="${esc(a)}" ${extra}>${t}</button>`;
+const ib=(a,k,title,extra='',size=20)=>btn(a,icon(k,size),'ib',`aria-label="${esc(title)}" title="${esc(title)}" ${extra}`);
+const field=(label,inside)=>`<label class="field"><span>${label}</span>${inside}</label>`;
+const primary=t=>`<button type="submit" class="primary">${t}</button>`;
+const blank=(k,t,desc)=>`<div class="blank">${icon(k,30)}<h3>${t}</h3><p>${desc}</p></div>`;
+const ext=(url,name)=>`<a href="${esc(safeURL(url))}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
+let selected=local(),month=selected.slice(0,7),tab='diary',lastDay=local(),period='week',query='',sortAZ=false;
+let days={},draft,dirty=false,editing=false,baseTime=0,toastTimer,dialogMode='',wordTarget,mediaBusy=false;
+const urls=new Set();
+let recording=null,recordTimer=null,attachNonce=0;
+function notice(message){
+ const box=el('dialog').open?el('message'):el('toast');
+ box.textContent=message;box.classList.add('visible');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('visible'),3800)
+}
+function modal(title,html,mode='',focus=''){
+ const d=el('dialog');dialogMode=mode;
+ d.innerHTML=`<div class="modalhead"><h2 id="modalHead">${title}</h2>${ib('close','close','Schließen')}</div><div class="body">${html}</div><div role="status" id="message"></div>`;
+ if(!d.open)d.showModal();
+ d.scrollTop=0;document.body.classList.add('locked');
+ if(focus)$(focus)?.focus()
+}
+function closeModal(){
+ if(dialogMode==='mic')cancelRecording();
+ el('dialog').close();el('dialog').innerHTML='';dialogMode='';document.body.classList.remove('locked')
+}
+function storedDraft(day){
+ try{const x=JSON.parse(localStorage.getItem(draftKey+day));if(validPage(x)&&Array.isArray(x.newWords)&&x.newWords.every(validWord))return x}catch{}
+ return null
+}
+function startPage(day,edit=false){
+ selected=day;month=day.slice(0,7);days=allDays();
+ const saved=days[day],pending=storedDraft(day);
+ baseTime=records['diary:'+day]?.t||0;
+ draft=pending||{...JSON.parse(JSON.stringify(saved||fresh())),newWords:[],base:baseTime};
+ dirty=!!pending;editing=edit||dirty||!saved;
+}
+function remember(){
+ dirty=true;
+ try{localStorage.setItem(draftKey+selected,JSON.stringify(draft));if(el('draft'))el('draft').textContent='Entwurf gespeichert'}
+ catch{if(el('draft'))el('draft').textContent='Entwurf nur im Arbeitsspeicher';return false}
+ return true
+}
+function canLeave(){
+ if(mediaBusy){notice('Die Datei wird noch gespeichert.');return false}
+ return !dirty||remember()||confirm('Der Entwurf konnte nicht gesichert werden. Trotzdem verlassen?')
+}
+function go(next,day=selected){
+ if(!canLeave())return;
+ if(el('dialog').open)closeModal();
+ tab=next;
+ if(next==='diary')startPage(day);
+ render();window.scrollTo(0,0)
+}
+function refreshExternal(){
+ days=allDays();
+ if(tab==='diary'&&dirty){if(draft.base!==(records['diary:'+selected]?.t||0))notice('Dieser Tag hat sich auf einem anderen Gerät geändert.');return}
+ if(tab==='diary')startPage(selected,editing);
+ render()
+}
+function head(){
+ el('mast').innerHTML=`<div class="wrap mastrow">${btn('today',logo+'Deutsch','brand','aria-label="Deutsch · Heute"')}
+ <nav aria-label="Hauptnavigation">${[['diary','Tagebuch'],['words','Wortschatz'],['stats','Rückblick']].map(([key,title])=>btn('tab:'+key,title,tab===key?'current':'',tab===key?'aria-current="page"':'')).join('')}</nav>
+ <div class="tools">${ib('search','search','Tagebuch durchsuchen')}${ib('remind','bell','Erinnerungen',schedule.enabled?'data-on="1"':'')}${ib('prefs','gear','Einstellungen')}</div></div>`
+}
+function hero(){
+ const dates=Object.keys(days),{n}=streak(dates),pages=sum(Object.values(days).flatMap(d=>d.items),'pages');
+ const titles={diary:'Mein Sprachtagebuch',words:'Mein Wortschatz',stats:'Mein Rückblick'};
+ return `<div class="banner"><div class="wrap landscape"><img src="./schwarzwald.webp" alt="" fetchpriority="high"><div class="intro">
+ ${btn('pickdate',icon('cal',16)+esc(fmt(tab==='diary'?selected:local()))+icon('down',14),'datebtn','aria-label="Datum wählen"')}
+ <h1>${titles[tab]}</h1>
+ <div class="numbers"><span>${icon('fire',23)}${count(n,'Tag','Tage')} in Folge</span><span>${icon('book',18)}${count(pages,'Seite','Seiten')}</span><span>${icon('mark',17)}${count(words().length,'Ausdruck','Ausdrücke')}</span></div>
+ </div></div></div>`
+}
+function calHTML(){
+ const first=month+'-01',n=move(first,32).slice(0,7)+'-01',offset=(dt(first).getDay()+6)%7;
+ const end=Number(move(n,-1).slice(-2)),total=Math.ceil((end+offset)/7)*7;
+ const today=local();
+ let html=`<div class="between calhead"><h2>${fmt(first,{month:'long',year:'numeric'})}</h2><div class="inline">${ib('prev','left','Vorheriger Monat') +ib('next','right','Nächster Monat',month>=today.slice(0,7)?'disabled':'')}</div></div><div class="gridcal">${weekdays.map(d=>' <small>'+d+'</small>').join('')}`;
+ for(let i=0;i<total;i++){
+  const day=move(first,i-offset),active=!!days[day],off=day.slice(0,7)!==month,dr=!active&&storedDraft(day);
+  const title=fmt(day)+(active?' · Eintrag':dr?' · Entwurf':'');
+  html+=btn('day:'+day,String(+day.slice(-2)),['day',off?'outside':'',day===today?'today':'',active?'logged':dr?'unfinished':'',day===selected?'selected':''].join(' '),`aria-label="${esc(title)}" title="${esc(title)}" ${day>today?'disabled':''} ${day===selected?'aria-pressed="true"':''}`)
+ }
+ return html+`</div><div class="between key"><span><i></i>Mit Eintrag</span>${btn('today','Heute','text')}</div>`
+}
+function goalHTML(){
+ const goal=get('leseziel',1),p=sum(days[selected]?.items||[],'pages');
+ const range=Array.from({length:7},(_,i)=>move(weekStart(selected),i));
+ return `<div class="between"><h2>Leseziel</h2>${ib('goal','pen','Leseziel ändern','',17)}</div>
+ <div class="goalcopy"><span>${icon('book',19)} <strong>${p} / ${count(goal,'Seite','Seiten')}</strong></span>${selected===local()?'heute':dateShort(selected)}</div>
+ <div class="meter" role="progressbar" aria-label="Gelesene Seiten" aria-valuenow="${Math.min(p,goal)}" aria-valuemin="0" aria-valuemax="${goal}"><i style="width:${Math.min(100,p/goal*100)}%"></i></div>
+ <p class="muted">${count(sum(range.flatMap(d=>days[d]?.items||[]),'pages'),'Seite','Seiten')} in dieser Woche</p>`
+}
+function activityHTML(){
+ return Object.entries(activities).map(([k,[name,glyph,color]])=>{
+  const on=draft.items.some(i=>i.kind===k);
+  return btn('toggle:'+k,icon(glyph,22)+name+(on?icon('check',16):''),'activity',`style="--tone:${color}" aria-pressed="${on}"`)
+ }).join('')
+}
+function activityDetails(){
+ const books=[...new Set(Object.keys(days).sort().reverse().flatMap(d=>days[d].items.filter(a=>a.kind==='book'&&a.title).map(a=>a.title)))];
+ return draft.items.map(({kind,title,mins,pages},i)=>{
+  const [name,glyph,color]=activities[kind],book=kind==='book';
+  return `<div class="detail ${book?'bookrow':''}" style="--tone:${color}">
+  <span class="kind">${icon(glyph,17)}${name}</span>
+  <input data-row="${i}" data-field="title" value="${esc(title)}" placeholder="${esc(activities[kind][1])}" aria-label="${name} · Titel oder Thema" maxlength="400" ${book?'list="books"':''}>
+  ${book?amount(i,'pages',pages,'Seiten'):''}${amount(i,'mins',mins,'Min.')}
+  <div class="inline">${ib('more:'+kind,'plus','Weitere Aktivität · '+name,'',17)}${ib('remove:'+i,'close',name+' entfernen','',17)}</div></div>`
+ }).join('')+`<datalist id="books">${books.map(t=>`<option value="${esc(t)}"></option>`).join('')}</datalist>`
+}
+function amount(i,k,v,txt){
+ return `<label class="amount"><input data-row="${i}" data-field="${k}" inputmode="numeric" type="number" min="0" max="99999" value="${v||''}" placeholder="–" aria-label="${txt}"><span>${txt}</span></label>`
+}
+function dayWords(day){return words().filter(w=>w.day===day)}
+function linkedWords(){
+ const row=(w,key)=>btn('phrase:'+key,icon('mark',15)+esc(w.term),'token');
+ return dayWords(selected).map(w=>row(w,'w'+w.id)).join('')+draft.newWords.map((w,i)=>row(w,'n'+i)).join('')
+}
+function editor(){
+ const today=selected===local(),has=days[selected];
+ return `<form id="entry">
+ <div class="between"><h2>${today?'Was hast du heute gemacht?':'Was hast du an diesem Tag gemacht?'}</h2>${!today?btn('today','Heute','text'):''}</div>
+ <div id="types" aria-label="Aktivitäten">${activityHTML()}</div>
+ <div id="details">${activityDetails()}</div>
+ <div class="between writehead"><h2><label for="note">Tagebucheintrag</label></h2><span class="muted" id="draft">${dirty?'Entwurf gespeichert':''}</span></div>
+ <div class="notebook"><textarea id="note" lang="de" rows="4" placeholder="Was ist dir im Gedächtnis geblieben?">${esc(draft.note)}</textarea>
+ <div id="assets"></div>
+ <div class="attachbar"><div class="inline">
+ ${ib('link','link','Link hinzufügen')+ib('photo','photo','Foto hinzufügen')+ib('file','file','Datei anhängen')+ib('mic','mic','Sprachnotiz aufnehmen')}</div>
+ ${btn('phrase:new',icon('plus',17)+'Ausdruck','text')}</div></div>
+ <input hidden id="photos" type="file" accept="image/*" multiple><input hidden id="files" type="file" multiple>
+ <div id="linked" class="tokens">${linkedWords()}</div>
+ <div class="footline">${primary(icon('check',19)+(has?'Änderungen speichern':'Eintrag speichern'))}
+ ${btn('discard',has?'Abbrechen':'Entwurf verwerfen','subtle',!dirty&&!has?'hidden':'')}</div></form>`
+}
+function savedPage(){
+ const a=days[selected],ws=dayWords(selected),mins=sum(a.items,'mins');
+ return `<article class="saved">
+ <div class="between"><h2>${selected===local()?'Mein Tag':fmt(selected,{weekday:'long',day:'numeric',month:'long'})}</h2>${btn('edit',icon('pen',16)+'Bearbeiten','text')}</div>
+ <div class="recordlist">${a.items.map(item=>{
+  const [name,glyph,color]=activities[item.kind];
+  return `<div class="item"><span style="--tone:${color}">${icon(glyph,21)}${name}</span><b>${esc(item.title)}</b><small>${[item.pages?count(item.pages,'Seite','Seiten'):'',item.mins?duration(item.mins):''].filter(Boolean).join(' · ')}</small></div>`
+ }).join('')}</div>
+ ${mins?`<div class="right muted">${duration(mins)} insgesamt</div>`:''}
+ ${a.note?`<h2>Tagebucheintrag</h2><p class="prose">${esc(a.note)}</p>`:''}
+ <div id="assets"></div>
+ ${ws.length?`<h2>Meine Ausdrücke</h2>${ws.map(w=>wordCard(w,false)).join('')}`:''}
+ <div class="footline">${btn('copyday',icon('copy',17)+'Für ChatGPT kopieren','outline')}${ib('delete','trash','Eintrag löschen')}</div></article>`
+}
+function journal(){
+ return `<div class="wrap spread"><div class="sheet">${editing?editor():savedPage()}</div>
+ <aside><div id="calendar">${calHTML()}</div><div id="goal">${goalHTML()}</div></aside></div>`
+}
+function wordCard(w,showSource=true){
+ return `<article class="word">
+ <div class="between"><h3>${esc(w.term)}</h3>${ib('word:'+w.id,'pen','Ausdruck bearbeiten','',17)}</div>
+ ${w.meaning?`<p>${esc(w.meaning)}</p>`:''}
+ ${w.example?`<blockquote>${esc(w.example)}</blockquote>`:''}
+ ${showSource&&w.day&&days[w.day]?btn('day:'+w.day,icon('journal',15)+dateShort(w.day),'text'):''}
+ </article>`
+}
+function wordList(){
+ let items=words().filter(w=>searchKey(wordString(w)).includes(searchKey(query.trim())));
+ if(sortAZ)items.sort((a,b)=>a.term.localeCompare(b.term,'de'));
+ return items.length?items.map(w=>wordCard(w)).join(''):query?blank('search','Keine Treffer','Versuche es mit einem anderen Wort.'):blank('mark','Deine Sammlung beginnt hier.','Speichere einen Ausdruck mit einem Satz aus deinem Alltag.')
+}
+const searchBar=(id,placeholder,value='')=>`<label class="searchbar">${icon('search',19)}<input type="search" aria-label="${placeholder}" id="${id}" placeholder="${placeholder}" value="${esc(value)}"></label>`;
+function lexicon(){
+ return `<div class="wrap single"><div class="between"><h2>Meine Ausdrücke</h2>${btn('newword',icon('plus',18)+'Ausdruck','primary')}</div>
+ <div class="filters">${searchBar('filter','Ausdrücke und Beispiele durchsuchen',query)}${btn('sort',sortAZ?'A – Z':'Neueste zuerst','outline')}</div>
+ <div id="wordlist">${wordList()}</div></div>`
+}
+function reportDates(){
+ const start=period==='week'?weekStart(local()):period==='month'?local().slice(0,7)+'-01':'';
+ return Object.keys(days).filter(d=>d>=start).sort().reverse()
+}
+function excerpt(day){
+ const d=days[day],mins=sum(d.items,'mins');
+ const line=d.items.map(a=>a.title||activities[a.kind][0]).join(' · ');
+ return btn('day:'+day,`<span><small>${dateShort(day)} ${mins?' · '+duration(mins):''}</small><strong>${esc(line)}</strong>${d.note?`<span>${esc(d.note)}</span>`:''}</span>`+icon('right',17),'excerpt')
+}
+function stats(){
+ const dates=reportDates(),items=dates.flatMap(d=>days[d].items),best=streak(Object.keys(days)).best;
+ const stats=[['Lerntage',dates.length],['Aktivitäten',items.length],['Lernzeit',duration(sum(items,'mins'))],['Seiten',sum(items,'pages')]];
+ const totals=Object.keys(activities).map(k=>[k,items.filter(a=>a.kind===k)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+ return `<div class="wrap single"><div class="switch">${[['week','Diese Woche'],['month','Dieser Monat'],['all','Insgesamt']].map(([key,title])=>btn('period:'+key,title,period===key?'on':'')).join('')}</div>
+ <div class="tiles">${stats.map(([txt,val])=>`<div><strong>${val}</strong>${txt}</div>`).join('')}</div>
+ <p class="best">${icon('fire')} Längste Serie insgesamt · ${count(best,'Tag','Tage')}</p>
+ ${totals.map(([key,rows])=>`<div class="bar" style="--tone:${activities[key][2]}"><span>${icon(activities[key][1],18)}${activities[key][0]}</span><div class="meter"><i style="width:${100*rows.length/totals[0][1].length}%"></i></div><b>${rows.length}</b><small>${sum(rows,'mins')?duration(sum(rows,'mins')):''}</small></div>`).join('')}
+ <div class="between hist"><h2>Einträge</h2>${dates.length?btn('copyreport',icon('copy',17)+'Für ChatGPT kopieren','text'):''}</div>
+ ${dates.length?dates.map(excerpt).join(''):blank('journal','Noch kein Eintrag','Sobald du einen Tag speicherst, erscheint er hier.')+btn('today','Zum Tagebuch','primary')}</div>`
+}
+function clearURLs(){for(const url of urls)URL.revokeObjectURL(url);urls.clear()}
+function render(){
+ head();days=allDays();clearURLs();
+ el('main').innerHTML=(storageProblem?'<p class="warning">Speicher nicht verfügbar. Verwende ein normales Browserfenster mit aktiviertem Gerätespeicher.</p>':'')+hero()+(tab==='diary'?journal():tab==='words'?lexicon():stats());
+ if(tab==='diary')showAssets();
+ document.title=({diary:'Tagebuch',words:'Wortschatz',stats:'Rückblick'})[tab]+' · Deutsch'
+}
+function refreshDraft(details=false){
+ if(details){el('types').innerHTML=activityHTML();el('details').innerHTML=activityDetails()}
+ el('linked').innerHTML=linkedWords();
+ $('[data-act="discard"]').hidden=false;
+ remember()
+}
+function removeItem(i){
+ const a=draft.items[i];
+ if((a.title||a.mins||a.pages)&&!confirm('Aktivität mit allen Details entfernen?'))return;
+ draft.items.splice(i,1);refreshDraft(true)
+}
+function addItem(k){
+ const last=k==='book'&&Object.keys(days).filter(d=>d<selected).sort().reverse().flatMap(d=>days[d].items).find(a=>a.kind==='book'&&a.title);
+ draft.items.push({kind:k,title:last?.title||'',mins:0,pages:0});refreshDraft(true)
+}
+function saveEntry(){
+ if(mediaBusy)return notice('Die Datei wird noch gespeichert.');
+ if(!draft.items.length){
+  if(draft.newWords.length)draft.items.push({kind:'vocab',title:'',mins:0,pages:0});
+  else{el('types').scrollIntoView({block:'nearest'});return notice('Wähle mindestens eine Aktivität aus.')}
+ }
+ if((records['diary:'+selected]?.t||0)!==draft.base&&!confirm('Es gibt eine neuere Fassung. Mit diesem Entwurf überschreiben?'))return;
+ const {newWords,base,...page}=draft;
+ if(!validPage(page))throw Error('Prüfe deine Angaben.');
+ const patch={['diary:'+selected]:page};
+ for(const w of newWords)patch['word:'+uid()]={...w,day:selected};
+ const old=days[selected];
+ change(patch);localStorage.removeItem(draftKey+selected);clearUnused(old?.files,page.files);
+ startPage(selected);render();window.scrollTo(0,0);
+ notice(selected===local()?'Dein Tag ist gespeichert.':'Eintrag gespeichert.')
+}
+function clearUnused(before=[],after=[]){
+ const used=fileIds(records);
+ for(const f of before)if(!used.has(f.id)&&!after.some(x=>x.id===f.id))fileOp('delete',f.id).catch(()=>{})
+}
+function discard(){
+ if(mediaBusy)return;
+ if(dirty&&!confirm('Diesen Entwurf verwerfen?'))return;
+ clearUnused(draft.files,days[selected]?.files);
+ localStorage.removeItem(draftKey+selected);startPage(selected);render()
+}
+function removeDay(){
+ if(!confirm('Eintrag und Anhänge für diesen Tag löschen? Gespeicherte Ausdrücke bleiben im Wortschatz.'))return;
+ const old=days[selected];change({['diary:'+selected]:null});clearUnused(old.files);
+ startPage(selected);render();notice('Eintrag gelöscht.')
+}
+function showAssets(){
+ const box=el('assets');if(!box)return;
+ const nonce=++attachNonce,entry=editing?draft:days[selected];clearURLs();
+ box.innerHTML=entry.links.map((l,i)=>`<div class="asset">${icon('link',18)}${ext(l.url,l.name||l.url)}${editing?ib('unlink:'+i,'close','Link entfernen','',17):''}</div>`).join('')+
+ entry.files.map((f,i)=>`<div class="asset" id="asset${i}"><span class="preview"></span><span class="filetext">${esc(f.name)}</span><span class="dl"></span>${editing?ib('unfile:'+i,'close','Anhang entfernen','',17):''}</div>`).join('');
+ entry.files.forEach(async(f,i)=>{
+  let file;try{file=await fileOp('get',f.id)}catch{}
+  const item=el('asset'+i);if(nonce!==attachNonce||!item||!box.isConnected)return;
+  if(!file){item.querySelector('.dl').textContent='Nur auf dem ursprünglichen Gerät';return}
+  const url=URL.createObjectURL(file);urls.add(url);
+  const audio=file.type.startsWith('audio/'),img=/^image\/(png|jpeg|webp|gif|avif|heic|heif)$/.test(file.type);
+  const preview=item.querySelector('.preview');
+  if(audio){
+   preview.innerHTML=`<audio src="${url}" controls preload="metadata"></audio>`;item.classList.add('sound')
+  }else if(img)preview.innerHTML=btn('preview:'+i,`<img src="${url}" alt="${esc(f.name)}">`,'thumb');
+  else preview.innerHTML=icon('file',19);
+  item.querySelector('.dl').innerHTML=`<a href="${url}" download="${esc(f.name)}" aria-label="Anhang herunterladen">${icon('download',18)}</a>`
+ })
+}
+async function addFiles(files){
+ if(!files.length||mediaBusy)return;
+ mediaBusy=true;
+ try{
+  for(const file of files){
+   const id=uid();await fileOp('put',id,file);
+   draft.files.push({id,name:file.name||'Anhang',type:file.type,size:file.size})
+  }
+ }catch{notice('Datei konnte nicht gespeichert werden. Prüfe den freien Speicherplatz.')}
+ finally{mediaBusy=false;refreshDraft();showAssets()}
+}
+function cancelRecording(){
+ const r=recording;recording=null;
+ clearInterval(recordTimer);
+ if(!r)return;
+ if(r.recorder?.state==='recording')r.recorder.stop();
+ r.stream?.getTracks().forEach(t=>t.stop())
+}
+async function microphone(){
+ modal('Sprachnotiz',`<p id="micMsg">Mikrofon wird geöffnet …</p>${btn('audiofile',icon('file',17)+'Audiodatei auswählen','outline')}`,'mic');
+ const r=recording={parts:[]};
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error();
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(recording!==r){stream.getTracks().forEach(t=>t.stop());return}
+  r.stream=stream;
+  const rec=r.recorder=new MediaRecorder(stream);
+  rec.ondataavailable=ev=>{if(ev.data.size)r.parts.push(ev.data)};
+  rec.onerror=()=>{if(recording===r){cancelRecording();el('micMsg').textContent='Aufnahme fehlgeschlagen. Du kannst eine Audiodatei auswählen.'}};
+  rec.onstop=async()=>{
+   stream.getTracks().forEach(t=>t.stop());
+   if(recording!==r)return;
+   const type=r.parts[0]?.type||rec.mimeType||'audio/webm',ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';
+   closeModal();
+   if(!r.parts.length)return notice('Keine Aufnahme. Versuche es erneut.');
+   await addFiles([new File(r.parts,['Sprachnotiz',selected,Date.now()].join('-')+'.'+ext,{type})])
+  };
+  rec.start();const start=Date.now();
+  el('micMsg').innerHTML=`<span class="rec"><i></i>Aufnahme läuft · <b id="timer">0:00</b></span>${btn('stop',icon('stop',16)+'Aufnahme übernehmen','primary')}`;
+  recordTimer=setInterval(()=>{let s=Math.floor((Date.now()-start)/1000);if(el('timer'))el('timer').textContent=Math.floor(s/60)+':'+pad(s%60)},300)
+ }catch{
+  if(recording!==r)return;cancelRecording();
+  el('micMsg').textContent='Kein Mikrofonzugriff. Erlaube den Zugriff im Browser oder wähle eine Aufnahme aus.'
+ }
+}
+async function copyText(s){
+ try{await navigator.clipboard.writeText(s);notice('Kopiert. Du kannst den Text in ChatGPT einfügen.')}
+ catch{modal('Zum Kopieren',`<textarea rows="9" readonly>${esc(s)}</textarea>`);$('#dialog textarea').select()}
+}
+function wordDialog(target){
+ wordTarget=target;
+ const word=target.startsWith('w')?get('word:'+target.slice(1)):target!=='new'&&target!=='loose'?draft.newWords[Number(target.slice(1))]:null;
+ modal(word?'Ausdruck bearbeiten':'Neuer Ausdruck',`<form id="phraseform">
+ ${field('Wort oder Wendung',`<input name="term" placeholder="sich Zeit nehmen für …" maxlength="400" value="${esc(word?.term)}" required>`)}
+ ${field('Bedeutung oder Kontext',`<input name="meaning" placeholder="Was bedeutet das für dich?" maxlength="1000" value="${esc(word?.meaning)}">`)}
+ ${field('Mein eigener Beispielsatz',`<textarea rows="3" name="example" maxlength="4000" placeholder="Abends nehme ich mir Zeit für ein paar Seiten auf Deutsch.">${esc(word?.example)}</textarea>`)}
+ <div class="footline">${primary(word||target==='loose'?'Speichern':'Zum Eintrag hinzufügen')+ (word?ib('dropword','trash','Ausdruck löschen'):'')}</div></form>`,'phrase','[name="term"]')
+}
+function applyWord(value){
+ const t=wordTarget;
+ if(t==='loose'||t.startsWith('w')){
+  const key='word:'+(t==='loose'?uid():t.slice(1));
+  change({[key]:value?{...get(key,{}),...value}:null});closeModal();render()
+ }else{
+  if(t==='new')draft.newWords.push(value);
+  else if(value)draft.newWords[+t.slice(1)]=value;
+  else draft.newWords.splice(+t.slice(1),1);
+  closeModal();refreshDraft()
+ }
+}
+function searchResults(q){
+ const key=searchKey(q.trim());
+ const results=Object.keys(days).sort().reverse().filter(day=>searchKey([day,summary(day,days[day]),...days[day].files.map(f=>f.name)].join(' ')).includes(key));
+ const loose=key?words().filter(w=>(!w.day||!days[w.day])&&searchKey(wordString(w)).includes(key)):[];
+ el('results').innerHTML=(results.map(excerpt).join('')+loose.map(w=>wordCard(w,false)).join(''))||`<p class="muted">${key?'Keine Treffer.':'Noch keine gespeicherten Einträge.'}</p>`
+}
+function chooseDate(){
+ modal('Datum wählen',`<form id="dateform">${field('Tag',`<input type="date" name="day" required value="${selected}" max="${local()}">`)}<div class="footline">${primary('Öffnen')+btn('today','Heute','text')}</div></form>`)
+}
+function goalDialog(){
+ modal('Mein tägliches Leseziel',`<form id="goalform">${field('Seiten pro Tag',`<input type="number" min="1" max="999" required name="goal" value="${get('leseziel',1)}">`)}<p class="muted">Trage deine Seiten unter „Buch“ ein. Für deine Serie zählt jede Aktivität.</p>${primary('Speichern')}</form>`)
+}
+function reminder(){
+ modal('Erinnerungen',`<form id="schedule"><p>Wann möchtest du deinen Tag festhalten?</p>
+ <div class="weekdays">${weekdays.map((x,i)=>`<label><input type="checkbox" name="day" value="${i}" ${schedule.days.includes(i)?'checked':''}><span>${x}</span></label>`).join('')}</div>
+ ${field('Ortszeit',`<input required type="time" name="time" value="${esc(schedule.time)}">`)}
+ <div class="footline">${primary('Plan speichern')}<button type="submit" class="outline" value="ics">${icon('cal',18)}In den Kalender</button></div></form>
+ <p class="muted">Bei geschlossener App erinnert dich dein Kalender. Füge die heruntergeladene Datei dort hinzu und erlaube Hinweise. Bei Änderungen den alten Serientermin im Kalender löschen.</p>
+ ${btn('notify',schedule.notify?'Mitteilungen ausschalten':'Mitteilungen aktivieren','text')}
+ <p class="muted">App-Mitteilungen funktionieren nur bei geöffneter App. Auf dem iPhone zuerst zum Home-Bildschirm hinzufügen.</p>
+ ${schedule.enabled?btn('disable','Erinnerung in der App ausschalten','danger'):''}`,'remind')
+}
+function cloudDialog(){
+ modal('Geräte verbinden',`<p>Mit demselben remoteStorage-Konto kannst du dein Tagebuch und deinen Wortschatz abgleichen.</p><p class="muted">Der Anbieter erhält Einträge, Links, Dateinamen, deine bisherigen Lernstände und Texte. Dateien, Aufnahmen, Entwürfe und Erinnerungen bleiben auf diesem Gerät. Bei Änderungen am selben Tag gilt die zuletzt gespeicherte Fassung.</p>
+ <p id="cloudStatus">${esc(cloudState||'Nicht verbunden')}</p>
+ ${cloudHandle?btn('sync','Jetzt abgleichen','primary')+btn('disconnect','Trennen','danger'):`<form id="cloudform">${field('remoteStorage-Adresse','<input name="user" type="email" placeholder="name@5apps.com" autocapitalize="none" required>')}${primary('Verbinden')}</form>`}
+ <p class="muted">Mit einer Sicherung kannst du auch Anhänge übertragen.</p>`,'cloud')
+}
+function legacyList(){
+ const rows=list('add:').map(([id,v])=>[id,v.title,v.text||'',v.url||'',v.file]);
+ for(const p of ['note:','talknote:'])for(const [id,note] of list(p))if(note)rows.push([id,p==='note:'?'Notiz':'Gesprächsnotiz',note,'',null]);
+ if(!rows.length)return '';
+ return `<details><summary>Frühere Texte und Notizen</summary>${rows.map(([id,title,copy,url,file])=>`<details><summary>${esc(title)}</summary><p class="legacy">${esc(copy)}</p>${safeURL(url)?ext(url,'Quelle'):''} ${file&&validId(id)?btn('old:'+id,'Datei herunterladen','text'):''}</details>`).join('')}</details>`
+}
+const setting=(a,k,title)=>btn(a,icon(k,19)+title+icon('right',16),'setting');
+function prefs(){
+ modal('Einstellungen',`${setting('remind','bell','Erinnerungen')+setting('goal','book','Leseziel')+setting('cloud','cloud','Geräte verbinden')}
+ <h3>Datensicherung</h3>
+ <p class="muted">Dein Tagebuch liegt in diesem Browser. Sichere es vor einem Gerätewechsel oder dem Löschen von Browserdaten. Eine Sicherung enthält gespeicherte Einträge, Ausdrücke und lokale Anhänge. Entwürfe sind ausgenommen.</p>
+ <div class="inline">${btn('backup',icon('download',17)+'Sichern','outline')+btn('restore','Einlesen','outline')}</div>
+ <input hidden type="file" id="restore" accept=".json,application/json">
+ <p id="backupState" class="muted"></p>
+ ${legacyList()}
+ <details><summary>Offline und auf dem iPhone</summary><p>Öffne Deutsch in Safari und wähle „Teilen“ und „Zum Home-Bildschirm“. Öffne die App einmal online.</p><p id="offline"></p>${btn('update','Nach Updates suchen','text')}</details>
+ <details><summary>Über das Tagebuch</summary><p>Jeder Tag mit mindestens einer gespeicherten Aktivität zählt für deine Serie. Du hast bis Mitternacht Zeit, den heutigen Tag einzutragen. Du kannst frühere Tage jederzeit ergänzen.</p><p>„Für ChatGPT kopieren“ kopiert nur Text und Links. Nichts wird automatisch an ChatGPT geschickt.</p>
+ <p><a href="./OFL.txt" target="_blank">Newsreader · OFL</a> · <a href="./rs-license.txt" target="_blank">remoteStorage.js · MIT</a></p></details>`,'prefs');
+ offlineStatus()
+}
+async function offlineStatus(){
+ let ok=false;
+ try{ok=!!(await caches.match(new URL('./journal.js',location.href)))&&!!(await navigator.serviceWorker.getRegistration())?.active}catch{}
+ if(el('offline'))el('offline').textContent=ok?'Dein Tagebuch ist offline verfügbar.':'Die Offline-Kopie ist noch nicht bereit.'
+}
+async function action(a,b,target){
+ switch(a){
+  case 'tab':if(tab!==b)go(b);break;
+  case 'today':go('diary',local());break;
+  case 'day':go('diary',b);break;
+  case 'prev':case 'next':month=move(month+'-01',a==='prev'?-1:32).slice(0,7);el('calendar').innerHTML=calHTML();break;
+  case 'pickdate':chooseDate();break;
+  case 'toggle':{
+   if(!draft.items.some(x=>x.kind===b))addItem(b);
+   else{
+    const rows=draft.items.filter(x=>x.kind===b);
+    if((rows.length>1||rows.some(x=>x.title||x.mins||x.pages))&&!confirm('Diese Aktivität mit allen Details entfernen?'))return;
+    draft.items=draft.items.filter(x=>x.kind!==b);refreshDraft(true)
+   }
+   break
+  }
+  case 'more':addItem(b);break;
+  case 'remove':removeItem(+b);break;
+  case 'edit':startPage(selected,true);render();break;
+  case 'discard':discard();break;
+  case 'delete':removeDay();break;
+  case 'photo':el('photos').click();break;
+  case 'file':el('files').removeAttribute('accept');el('files').click();break;
+  case 'mic':await microphone();break;
+  case 'audiofile':closeModal();el('files').accept='audio/*';el('files').click();break;
+  case 'stop':if(recording?.recorder?.state==='recording'){target.disabled=true;recording.recorder.stop()}break;
+  case 'unfile':{
+   const [f]=draft.files.splice(+b,1);refreshDraft();showAssets();clearUnused([f]);break
+  }
+  case 'preview':{
+   const img=el('asset'+b).querySelector('img');modal('Foto',`<img class="large" src="${esc(img.src)}" alt="${esc(img.alt)}">`);break
+  }
+  case 'link':modal('Link hinzufügen',`<form id="linkform">${field('Link','<input type="url" name="url" required placeholder="https://…" maxlength="4096">')+field('Titel (optional)','<input name="name" maxlength="400" placeholder="z. B. Easy German">')+primary('Hinzufügen')}</form>`,'link','[name="url"]');break;
+  case 'unlink':draft.links.splice(+b,1);refreshDraft();showAssets();break;
+  case 'phrase':wordDialog(b);break;
+  case 'newword':wordDialog('loose');break;
+  case 'word':wordDialog('w'+b);break;
+  case 'dropword':if(confirm('Diesen Ausdruck löschen?'))applyWord(null);break;
+  case 'sort':sortAZ=!sortAZ;render();break;
+  case 'period':period=b;render();break;
+  case 'copyday':await copyText(summary(selected,days[selected]));break;
+  case 'copyreport':await copyText(reportDates().reverse().map(d=>summary(d,days[d])).join('\n\n'));break;
+  case 'goal':goalDialog();break;
+  case 'search':modal('Tagebuch durchsuchen',searchBar('find','Titel, Notizen, Ausdrücke …')+'<div id="results"></div>','search','#find');searchResults('');break;
+  case 'close':closeModal();break;
+  case 'prefs':prefs();break;
+  case 'remind':reminder();break;
+  case 'disable':schedule.enabled=false;scheduleStore();closeModal();head();notice('Erinnerung in der App ausgeschaltet.');break;
+  case 'notify':
+   if(schedule.notify)schedule.notify=false;
+   else if(!window.Notification||await Notification.requestPermission()!=='granted')return notice('Keine Berechtigung. Nutze den Kalender.');
+   else schedule.notify=true;
+   scheduleStore();target.textContent=schedule.notify?'Mitteilungen ausschalten':'Mitteilungen aktivieren';break;
+  case 'cloud':cloudDialog();break;
+  case 'sync':await sync(true);break;
+  case 'disconnect':{
+   const old=cloud;cloudHandle=null;localStorage.removeItem('deutsch:remote');await old.disconnect();cloud=null;setCloud('Verbindung getrennt');cloudDialog();break
+  }
+  case 'old':{
+   const file=await fileOp('get',b);if(file)download(file.name||b,file);else notice('Die Datei liegt auf einem anderen Gerät.');break
+  }
+  case 'backup':{
+   target.disabled=true;el('backupState').textContent='Sicherung wird erstellt …';
+   try{const missing=await backup();if(el('backupState'))el('backupState').textContent=missing?missing+' Anhänge fehlen auf diesem Gerät.':'Die Sicherung steht zum Download bereit.'}
+   finally{target.disabled=false}
+   break
+  }
+  case 'restore':el('restore').click();break;
+  case 'update':{
+   const sw=await navigator.serviceWorker?.getRegistration();
+   if(sw){await sw.update();notice('Prüfung abgeschlossen. Öffne die App erneut, um Änderungen zu sehen.')}
+   else notice('Offline-Speicherung ist hier nicht verfügbar.');break
+  }
+ }
+}
+async function submit(ev){
+ ev.preventDefault();const f=ev.target,fd=new FormData(f);
+ const value=k=>String(fd.get(k)||'').trim();
+ switch(f.id){
+  case 'entry':saveEntry();break;
+  case 'dateform':if(validDay(value('day'))&&value('day')<=local())go('diary',value('day'));else notice('Bitte wähle einen gültigen Tag.');break;
+  case 'goalform':change({leseziel:+value('goal')});closeModal();if(el('goal'))el('goal').innerHTML=goalHTML();notice('Leseziel gespeichert.');break;
+  case 'phraseform':{
+   const term=value('term');if(!term)return notice('Bitte gib einen Ausdruck ein.');
+   applyWord({term,meaning:value('meaning'),example:value('example')});break
+  }
+  case 'linkform':{
+   const url=safeURL(value('url'));if(!url)return notice('Bitte verwende einen Link mit https:// oder http://.');
+   draft.links.push({url,name:value('name')});closeModal();refreshDraft();showAssets();break
+  }
+  case 'schedule':{
+   const times=fd.getAll('day').map(Number);if(!times.length)return notice('Wähle mindestens einen Tag.');
+   schedule={...schedule,days:times,time:value('time'),enabled:true};scheduleStore();
+   if(ev.submitter?.value==='ics')download('Deutsch.ics',calendar(schedule),'text/calendar;charset=utf-8');
+   closeModal();head();notice(ev.submitter?.value==='ics'?'Füge den Termin deinem Kalender hinzu.':'Erinnerung für die geöffnete App gespeichert.');break
+  }
+  case 'cloudform':await setupCloud(value('user'));break
+ }
+}
+function handleError(err){
+ console.error(err);
+ notice(err instanceof SyntaxError?'Ungültige Datei.':err instanceof DOMException?'Vorgang fehlgeschlagen. Prüfe Speicher und Berechtigungen.':err.message||'Fehler beim Speichern.')
+}
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-act]');if(!t||t.disabled)return;
+ const [a,b]=t.dataset.act.split(':');action(a,b,t).catch(handleError)
+});
+document.addEventListener('submit',ev=>submit(ev).catch(handleError));
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='note'){draft.note=t.value;refreshDraft()}
+ if(t.dataset.field){
+  const k=t.dataset.field;
+  draft.items[+t.dataset.row][k]=k==='title'?t.value:Math.max(0,Math.min(99999,Math.trunc(+t.value||0)));
+  refreshDraft()
+ }
+ if(t.id==='filter'){query=t.value;el('wordlist').innerHTML=wordList()}
+ if(t.id==='find')searchResults(t.value)
+});
+document.addEventListener('change',async ev=>{
+ const t=ev.target;
+ try{
+  if(t.id==='files'||t.id==='photos'){await addFiles([...t.files]);t.value=''}
+  if(t.id==='restore'&&t.files[0]){
+   if(confirm('Sicherung zusammenführen? Für jeden Tag bleibt die zuletzt gespeicherte Fassung erhalten.')){
+    el('backupState').textContent='Sicherung wird eingelesen …';
+    await restore(t.files[0]);closeModal();refreshExternal();notice('Sicherung eingelesen.')
+   }
+   t.value=''
+  }
+ }catch(err){handleError(err)}
+});
+el('dialog').addEventListener('cancel',ev=>{ev.preventDefault();closeModal()});
+window.addEventListener('online',()=>sync(true));
+window.addEventListener('storage',ev=>{
+ if(ev.key===storageKey&&ev.newValue){
+  try{records=JSON.parse(ev.newValue);refreshExternal()}catch{}
+ }
+ if(ev.key==='deutsch:reminder'&&ev.newValue){try{schedule=JSON.parse(ev.newValue);head()}catch{}}
+});
+function tick(){
+ if(document.hidden)return;
+ if(lastDay!==local()&&!el('dialog').open&&!mediaBusy){
+  const wasToday=selected===lastDay;lastDay=local();
+  if(tab==='diary'&&wasToday&&!dirty)startPage(lastDay);
+  render()
+ }
+ checkSchedule().catch(()=>{})
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){tick();if(cloudHandle)sync()}
+});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>notice('Offline-Speicherung ist hier nicht verfügbar.'));
-if(window.speechSynthesis)window.speechSynthesis.getVoices();
 try{if(location.hash.includes('access_token=')||localStorage.getItem('deutsch:remote'))setupCloud()}catch{}
-history.replaceState({page:'home',depth:0},'',location.href);paint();setInterval(()=>tick(),1000);setInterval(checkSchedule,20000);setInterval(()=>{if(!document.hidden&&cloudHandle)sync()},60000);checkSchedule();
-
+startPage(local());render();setInterval(tick,20000);setInterval(()=>{if(!document.hidden&&cloudHandle)sync()},60000);tick();

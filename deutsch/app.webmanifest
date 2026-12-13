@@ -2,12 +2,12 @@
   "name": "Deutsch",
   "short_name": "Deutsch",
   "lang": "de",
-  "description": "Dein persönliches Lernjournal",
+  "description": "Dein persönliches Sprachtagebuch",
   "start_url": "./",
   "scope": "./",
   "id": "./",
   "display": "standalone",
-  "background_color": "#fafaf8",
+  "background_color": "#fcfaf5",
   "theme_color": "#163f39",
   "icons": [
     {

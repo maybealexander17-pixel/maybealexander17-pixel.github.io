@@ -86,6 +86,7 @@ function go(next,day=selected){
 }
 function refreshExternal(){
  days=allDays();
+ if(mediaBusy)return;
  if(tab==='diary'&&dirty){if(draft.base!==(records['diary:'+selected]?.t||0))notice('Dieser Tag hat sich auf einem anderen Gerät geändert.');return}
  if(tab==='diary')startPage(selected,editing);
  render()
@@ -125,7 +126,7 @@ function goalHTML(){
  <p class="muted">${count(sum(range.flatMap(d=>days[d]?.items||[]),'pages'),'Seite','Seiten')} in dieser Woche</p>`
 }
 function activityHTML(){
- return Object.entries(activities).map(([k,[name,glyph,color]])=>{
+ return Object.entries(activities).map(([k,{name,glyph,color}])=>{
   const on=draft.items.some(i=>i.kind===k);
   return btn('toggle:'+k,icon(glyph,22)+name+(on?icon('check',16):''),'activity',`style="--tone:${color}" aria-pressed="${on}"`)
  }).join('')
@@ -133,10 +134,10 @@ function activityHTML(){
 function activityDetails(){
  const books=[...new Set(Object.keys(days).sort().reverse().flatMap(d=>days[d].items.filter(a=>a.kind==='book'&&a.title).map(a=>a.title)))];
  return draft.items.map(({kind,title,mins,pages},i)=>{
-  const [name,glyph,color]=activities[kind],book=kind==='book';
+  const {name,glyph,color}=activities[kind],book=kind==='book';
   return `<div class="detail ${book?'bookrow':''}" style="--tone:${color}">
   <span class="kind">${icon(glyph,17)}${name}</span>
-  <input data-row="${i}" data-field="title" value="${esc(title)}" placeholder="${esc(activities[kind][1])}" aria-label="${name} · Titel oder Thema" maxlength="400" ${book?'list="books"':''}>
+  <input data-row="${i}" data-field="title" value="${esc(title)}" placeholder="${esc(activities[kind].hint)}" aria-label="${name} · Titel oder Thema" maxlength="400" ${book?'list="books"':''}>
   ${book?amount(i,'pages',pages,'Seiten'):''}${amount(i,'mins',mins,'Min.')}
   <div class="inline">${ib('more:'+kind,'plus','Weitere Aktivität · '+name,'',17)}${ib('remove:'+i,'close',name+' entfernen','',17)}</div></div>`
  }).join('')+`<datalist id="books">${books.map(t=>`<option value="${esc(t)}"></option>`).join('')}</datalist>`
@@ -171,7 +172,7 @@ function savedPage(){
  return `<article class="saved">
  <div class="between"><h2>${selected===local()?'Mein Tag':fmt(selected,{weekday:'long',day:'numeric',month:'long'})}</h2>${btn('edit',icon('pen',16)+'Bearbeiten','text')}</div>
  <div class="recordlist">${a.items.map(item=>{
-  const [name,glyph,color]=activities[item.kind];
+  const {name,glyph,color}=activities[item.kind];
   return `<div class="item"><span style="--tone:${color}">${icon(glyph,21)}${name}</span><b>${esc(item.title)}</b><small>${[item.pages?count(item.pages,'Seite','Seiten'):'',item.mins?duration(item.mins):''].filter(Boolean).join(' · ')}</small></div>`
  }).join('')}</div>
  ${mins?`<div class="right muted">${duration(mins)} insgesamt</div>`:''}
@@ -209,7 +210,7 @@ function reportDates(){
 }
 function excerpt(day){
  const d=days[day],mins=sum(d.items,'mins');
- const line=d.items.map(a=>a.title||activities[a.kind][0]).join(' · ');
+ const line=d.items.map(a=>a.title||activities[a.kind].name).join(' · ');
  return btn('day:'+day,`<span><small>${dateShort(day)} ${mins?' · '+duration(mins):''}</small><strong>${esc(line)}</strong>${d.note?`<span>${esc(d.note)}</span>`:''}</span>`+icon('right',17),'excerpt')
 }
 function stats(){
@@ -219,7 +220,7 @@ function stats(){
  return `<div class="wrap single"><div class="switch">${[['week','Diese Woche'],['month','Dieser Monat'],['all','Insgesamt']].map(([key,title])=>btn('period:'+key,title,period===key?'on':'')).join('')}</div>
  <div class="tiles">${stats.map(([txt,val])=>`<div><strong>${val}</strong>${txt}</div>`).join('')}</div>
  <p class="best">${icon('fire')} Längste Serie insgesamt · ${count(best,'Tag','Tage')}</p>
- ${totals.map(([key,rows])=>`<div class="bar" style="--tone:${activities[key][2]}"><span>${icon(activities[key][1],18)}${activities[key][0]}</span><div class="meter"><i style="width:${100*rows.length/totals[0][1].length}%"></i></div><b>${rows.length}</b><small>${sum(rows,'mins')?duration(sum(rows,'mins')):''}</small></div>`).join('')}
+ ${totals.map(([key,rows])=>`<div class="bar" style="--tone:${activities[key].color}"><span>${icon(activities[key].glyph,18)}${activities[key].name}</span><div class="meter"><i style="width:${100*rows.length/totals[0][1].length}%"></i></div><b>${rows.length}</b><small>${sum(rows,'mins')?duration(sum(rows,'mins')):''}</small></div>`).join('')}
  <div class="between hist"><h2>Einträge</h2>${dates.length?btn('copyreport',icon('copy',17)+'Für ChatGPT kopieren','text'):''}</div>
  ${dates.length?dates.map(excerpt).join(''):blank('journal','Noch kein Eintrag','Sobald du einen Tag speicherst, erscheint er hier.')+btn('today','Zum Tagebuch','primary')}</div>`
 }
@@ -570,6 +571,10 @@ function tick(){
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden){tick();if(cloudHandle)sync()}
 });
+const hadController=!!navigator.serviceWorker?.controller;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>notice('Offline-Speicherung ist hier nicht verfügbar.'));
 try{if(location.hash.includes('access_token=')||localStorage.getItem('deutsch:remote'))setupCloud()}catch{}
+navigator.serviceWorker?.addEventListener('controllerchange',()=>{
+ if(!dirty&&!mediaBusy&&!el('dialog').open&&tab==='diary'&&selected===local()&&hadController)location.reload();
+});
 startPage(local());render();setInterval(tick,20000);setInterval(()=>{if(!document.hidden&&cloudHandle)sync()},60000);tick();

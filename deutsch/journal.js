@@ -16,14 +16,14 @@ const searchKey=s=>String(s).toLocaleLowerCase('de-DE').normalize('NFD').replace
 const sum=(items,key)=>items.reduce((a,x)=>a+(Number(x[key])||0),0);
 const duration=n=>n>=60?Math.floor(n/60)+' Std.'+(n%60?' '+n%60+' Min.':''):n+' Min.';
 const activities={
- article:['Artikel','Titel oder Zeitung','paper','#a65237'],
- book:['Buch','Buchtitel','book','#2e7057'],
- video:['Video','Easy German, Doku, Nachrichten …','video','#9c5325'],
- listen:['Hören','Podcast, Hörbuch …','listen','#4d688f'],
- talk:['Sprechen','Gespräch mit ChatGPT, Thema …','talk','#3e7177'],
- vocab:['Wortschatz','Thema oder Quelle','cards','#825984'],
- write:['Schreiben','Was hast du geschrieben?','pen','#536c3d'],
- other:['Sonstiges','Was hast du gemacht?','dots','#766049']
+ article:{name:'Artikel',hint:'Titel oder Zeitung',glyph:'paper',color:'#a65237'},
+ book:{name:'Buch',hint:'Buchtitel',glyph:'book',color:'#2e7057'},
+ video:{name:'Video',hint:'Easy German, Doku, Nachrichten …',glyph:'video',color:'#9c5325'},
+ listen:{name:'Hören',hint:'Podcast, Hörbuch …',glyph:'listen',color:'#4d688f'},
+ talk:{name:'Sprechen',hint:'Gespräch mit ChatGPT, Thema …',glyph:'talk',color:'#3e7177'},
+ vocab:{name:'Wortschatz',hint:'Thema oder Quelle',glyph:'cards',color:'#825984'},
+ write:{name:'Schreiben',hint:'Was hast du geschrieben?',glyph:'pen',color:'#536c3d'},
+ other:{name:'Sonstiges',hint:'Was hast du gemacht?',glyph:'dots',color:'#766049'}
 };
 const validKind=k=>Object.hasOwn(activities,k);
 const fresh=()=>({items:[],note:'',links:[],files:[]});
@@ -121,7 +121,7 @@ function streak(dates,today=local()){
 }
 function wordString(w){return [w.term,w.meaning,w.example].filter(Boolean).join(' — ')}
 function summary(day,page){
- const lines=[fmt(day),...page.items.map(a=>[activities[a.kind][0],a.title,a.pages?count(a.pages,'Seite','Seiten'):'',a.mins?duration(a.mins):''].filter(Boolean).join(' · ')),page.note,
+ const lines=[fmt(day),...page.items.map(a=>[activities[a.kind].name,a.title,a.pages?count(a.pages,'Seite','Seiten'):'',a.mins?duration(a.mins):''].filter(Boolean).join(' · ')),page.note,
  ...page.links.map(l=>[l.name,l.url].filter(Boolean).join(' ')),...words().filter(w=>w.day===day).map(wordString)];
  return lines.filter(Boolean).join('\n')
 }

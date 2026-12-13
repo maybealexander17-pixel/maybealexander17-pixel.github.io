@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='deutsch-shell-journal-01';
+const CACHE='deutsch-shell-journal-02';
 const FILES=['index.html','app.js','journal.js','design.css','schwarzwald.webp','icon-180.png','icon-192.png','icon-512.png','app.webmanifest','newsreader.ttf','rs.js','rs-license.txt','OFL.txt'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);

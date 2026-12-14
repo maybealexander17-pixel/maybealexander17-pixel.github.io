@@ -1,0 +1,1056 @@
+Still Deck 1
+
+Deck: Christmas on Park Avenue
+ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+
+Card
+ID: ca0930ea-5982-42d5-b70c-f5483939d76d
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: brood about something
+Definition: Dwell on something upsetting, going over it again and again without resolving it.
+Example: I can spend a whole flight b____g about a remark the other person has probably forgotten.
+Collocations: ~ a missed opportunity
+  ~ what went wrong
+  ~ a single mistake for days
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 7a53eb8a-e068-4a57-b29d-c01b551bd007
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: be confined to something
+Definition: Be unable to leave a particular place, or be limited to a certain area or group.
+Example: The leak was c____d to the basement, but we had to shut off the water to the whole building.
+Collocations: ~ a single room
+  ~ a small minority
+  ~ the first few chapters
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ed5b08a6-b8b9-498a-b952-f5d064fe442c
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: hold something against someone
+Definition: Resent someone for something that happened earlier, or let it affect your judgment of them.
+Example: It’s been twenty years since I dented his car, and he still h____s it a____t me.
+Collocations: still ~ years later
+  ~ in a job interview
+  promise not to ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d2a1c07e-d2c8-4360-a114-2325e7336748
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: clip someone’s wings
+Definition: Limit someone’s freedom or power to act, especially after they have enjoyed some independence.
+Example: The editor could still pick her own stories, but the new travel budget would c____ her w____s.
+Collocations: try to ~
+  ~ by cutting funding
+  ~ just as they gain confidence
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: c0b6b67b-4185-4941-a865-52fa86dfec5e
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: see one’s way to doing something
+Definition: Find it possible or feel willing to do something, often in a tactful request.
+Example: Could you s____ your w____ to waiving the late fee just this once?
+Collocations: can’t quite ~
+  ~ reducing the fee
+  ~ making an exception
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 65949037-79c8-4471-ac51-3b2e18e9b539
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: get the worst of it
+Definition: Suffer more harm or come off worse than the others involved.
+Example: Both brothers had to apologize, but Leo g____ the w____t of it when his parents grounded him for a month.
+Collocations: ~ in a fight
+  ~ in the divorce
+  ~ when prices rise
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 693db940-9d74-4e17-af28-c268783c4bc1
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: precipitate something
+Definition: Cause an event, often an unwelcome one, to happen suddenly or sooner than expected.
+Example: After months of disagreement on the board, a single leaked email p____d three resignations.
+Collocations: ~ a crisis
+  ~ a collapse
+  ~ a chain of events
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ad415fb9-2fa6-4a47-9556-e8edf3a4b83b
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: be absorbed in something
+Definition: Give something so much attention that you barely notice what is happening around you.
+Example: Miles was so a____d in the crossword that he rode the train three stops past his own.
+Collocations: ~ a lively conversation
+  ~ a good book
+  ~ the task at hand
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 38ebaf10-427e-4876-a8d0-40dbb678e1d3
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: an outpouring of something
+Definition: A sudden, open expression of strong feeling, often by many people at once.
+Example: When the diner closed, a photo of its last breakfast service prompted an o____g of affection from regulars.
+Collocations: prompt ~ gratitude
+  trigger ~ grief
+  ~ public support
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 5a50d9fe-b9f4-4e79-a301-1aaa6beab156
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: arouse sympathy
+Definition: Make people feel concern or pity for someone in a difficult situation.
+Example: The interview was meant to a____e s____y, but the CEO kept talking about his second home.
+Collocations: ~ for the defendant
+  ~ among voters
+  fail to ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 90a14049-83c1-4140-b68d-f260be6335ad
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: have any use for something
+Definition: Have a practical need for something. Common in offers and polite refusals.
+Example: Do you h____ any u____ for a spare folding table, or should I put it out by the curb?
+Collocations: still ~ a spare key
+  ~ an old sewing machine
+  ~ these extra chairs
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ecbcf21e-6e71-4d18-8978-cc651d8d242d
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: an avalanche of something
+Definition: A sudden rush of so many things that dealing with them becomes difficult.
+Example: The bookstore posted a single job opening and had to take it down after an a____e of applications.
+Collocations: face ~ complaints
+  unleash ~ criticism
+  be buried under ~ paperwork
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 47c8c657-7c97-4d0e-ba0b-2e49741d5fd6
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: make headway on something
+Definition: Make progress on a task or problem, especially one that has been difficult.
+Example: We finally m____ h____y on the family tree when we found Grandma’s maiden name on a ship’s passenger list.
+Collocations: ~ a stalled project
+  ~ the repairs
+  finally ~ the budget
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: b3c28991-2cb8-4b33-97a2-c03a9dacffd4
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: sting someone
+Definition: Cause a sharp feeling of hurt or embarrassment, often with a few words.
+Example: What s____g me was that my sister had heard the joke before and still laughed at my expense.
+Collocations: ~ deeply
+  ~ more than expected
+  ~ into responding
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ec4efeea-7eed-493e-9ea8-d5b30d01df6c
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: be in the offing
+Definition: Be likely to happen soon, even if nobody has announced it yet.
+Example: When the landlord started measuring every apartment, we suspected a rent hike was in the o____g.
+Collocations: a change may ~
+  a deal could ~
+  trouble seems to ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d3b3d271-b12a-4099-a800-0792f3794548
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: bitterly regret something
+Definition: Feel deep and lasting sorrow about something you did or failed to do.
+Example: I b____y r____t selling the piano before I asked if my daughter wanted it.
+Collocations: ~ a decision
+  ~ turning down an offer
+  ~ having said something
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f66e3dbb-d4ce-48b2-b0e9-5204983de3d3
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: pass someone by
+Definition: Happen without someone noticing, taking part, or benefiting.
+Example: The neighborhood was booming, but the recovery seemed to p____ the old shops b____.
+Collocations: let a chance ~
+  watch life ~
+  ~ almost unnoticed
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 1e417856-be33-4a84-a444-e71ad9a80d11
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: a paroxysm of something
+Definition: A sudden, intense fit of emotion or a physical reaction that is hard to control.
+Example: One look at the solemn face of the dog in the family portrait sent us into a p____m of laughter.
+Collocations: in ~ rage
+  send someone into ~ laughter
+  ~ coughing
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 2ac30510-e7e1-40cf-b9a6-c7d520b23bf9
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: dispel something
+Definition: Make a doubt, fear, or mistaken idea disappear.
+Example: The city released the original plans to d____l the rumor that the library would be torn down.
+Collocations: ~ doubts
+  ~ a myth
+  ~ fears about something
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 02808faf-23cb-490c-9dd8-7229a47a0598
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: an intuitive grasp of something
+Definition: A feel for how something works that comes naturally, even if you cannot explain the rules.
+Example: Before she could read a note, Ella had an i____e g____p of when the band needed a pause.
+Collocations: have ~ timing
+  show ~ human nature
+  develop ~ the rules
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 891bf3df-ac4b-4a8e-a904-e907c9478f2b
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: amorphous
+Definition: Lacking a clear shape or definite character. Often used for a feeling you cannot quite name.
+Example: What began as an a____s sense of dread took shape when I saw the eviction notice.
+Collocations: an ~ mass
+  an ~ feeling of unease
+  a rather ~ idea
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: cc48c88e-3bea-4554-af98-00990ef3f4e0
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: rooming house
+Definition: A house where people rent individual rooms and often share a bathroom or kitchen.
+Example: His first address in Chicago was a r____g h____e where six of them shared one bathroom.
+Collocations: live in a ~
+  run a ~
+  a former ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 51200c98-7d84-4c13-a253-081fe69e6003
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: elevated train
+Definition: A train that runs on a raised track above the streets of a city.
+Example: From the third-floor window I could look straight into the cars of the e____d t____n.
+Collocations: catch the ~
+  ride the ~ downtown
+  the rumble of an ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d2f7d193-5988-427c-9ad2-431f26cb2b3a
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: relief
+Definition: A person who takes over your duties so you can leave or take a break. Also the break this makes possible.
+Example: My r____f called in sick, so I was still at the front desk two hours after my shift ended.
+Collocations: wait for your ~
+  provide ~ for the night staff
+  get some ~ at lunchtime
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 222b1416-d5ee-4c14-9bcd-6fe583e4db00
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: ain’t
+Definition: An informal negative form of be or have. Common in some varieties of English and often stigmatized in formal settings.
+Example: “You a____t seen anything yet,” my brother said as he flipped on the rest of the Christmas lights.
+Collocations: it ~ easy
+  that ~ right
+  I ~ got a clue
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: b28b4ed6-b291-4446-aa46-d3363fae1dc1
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: reverberate
+Definition: Echo repeatedly through a space. An event can also have effects that continue to spread.
+Example: The judge tapped her microphone, and a dull thud r____d through the empty courtroom.
+Collocations: ~ through the halls
+  ~ around the room
+  ~ for years
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: da8f8af6-919c-4bdb-954e-1bd8a3076878
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: petulance
+Definition: Childish irritation at being denied something or having to wait.
+Example: There was a hint of p____e in the way the director pushed his untouched dessert away.
+Collocations: a note of ~
+  a fit of ~
+  with barely concealed ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d63118b8-c6a7-42a8-a4b0-0d5cbb4e1af7
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: nursemaid
+Definition: An older term for a woman or girl employed to look after a family’s children.
+Example: The museum label identifies the woman holding the baby as the family’s n____d.
+Collocations: hire a ~
+  work as a ~
+  leave the children with a ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 211e0d70-90db-4e59-9c90-fa01bf5a1acf
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: plaint
+Definition: A literary word for a complaint that expresses sadness or distress.
+Example: The same p____t runs through his letters home, a lonely refrain about how few visitors he gets.
+Collocations: a familiar ~
+  a mournful ~
+  voice a ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: a8955f17-fb31-4e68-84d4-a3eb9691b41e
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: hang one’s head
+Definition: Lower your head, often because you feel ashamed or discouraged.
+Example: Instead of h____g her h____ after the loss, Nia walked over to congratulate the winner.
+Collocations: ~ in shame
+  ~ in defeat
+  ~ in embarrassment
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 4d3ba643-582f-47ba-8a81-d4c2fabd9edd
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: pointed
+Definition: Deliberately noticeable, often because it conveys criticism without stating it directly.
+Example: The chair thanked every member of the committee except Jo, a p____d omission that nobody missed.
+Collocations: a ~ remark
+  a ~ question
+  a ~ silence
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 3355c8bd-2d22-49e4-b83e-2f8fbfae433d
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: move someone
+Definition: Affect someone emotionally, often by stirring tenderness, sorrow, or sympathy.
+Example: Of all the tributes, the one that m____d me most was a voicemail from his old bus driver.
+Collocations: ~ to tears
+  ~ deeply
+  ~ to act
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 94b147e7-6ec8-439a-8e2c-3f7cdec0f3b4
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: slum
+Definition: A poor urban area with severely inadequate housing. The label can stigmatize the people who live there.
+Example: The city called the block a s____, but the residents called it home and fought the demolition order.
+Collocations: live in a ~
+  an overcrowded ~
+  ~ clearance
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 4e93eb48-1657-4578-b29c-02f44e3588cf
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: reverie
+Definition: A pleasant or absorbing daydream in which you lose track of your surroundings.
+Example: The conductor’s request for my ticket snapped me out of a r____e about the farm I’d almost bought.
+Collocations: slip into a ~
+  be lost in ~
+  break someone’s ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 0854144b-04ea-4940-8cf6-f1282e525f96
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: overwhelm someone
+Definition: Affect someone so intensely that they struggle to speak, think, or respond.
+Example: The sight of my father standing up to applaud o____d me, and I forgot the rest of my speech.
+Collocations: ~ with kindness
+  ~ with offers of help
+  completely ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: e6b20eaa-e159-460f-bc51-dbebc81621c1
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: pay a call
+Definition: Make a brief social visit. The expression sounds old-fashioned today.
+Example: My grandmother still puts on lipstick and gloves whenever she goes to p____ a c____ on a neighbor.
+Collocations: ~ on a friend
+  ~ at someone’s home
+  ~ after dinner
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 592265f6-f277-4a53-bf52-faa5135cc6f9
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: melancholy
+Definition: A quiet, lingering sadness that may have no obvious cause.
+Example: Taking down the last string of lights always fills me with a strange m____y.
+Collocations: a touch of ~
+  a sense of ~
+  tinged with ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 457de86e-27a2-4186-8d38-e91ca81c40fc
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: dressing gown
+Definition: A loose robe worn at home, often over pajamas. In American English, robe is more usual today.
+Example: The actor came down to the hotel lobby in a silk d____g g____ and asked for the morning paper.
+Collocations: a silk ~
+  slip into a ~
+  the belt of a ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 35e830ee-1c4e-467c-9f71-d861e3e5087b
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: wash something down with something
+Definition: Have a drink as you eat or just afterward, often to help you swallow the food.
+Example: We w____d the salty fries d____ with the last of the lemonade.
+Collocations: ~ it ~ with water
+  ~ a sandwich ~ with coffee
+  ~ a burger ~ with a shake
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d7f84b28-7cab-45bb-a279-7e74c2c8e7ab
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: exclusive
+Definition: Reserved for one person or group. Each donor in the story wants to be the only one helping.
+Example: The lease gives the upstairs tenants e____e use of the roof, even though we all pay for repairs.
+Collocations: ~ access to
+  ~ rights to
+  for someone’s ~ use
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 817cb98f-dc77-4096-8349-1bed3d249ea0
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: wellspring
+Definition: An abundant source of a feeling, idea, or quality that seems unlikely to run dry.
+Example: A box of letters in the attic proved to be a w____g of material for her second novel.
+Collocations: a ~ of ideas
+  a ~ of hope
+  tap into a ~ of support
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ebd5349e-b51c-46f0-a16d-23163fd6f6df
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: preternaturally
+Definition: To a degree that seems almost impossible or uncanny.
+Example: The six-year-old was p____y calm while the grown-ups scrambled to find the exit.
+Collocations: ~ quiet
+  ~ gifted
+  ~ still
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: fea17364-8c54-4c2a-b9dd-182e750db60e
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: the dregs of something
+Definition: The small amount left at the bottom of a cup or bottle, often with sediment in it.
+Example: I swirled the d____s of my coffee and tried to think of a reason to stay.
+Collocations: drain ~ a glass
+  swirl ~ the wine
+  pour out ~ the coffee
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: cd38fb54-70fe-44d9-94a7-59dbdf3bbf28
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: superintendent
+Definition: In a U.S. apartment building, the person responsible for its upkeep and day-to-day operations. Often shortened to super.
+Example: When water started dripping through the ceiling, I called the building s____t and asked him to check upstairs.
+Collocations: a building ~
+  a live-in ~
+  report a leak to the ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 474a7ae9-447a-41fc-8444-5722d8bd0d4a
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: a train of thought
+Definition: A connected series of ideas that leads from one thought to the next.
+Example: I lost my t____n of t____t when the baby monitor crackled to life.
+Collocations: lose my ~
+  follow her ~
+  interrupt his ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 836503c8-0531-4a0e-bb6e-517908bf2b5e
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: be in a position to do something
+Definition: Have the resources, authority, or opportunity needed to act. Often used to soften a refusal.
+Example: Until the bank approves the loan, we won’t be in a p____n to make an offer.
+Collocations: finally ~ help
+  hardly ~ criticize
+  no longer ~ negotiate
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ae18a178-f0d0-4c06-880d-bc728cbf08b2
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: sober someone
+Definition: Make someone suddenly more serious or clearheaded. It can also mean making someone less drunk.
+Example: What s____d us was seeing how few names were left on the reunion mailing list.
+Collocations: enough to ~
+  ~ in an instant
+  ~ more than any warning could
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 433200ef-9f41-4d39-8567-f2ea0f2692b8
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: be fired by something
+Definition: Be filled with energy or determination by a feeling, idea, or ambition. This is a literary use.
+Example: The volunteers were f____d by the conviction that every child in town deserved a library card.
+Collocations: ~ ambition
+  ~ a sense of injustice
+  ~ the prospect of change
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 15ede2cf-1318-4abc-b38f-a72d7dcdb57d
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: beatific
+Definition: Showing a serene, almost angelic happiness.
+Example: As the last chord faded, the pianist sat perfectly still, a b____c smile on her face.
+Collocations: a ~ smile
+  a ~ expression
+  a look of ~ calm
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 840788db-63c3-45a8-800c-44241bf1aa16
+Deck ID: a8df4caf-a398-4ae3-a064-ed69d0b46c3c
+Word: licentious benevolence
+Definition: Cheever’s ironic phrase for kindness that throws off all restraint and becomes a pleasure the giver can hardly resist.
+Example: In a fit of l____s b____e, we left a hundred-dollar tip and bought dessert for everyone in the diner.
+Collocations: a burst of ~
+  an act of ~
+  indulge in ~
+Created: 2026-12-14T11:33:15.936Z
+Updated: 2026-12-14T11:33:15.936Z
+Due: 2026-12-14T11:33:15.936Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 

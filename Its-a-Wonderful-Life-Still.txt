@@ -1,0 +1,1006 @@
+Still Deck 1
+
+Deck: It’s a Wonderful Life
+ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+
+Card
+ID: 8620c514-e2c4-4d9b-9cd7-1688734263e1
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: ease up on someone
+Definition: Start treating a person less harshly or putting less pressure on them.
+Example: After weeks of daily quizzes, we finally got our teacher to _____ us a little.
+Collocations: ~ a little
+  get the coach to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 5bb13b5e-89bf-41f5-9ae8-ec7da3a1ff49
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: be cooped up
+Definition: Have to stay in a small space for so long that you feel trapped.
+Example: I became a park ranger because I didn’t want to _____ in an office all day.
+Collocations: ~ indoors
+  ~ in a tiny office
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 902cbed8-a5bc-4576-89dd-405c9de0d2cc
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: vouch for someone
+Definition: Say from personal experience that a person can be trusted.
+Example: The landlord was nervous about renting to a student, but my old boss agreed to _____ me.
+Collocations: personally ~
+  ~ as a tenant
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: bca793a1-ee70-4c73-a52f-5f5cd61d3003
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: in my book
+Definition: By my own standards, especially when judging what counts as good or right.
+Example: You kept twelve people employed through a recession. That’s a win _____.
+Collocations: a success ~
+  good enough ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 4e1e649b-edcf-4423-9739-4347bc7bf9ca
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: speak out of turn
+Definition: Say something you had no right to say or should have kept to yourself.
+Example: I hope I didn’t _____ when I told your parents about the move. I thought they knew.
+Collocations: sorry to ~
+  I don’t want to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d4535852-37c2-45dd-8c12-e6b21128892c
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: be left holding the bag
+Definition: End up responsible for a problem or duty that others have managed to avoid.
+Example: If the other tenants leave without paying rent, the one who signed the lease will _____.
+Collocations: ~ for the whole bill
+  ~ when a partner quits
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 1ef2da37-15b5-49b7-ba0f-92bae474c360
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: keep someone on their toes
+Definition: Make a person stay alert and ready to react.
+Example: Students who challenge every claim in the textbook really _____ me _____.
+Collocations: ~ with unexpected questions
+  just enough pressure to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d39c7d4a-d601-4cd5-bc49-15c66b9aa31d
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: see right through someone
+Definition: Immediately recognize the intentions a person is trying to hide.
+Example: You only call when you need the car. I can _____ you, you know.
+Collocations: can ~
+  ~ from the start
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 94aefa3d-d27c-49c4-8269-f6e914fae058
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: get something for a song
+Definition: Buy something for very little money.
+Example: Nobody else bid on the piano, so we managed to _____ it _____.
+Collocations: ~ at an auction
+  ~ secondhand
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 95a73a8a-1091-4de1-9aef-f03a3a33baea
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: come through
+Definition: Deliver the help or result people were hoping for, especially under pressure.
+Example: We needed a venue by Friday. I knew the local theater would _____ for us.
+Collocations: ~ for a friend
+  ~ at the last minute
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f84281f5-d7e9-4809-a9f8-43997f2a64e2
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: tide someone over
+Definition: Give a person enough money, food, or other supplies to last until more arrive.
+Example: Could you lend me forty dollars to _____ me _____ until my first paycheck clears?
+Collocations: ~ until payday
+  just enough to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: e5f1547b-d572-43cf-a794-cd64155d9253
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: laugh something off
+Definition: Treat a problem or threat as too silly to take seriously.
+Example: At first we thought the warning was a prank. When the lights went out, we could hardly _____ it _____.
+Collocations: ~ as a joke
+  ~ in public
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 301a424e-bf73-4729-8eb0-2c1ea9d8e262
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: rub it in
+Definition: Make someone feel worse by reminding them of a mistake or disappointment.
+Example: Yes, I sold my shares a week before the price doubled. You don’t have to _____.
+Collocations: don’t ~
+  no need to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f802c7eb-7990-49ad-9c0a-00f4b323be83
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: take some doing
+Definition: Require a great deal of effort or skill.
+Example: Getting six siblings in three time zones together for a family photo will _____.
+Collocations: that’ll ~
+  getting everyone to agree will ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f54cb17d-6e94-412a-9ac7-6ddd90a90222
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: keep your head
+Definition: Stay calm enough to think clearly in a crisis.
+Example: If you can _____ when the whole kitchen is shouting, you’ll make a good chef.
+Collocations: ~ under pressure
+  ~ in a crisis
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 7329ad68-ba0b-42ec-9059-925450a2fa2c
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: go places
+Definition: Become successful, especially in a career.
+Example: The editor read one page of her first story and said, “This kid is going to _____.”
+Collocations: really ~
+  be going to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 64ca289a-d069-4726-90b7-93d5916d706f
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: fritter something away
+Definition: Waste time or money little by little on things of no importance.
+Example: I meant to save my bonus, but it was so easy to _____ it _____ on takeout and taxis.
+Collocations: ~ on little luxuries
+  ~ a few minutes at a time
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 5643f4be-30b1-49b3-909b-51380e4ac780
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: jump at the chance to do something
+Definition: Eagerly accept an opportunity as soon as it comes up.
+Example: I thought you’d _____ run your own restaurant. What’s making you hesitate?
+Collocations: ~ work abroad
+  ~ start over
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 3e0c302d-0df2-41dd-b0dc-313d816a73fa
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: be at the end of your rope
+Definition: Feel that you can no longer cope with a difficult situation.
+Example: After six nights without sleep and no one to help, you must _____.
+Collocations: ~ after weeks of stress
+  ~ with the constant delays
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 597dabe5-86db-426c-9a5c-9fe956ff55c4
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: go through with something
+Definition: Actually carry out a difficult plan despite doubts or fear.
+Example: She had the resignation email open for an hour. In the end, she couldn’t _____ it.
+Collocations: ~ despite objections
+  decide to ~ after all
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 519fb133-90f1-4220-9993-a04ea4115b0c
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: a bank examiner
+Definition: An official who checks a financial institution’s records and practices.
+Example: When _____ arrived without warning, the manager had to explain why the cash total was wrong.
+Collocations: a visit from ~
+  show the records to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: e3c74cc7-15c9-4ee0-885b-f41d485a8468
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: foreclose on someone
+Definition: Take legal action to recover a property because the borrower has fallen behind on mortgage payments.
+Example: The family was three payments behind and worried the lender might _____ them.
+Collocations: ~ over missed payments
+  threaten to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 88ae17db-0457-4f89-8f27-6adcf58943ad
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: What’s eating you?
+Definition: Why are you so upset or irritable? Informal.
+Example: “_____ You’ve slammed your office door three times this morning.”
+Collocations: Hey, ~
+  Come on, tell me. ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 16548664-2b48-4c51-9517-e44d7634dc59
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: a building and loan
+Definition: A US institution that pools people’s savings to finance home purchases.
+Example: Our grandparents put their savings into _____ that financed houses on their own street.
+Collocations: save with ~
+  borrow from ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 3d25de19-3c47-49ec-a70f-0a949796c6cb
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: put someone through college
+Definition: Pay for a person’s university education.
+Example: My aunt took on extra shifts to _____ her youngest son _____.
+Collocations: work two jobs to ~
+  help ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: e16da81f-bf9c-4084-adca-f7b567d7307b
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: make some dough
+Definition: Earn some money. Informal, with an old-fashioned sound.
+Example: I thought I could _____ fixing bikes before classes started again.
+Collocations: ~ on the side
+  ~ over the summer
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: bc8a43bc-877d-4f03-8eb4-9254d0085716
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: crawl to someone
+Definition: Go to a powerful person for help in a way that costs you your dignity.
+Example: I’d sooner close the shop than _____ my former boss for a loan.
+Collocations: have to ~ for help
+  refuse to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: a88ce175-2937-4cb9-aef3-6e8e8c0e8dcc
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: make a motion to do something
+Definition: Formally propose an action for a group to vote on.
+Example: At the next board meeting, I’m going to _____ reopen the library on Sundays.
+Collocations: ~ adjourn
+  ~ postpone a vote
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: d510e086-668e-42e0-937e-1ca8dc9b341a
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: assets and liabilities
+Definition: What a business owns and what it owes.
+Example: Before buying the business, we asked for a breakdown of its _____, including unpaid bills on both sides.
+Collocations: list all ~
+  a statement of ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 37782841-b05e-4e68-9e17-89a97c3389c4
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: a receiver
+Definition: A person appointed to take charge of a troubled business or its property.
+Example: The court appointed _____ to take charge of the company and sell its remaining property.
+Collocations: appoint ~
+  hand control to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 3580db8a-dc7c-45ba-a484-5a32fc79ed2f
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: the rabble
+Definition: A contemptuous name for ordinary people seen as an unruly or inferior group.
+Example: The mayor called the tenants “_____” and then wondered why nobody voted for him.
+Collocations: dismiss people as ~
+  keep ~ out
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 2856a4ce-bfc2-42e1-8895-c10759c694cd
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: penny-ante
+Definition: So small in scale or value that it hardly seems worth taking seriously. Dismissive.
+Example: The big chains dismissed us as a _____ outfit until we won the city contract.
+Collocations: a ~ operation
+  a ~ business
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: cba32b50-a621-4cf8-a371-d18be3675b6c
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: Are you game?
+Definition: An informal way to ask if someone is willing to try something adventurous.
+Example: “We could rent a canoe and paddle out to the island. _____”
+Collocations: A midnight swim? ~
+  I’ll go first. ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 5b1a624b-b24c-42ed-b555-bf9dff50eba5
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: make love to someone
+Definition: In older English, try to win a person’s affection with romantic words. The usual modern meaning is sexual.
+Example: In the old comedy, the suitor tries to _____ the heroine in rhyming couplets while her aunt listens.
+Collocations: ~ in verse
+  ~ in flowery language
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 5831f51c-ad63-4b28-9bd3-ec8aefbc7bbb
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: let someone in on the ground floor
+Definition: Allow a person to join a venture at the very beginning, while the potential gains are still available.
+Example: Before seeking outside investors, the founders decided to _____ their employees _____.
+Collocations: ~ of a new business
+  offer to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 5a34b6d7-8c8d-4ea7-8814-9126f193d580
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: shoot the works
+Definition: Spend everything available on one grand occasion. Informal American English.
+Example: We’d saved for ten years for this trip, so we decided to _____ and book the best cabin on the ship.
+Collocations: ~ on a vacation
+  decide to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 6fc7bd9d-174e-45a4-b235-ea228182c440
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: have all the earmarks of something
+Definition: Show all the typical signs of a particular situation, often a bad one.
+Example: Both offers promise huge returns and demand an upfront fee. They _____ a scam.
+Collocations: ~ a scam
+  ~ a cover-up
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 023806de-10b6-4369-86b7-7fa0c2ea04e0
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: a run on the bank
+Definition: A rush by depositors to withdraw their savings because they fear losing them.
+Example: A rumor that the doors would stay shut on Monday was enough to start _____.
+Collocations: trigger ~
+  prevent ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 801b49f3-9521-40d1-ab00-1c9fb37d3cd4
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: call a loan
+Definition: Demand that a borrower repay the money owed immediately.
+Example: If the lender decides to _____ before the harvest, the farmer may have to sell equipment to repay it.
+Collocations: a lender can ~
+  the right to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 7965a971-b2c7-4c21-8ddd-cc6243d5de72
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: fifty cents on the dollar
+Definition: Half the stated value of an investment or debt.
+Example: The buyer offered _____, so a $200 investment would bring in just $100.
+Collocations: pay ~
+  settle for ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: b8259221-3076-4be9-b439-251fe8e18352
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: it’s no skin off my nose
+Definition: The outcome won’t cause me any trouble or loss. Informal and sometimes dismissive.
+Example: “If you want to pay twice as much for the same seat, _____. I’ve got my ticket.”
+Collocations: ~ if you leave
+  ~ either way
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 369a19d3-721e-4c4e-ad9c-1f1d6a86a59f
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: an old maid
+Definition: A dated and often insulting label for a woman considered too old to marry.
+Example: At thirty, the novel’s unmarried heroine is already being called _____ by her relatives.
+Collocations: end up as ~
+  be dismissed as ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 27f2d2d6-db03-4eea-98a7-f137dd2f1d2b
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: a red-letter day
+Definition: An especially happy or important day worth remembering.
+Example: The day we sold our millionth copy was _____ for the whole publishing team.
+Collocations: ~ for the family
+  mark ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 4ab0fa2a-0404-401c-a1e2-3d307fade4fd
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: a discrepancy in the books
+Definition: A difference between the amounts shown in financial records and what should be there.
+Example: The receipts totaled more than the recorded sales, so the auditor asked us to explain _____.
+Collocations: spot ~
+  explain ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 6dc9d1c4-c0ba-4eec-b81d-4c6b95cfe4fb
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: collateral
+Definition: Cash, property or another asset a lender can claim if a borrower fails to repay a debt.
+Example: The lender wanted us to offer the family farm as _____ for the business loan.
+Collocations: put up ~
+  use property as ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 041e8abc-ef86-4535-ac1e-ca856fd01b72
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: equity in a life insurance policy
+Definition: The value already built up in the contract that the owner can access while alive.
+Example: The amount payable at death can be much larger than the _____ available to the owner today.
+Collocations: build up ~
+  borrow against the ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f3b51f0b-16b7-414a-9959-87f597730101
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: misappropriation of funds
+Definition: The unauthorized use of money entrusted to a person or organization.
+Example: When school donations paid for a director’s private vacation, the board opened an investigation into _____.
+Collocations: allege ~
+  investigate ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: e54239fe-bd6a-4e13-a2a3-f2d926769e23
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: bawl someone out
+Definition: Scold a person loudly and angrily. Informal.
+Example: A good supervisor will tell you what went wrong without feeling the need to _____ you _____ in front of everyone.
+Collocations: ~ in public
+  ~ for being late
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: a6da1781-017b-40a2-9b27-9f009fe488d5
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: be off your nut
+Definition: Be crazy or completely irrational. Dated, informal and potentially insulting.
+Example: “You must _____ if you think I’m climbing that icy roof in the dark.”
+Collocations: must ~
+  seem to ~
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 98f8fd5c-4caf-435e-b0ae-b59349c96273
+Deck ID: 47889d1e-c623-4cbb-ad8e-98e64f50819b
+Word: Where do you come off doing something?
+Definition: An angry way to ask what gives a person the right to act like that.
+Example: “_____ reading my mail? I never gave you permission.”
+Collocations: ~ criticizing my work?
+  ~ giving orders?
+Created: 2026-12-21T20:19:04.046Z
+Updated: 2026-12-21T20:19:04.046Z
+Due: 2026-12-21T20:19:04.046Z
+Ease factor: 
+Repetitions: 
+Interval days: 
+Lapses: 
+State: new
+Learning attempts: 
+Last reviewed at: 
+First learned at: 

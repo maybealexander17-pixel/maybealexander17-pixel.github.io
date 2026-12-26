@@ -1,0 +1,606 @@
+Still Deck 1
+
+Deck: The Green Party — The New Yorker
+ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+
+Card
+ID: cfac96c4-c379-488c-90c4-6385f003d97a
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: pull off something
+Definition: Succeed in doing something difficult or unlikely.
+Example: Nobody thought we could _____ a surprise party for fifty people without her finding out.
+Collocations: ~ a major upset
+  ~ an impressive feat
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 6af7f58f-371b-41f2-ac44-b61d01ed7bd0
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: ride off into the sunset
+Definition: Leave a situation with a happy or triumphant ending.
+Example: The movie lets its heroes _____ after one last adventure.
+Collocations: ~ together
+  ~ with the money
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 6c6adaea-c900-4e1a-95a8-16930513089b
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: in the slammer
+Definition: In jail or prison. Informal American English.
+Example: One more conviction could land him _____.
+Collocations: end up ~
+  spend a night ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 80d93b9b-7ae6-45c7-a718-4748c2af8055
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: play the long game
+Definition: Work toward a future advantage rather than an immediate reward.
+Example: Instead of chasing quick profits, the founders decided to _____.
+Collocations: be willing to ~
+  ~ in politics
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 6d2e96a6-6f2f-42dc-84c8-8b23a9f5db6a
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: see the light
+Definition: Finally recognize the truth or the error of your ways.
+Example: After years of denying the problem, he finally began to _____.
+Collocations: finally ~
+  get someone to ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: ac493c5b-6aa9-4f49-803b-9535161797b7
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: grasp at straws
+Definition: Try anything, however unlikely, when desperate for a solution.
+Example: With no evidence left to support their theory, they began to _____.
+Collocations: just ~
+  seem to ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 217e6205-982d-4351-bd54-252b8ea18845
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: make a name for yourself
+Definition: Become well known for your achievements.
+Example: If you want to _____ as a reporter, start by covering stories nobody else will touch.
+Collocations: ~ in the industry
+  ~ as a writer
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 459a6737-997f-4a9a-a017-49c271b6aa7b
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: be enamored with something
+Definition: Be very fond of or fascinated by something.
+Example: Young investors tend to _____ the idea of getting rich overnight.
+Collocations: ~ the idea of something
+  ~ a new technology
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 1ad287ec-94b4-4ed6-808a-9309f71947b4
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: slick con man
+Definition: A smooth-talking person who deceives others for personal gain.
+Example: The documentary follows a _____ who persuaded dozens of retirees to hand over their savings.
+Collocations: a charming ~
+  fall victim to a ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 9525131d-8b92-4535-98dc-93784b4dc8be
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: conjure up something
+Definition: Create or bring an image, memory, or idea to mind.
+Example: The smell of woodsmoke can _____ memories of childhood.
+Collocations: ~ vivid images
+  ~ a picture of something
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 10416368-ac19-420b-b31e-787201ff8504
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: moral rectitude
+Definition: Strict adherence to principles of right conduct. Formal.
+Example: The politician cultivated a reputation for _____ while secretly accepting bribes.
+Collocations: a reputation for ~
+  a display of ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 8990e440-7684-4b03-b1d5-e0d227bbe9e6
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: cantankerous
+Definition: Bad-tempered and inclined to argue or complain.
+Example: Our normally cheerful neighbor can get pretty _____ when people park in his driveway.
+Collocations: a ~ old man
+  a ~ personality
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 0e05dafb-c5e1-47e0-a547-f1627b11af8d
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: misanthropic streak
+Definition: A tendency to dislike or distrust other people.
+Example: Even his wedding toast had a _____. He wished the couple a long, happy life away from everybody else.
+Collocations: have a ~
+  reveal a ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: c499ceb1-6042-40f0-9316-fea46f7c93d1
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: in stark contravention of something
+Definition: In clear and serious violation of a rule or principle. Formal.
+Example: The company disclosed private records _____ its own privacy policy.
+Collocations: ~ the law
+  ~ established rules
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f6cf749e-b331-440b-b73d-e87378c59b56
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: fiendish glee
+Definition: Malicious delight in something, especially another person's discomfort.
+Example: The kids watched with _____ as their strict teacher got soaked at the carnival.
+Collocations: with ~
+  a look of ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 9c045734-e377-48c4-b566-5749157d4e0a
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: stand stock-still
+Definition: Remain completely motionless.
+Example: When the deer stepped onto the trail, we had to _____.
+Collocations: ~ in shock
+  ~ for a moment
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 923d29ea-1155-4fe1-9946-19e7bd005461
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: without question or caveat
+Definition: Without objection, qualification, or reservation.
+Example: The board accepted the recommendation _____, which surprised the legal team.
+Collocations: accept something ~
+  approve something ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: e336d1bb-2de5-4bd7-952e-233a649dce4f
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: gin up something
+Definition: Come up with something quickly or stir up interest or excitement. Informal American English.
+Example: The campaign tried to _____ outrage over a minor administrative error.
+Collocations: ~ a story
+  ~ support for a proposal
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: f1e636ce-f1d2-41a3-9944-a7d0f54b4626
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: be leery of something
+Definition: Be cautious or suspicious about something. Especially American English.
+Example: After being scammed once, I tend to _____ unsolicited investment offers.
+Collocations: ~ strangers
+  ~ making promises
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 8a92ae1c-1148-49e4-8bff-15ad63a9838a
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: be a boon to something
+Definition: Be a significant benefit or help to something.
+Example: The new train line could _____ local businesses.
+Collocations: ~ the economy
+  ~ small businesses
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 062207d3-2732-429d-8f03-7801504ecf77
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: conundrum
+Definition: A difficult and puzzling problem.
+Example: How to keep rents affordable without discouraging construction remains a _____.
+Collocations: a moral ~
+  face a ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 7382d452-ecf8-4d3b-8c2b-b1f1282aa385
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: a strained take on something
+Definition: An interpretation that seems forced or unconvincing.
+Example: His explanation struck me as _____ the original ruling.
+Collocations: ~ the law
+  ~ a familiar story
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 21117ade-2c03-4630-b2e3-e606b01bcc06
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: if you are so inclined
+Definition: If you feel like doing something or have a preference for it.
+Example: You can stay for the discussion afterward, _____.
+Collocations: feel free to join, ~
+  try it, ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 812bee70-455b-477f-afe8-dc13d4f5c6bb
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: cloying
+Definition: Excessively sweet or sentimental in an unpleasant way.
+Example: The movie's ending was so _____ that I stopped caring about the characters.
+Collocations: ~ sentimentality
+  a ~ sweetness
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 1f2cdf7b-e671-4273-9c4c-c9dc65c561c0
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: at someone's behest
+Definition: Because someone has requested or ordered it. Formal.
+Example: If you’re doing it _____ rather than by choice, I’d like to know who asked you.
+Collocations: act ~
+  make changes ~
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 08892c35-8403-4b88-861c-1382cb942877
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: trade on something
+Definition: Use a reputation, connection, or quality to gain an advantage.
+Example: Some influencers _____ their celebrity status to sell dubious products.
+Collocations: ~ your reputation
+  ~ nostalgia
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: cf9cdafb-240d-491e-98b2-e7058e3384b6
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: small wonder
+Definition: It is hardly surprising.
+Example: The staff had been working twelve-hour shifts for weeks. _____ that morale was low.
+Collocations: ~ that people complain
+  ~ nobody volunteered
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: a144747a-af42-49d6-94a8-8ab0c70fcb98
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: have a stake in something
+Definition: Have a personal interest in the outcome of something.
+Example: The neighborhood kids use the park every day. They _____ its future.
+Collocations: ~ the outcome
+  ~ the success of a project
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 2e012808-6c4d-4f8b-bd71-87311cfef522
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: reconcile yourself to something
+Definition: Accept an unpleasant situation that you cannot change.
+Example: Eventually you have to _____ the fact that not everyone will like your work.
+Collocations: ~ a loss
+  ~ the prospect of change
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
+
+Card
+ID: 8bfb2715-1bb7-4ea5-a5bd-fb052da7d332
+Deck ID: 9825ecfd-2e19-46b3-bcf2-d7ad71ace83d
+Word: incorrigibly
+Definition: In a way that seems impossible to correct or change.
+Example: Even after his team lost its first ten games, Dad was _____ optimistic about the playoffs.
+Collocations: ~ optimistic
+  ~ mischievous
+Created: 2026-12-24T12:00:00.000Z
+Updated: 2026-12-24T12:00:00.000Z
+Due: 2026-12-24T12:00:00.000Z
+Ease factor: 2.5
+Repetitions: 0
+Interval days: 0
+Lapses: 0
+State: new
+Learning attempts: 0
+Last reviewed at: 
+First learned at: 
